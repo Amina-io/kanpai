@@ -1,0 +1,52 @@
+/* Direction A — Sculptural editorial.
+   Porcelain field, oversized Funnel Display headline set in a stepped
+   cascade, one freestanding pearl flower the light follows, one small print. */
+.hxa{position:relative;overflow:hidden;padding:clamp(28px,4vw,56px) 0 clamp(64px,8vw,112px)}
+.hxa .frame{position:relative;max-width:1440px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.6vw,24px)}
+.hxa h1{grid-column:1/-1;position:relative;z-index:3;font:500 clamp(58px,9.4vw,150px)/.9 var(--display);letter-spacing:-.05em;margin:0;text-wrap:initial}
+.hxa h1 span{display:block}
+.hxa h1 .l2{padding-left:16.5%}
+.hxa h1 em{font:italic 400 1.08em/0 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+.hxa h1 .dot{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--citron-deep);vertical-align:.08em;margin-left:.04em}
+
+/* sculpture */
+.hxa .sculpt{position:absolute;z-index:2;top:clamp(-56px,-3vw,-10px);right:clamp(-20px,2vw,60px);width:clamp(250px,37vw,560px);aspect-ratio:746/706;margin:0;pointer-events:none}
+.hxa .sculpt img{position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 30px 36px rgba(35,35,35,.16)) drop-shadow(0 4px 6px rgba(35,35,35,.08));transform:rotate(var(--rot,-6deg));transition:transform 1.2s var(--ease)}
+.hxa .sculpt .light{position:absolute;inset:0;-webkit-mask:url(../assets/flower-pearl.webp) center/contain no-repeat;mask:url(../assets/flower-pearl.webp) center/contain no-repeat;background:radial-gradient(circle at var(--lx,40%) var(--ly,35%),rgba(255,255,255,.75),rgba(255,255,255,0) 28%),radial-gradient(circle at calc(100% - var(--lx,40%)) calc(100% - var(--ly,35%)),rgba(200,225,140,.28),rgba(200,225,140,0) 30%);mix-blend-mode:soft-light;transform:rotate(var(--rot,-6deg));transition:transform 1.2s var(--ease)}
+.hxa .sculpt::after{content:"";position:absolute;left:18%;right:14%;bottom:-9%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(35,35,35,.16),rgba(35,35,35,0));filter:blur(6px)}
+
+/* copy column — sits under the cascade, right of centre */
+.hxa .copy{grid-column:6/11;position:relative;z-index:3;margin-top:clamp(26px,3vw,44px)}
+.hxa .lede{font:400 clamp(19px,1.5vw,22px)/1.5 var(--edit);color:#2e2c2a;margin:0;max-width:30em}
+.hxa .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hxa .launch{display:flex;align-items:center;gap:10px;margin:22px 0 0;font:500 14px/1.3 var(--sans);color:#4a4744}
+.hxa .launch svg{width:18px;height:18px;flex:none}
+
+/* one restrained print */
+.hxa .print{grid-column:2/6;grid-row:2;align-self:start;position:relative;z-index:1;margin:clamp(40px,4vw,64px) 0 0;width:min(100%,330px);background:#fff;padding:10px 10px 34px;box-shadow:0 1px 1px rgba(35,35,35,.08),0 22px 40px -20px rgba(35,35,35,.35);transform:rotate(-3.2deg) translate3d(var(--px,0),var(--py,0),0);transition:transform .9s var(--ease)}
+.hxa .print img{display:block;width:100%;aspect-ratio:4/4.4;object-fit:cover;filter:saturate(.95) contrast(1.03)}
+.hxa .print figcaption{position:absolute;left:12px;bottom:10px;font:500 11px/1 var(--sans);letter-spacing:.02em;color:#5e5b58}
+.hxa .print .tape{position:absolute;top:-14px;left:50%;width:96px;height:26px;transform:translateX(-50%) rotate(4deg);background:url(../assets/temp/tape-silver.jpg) center/cover;opacity:.92;box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.hxa .copy{grid-row:2}
+
+/* unexpected details */
+.hxa .curve{position:absolute;z-index:1;pointer-events:none;width:clamp(260px,40vw,640px);right:6%;top:clamp(300px,36vw,560px);overflow:visible}
+.hxa .curve path{fill:none;stroke:var(--citron-deep);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.2s var(--ease) .6s forwards}
+html.intro-on .hxa .curve path{animation-delay:3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hxa .plus{position:absolute;z-index:3;width:18px;height:18px;left:calc(var(--pad) + 2px);bottom:clamp(40px,5vw,72px);color:var(--ink);opacity:.7}
+.hxa .side{position:absolute;z-index:3;right:calc(var(--pad) * .5);bottom:clamp(40px,5vw,72px);writing-mode:vertical-rl;transform:rotate(180deg);font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#6b6763}
+
+@media (max-width:900px){
+  .hxa{padding-top:18px}
+  .hxa h1{font-size:clamp(52px,15.5vw,96px);line-height:.92}
+  .hxa h1 .l2{padding-left:0}
+  .hxa .sculpt{width:min(62vw,360px);top:-12px;right:-14vw;opacity:.98}
+  .hxa .copy{grid-column:1/-1;grid-row:auto;margin-top:26px;order:2}
+  .hxa .lede{font-size:18px}
+  .hxa .ctas .btn{flex:1 1 100%}
+  .hxa .print{grid-column:1/-1;grid-row:auto;order:3;justify-self:end;width:54%;margin-top:44px;margin-right:6%}
+  .hxa .curve{width:90vw;right:-10vw;top:auto;bottom:22%}
+  .hxa .side,.hxa .plus{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hxa .curve path{stroke-dashoffset:0;animation:none}}

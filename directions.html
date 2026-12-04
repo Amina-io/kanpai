@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kanpai — Hero directions</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE: a studio presenting two routes to a client — calm, confident, nothing extra.
+   IDEA: a pinned review wall: each direction live in a desktop frame and a phone.
+   PICTURE: the working pages themselves, running in frames.
+   COLOUR and TYPE: porcelain, ink, one citron mark; Funnel Display + Inter Tight.
+   LAYOUT: one band per direction; desktop frame wide, phone beside it, stacking under 900px. */
+@font-face{font-family:"Funnel Display";src:url(assets/fonts/funnel-display-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600}
+:root{color-scheme:light;--bg:#FAF9F6;--ink:#232323;--muted:#5e5b58;--line:rgba(35,35,35,.12);--citron:#E8F5BB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:clamp(28px,4vw,56px) max(5vw,16px) 8px;max-width:1480px;margin:0 auto}
+.top img{height:24px;display:block}
+.top h1{font:500 clamp(38px,5.4vw,76px)/.95 "Funnel Display",sans-serif;letter-spacing:-.045em;margin:28px 0 14px;max-width:14em;text-wrap:balance}
+.top p{max-width:46em;margin:0;color:#3b3937}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.jump a.pri{background:var(--ink);color:var(--bg)}
+</style>
+<header class="top">
+  <img src="brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai">
+  <h1>Two hero directions, running on the real page.</h1>
+  <p>Both are the existing site with a new nav lockup, opening animation and hero. Every button opens the real sponsor and host sign-up, and everything below the hero is unchanged until you pick a direction. The frames below are live: hover the desktop frames to see the light and depth respond.</p>
+  <div class="jump"><a class="pri" href="#a">Direction A</a><a href="#b">Direction B</a><a href="hero-a.html">Open A full screen</a><a href="hero-b.html">Open B full screen</a></div>
+</header>
+
+<style>
+.dir{padding:clamp(40px,5vw,72px) max(5vw,16px);max-width:1480px;margin:0 auto;border-top:1px solid var(--line);margin-top:clamp(32px,4vw,56px)}
+.dir h2{font:500 clamp(30px,3.4vw,48px)/1 "Funnel Display",sans-serif;letter-spacing:-.04em;margin:0}
+.dir h2 small{display:inline-block;vertical-align:middle;margin-left:12px;font:600 13px/1 "Inter Tight",sans-serif;letter-spacing:0;padding:7px 11px;border-radius:999px;background:var(--citron)}
+.dir .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin:18px 0 28px}
+.dir .why div{font-size:15px;color:#3b3937}
+.dir .why b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.wall{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.frame{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 24px 50px -30px rgba(35,35,35,.45)}
+.frame .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:#e2e0dc}
+.frame .bar span{margin-left:10px}
+.desk .vp{position:relative;width:100%;aspect-ratio:1440/900;overflow:hidden}
+.desk iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.phone{border-radius:40px;border:10px solid #1c1c1c;overflow:hidden;width:300px;height:649px;background:#fff;box-shadow:0 24px 50px -24px rgba(0,0,0,.5)}
+.phone iframe{width:390px;height:844px;border:0;transform:scale(.7179);transform-origin:0 0}
+.cap{font-size:13px;color:var(--muted);margin-top:10px}
+@media (max-width:900px){.wall{grid-template-columns:1fr}.dir .why{grid-template-columns:1fr}.phone{margin:0 auto}}
+</style>
+
+<section class="dir" id="a">
+  <h2>A · Sculptural editorial <small>Calmer, more gallery</small></h2>
+  <div class="why">
+    <div><b>Composition</b>An oversized Funnel Display headline in a stepped cascade, with the pearl flower standing free across it. One taped print and lots of porcelain.</div>
+    <div><b>Details</b>Light on the flower follows your cursor. A hand-drawn citron line, a crosshair and a vertical San Francisco tag. The intro paragraph is set in Zen Old Mincho.</div>
+    <div><b>Strength / risk</b>The most durable and the easiest to carry into sponsor dashboards. It leans quieter, so the photography has to work harder further down the page.</div>
+  </div>
+  <div class="wall">
+    <div><div class="frame desk"><div class="bar"><i></i><i></i><i></i><span>kanpai.events — desktop 1440</span></div><div class="vp"><iframe src="hero-a.html" title="Direction A at desktop width" loading="lazy"></iframe></div></div></div>
+    <div><div class="phone"><iframe src="hero-a.html" title="Direction A at phone width" loading="lazy"></iframe></div><p class="cap">Phone, 390 wide. The CTAs sit above the fold and the print follows the copy.</p></div>
+  </div>
+</section>
+
+<section class="dir" id="b">
+  <h2>B · Cultural platform <small>Louder, more social</small></h2>
+  <div class="why">
+    <div><b>Composition</b>A poster-scale condensed Bricolage headline across the full width, with a table of overlapping candid prints beneath it. The call to action sits on a taped citron flyer.</div>
+    <div><b>Details</b>The handwritten list, the halftone flower print, silver and citron tape. Prints shift in depth with your cursor. An ink strip names the kinds of rooms.</div>
+    <div><b>Strength / risk</b>It says "real people, real rooms" in one glance and is the closest to your boards. It depends on great photography: with weak photos it falls apart.</div>
+  </div>
+  <div class="wall">
+    <div><div class="frame desk"><div class="bar"><i></i><i></i><i></i><span>kanpai.events — desktop 1440</span></div><div class="vp"><iframe src="hero-b.html" title="Direction B at desktop width" loading="lazy"></iframe></div></div></div>
+    <div><div class="phone"><iframe src="hero-b.html" title="Direction B at phone width" loading="lazy"></iframe></div><p class="cap">Phone, 390 wide. The citron flyer, with both CTAs, comes straight after the headline.</p></div>
+  </div>
+</section>
+
+<style>
+.notes{padding:clamp(40px,5vw,72px) max(5vw,16px) 80px;max-width:1480px;margin:0 auto;border-top:1px solid var(--line);margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;font-size:15px;color:#3b3937}
+.notes b{display:block;color:var(--ink);margin-bottom:4px}
+@media (max-width:900px){.notes{grid-template-columns:1fr}}
+</style>
+<section class="notes">
+  <div><b>From your boards</b>The pearl flower is cut out of the asset board, split into four petals for the opening animation, and lit live in A. The KANPAI wordmark and the flower symbol are traced from the board into SVG paths.</div>
+  <div><b>Temporary</b>Every photo, the handwritten list, the halftone print, tape and foil are crops from the moodboard and are marked temporary in the code. Before launch, replace them with licensed or commissioned shoots and a higher-resolution flower render.</div>
+  <div><b>Fonts</b>Funnel Display, Bricolage Grotesque, Inter Tight and Zen Old Mincho are all open-licensed (SIL OFL) and hosted with the site. Zen Old Mincho works for editorial passages; Inter Tight stays the body and UI face.</div>
+</section>
+
+<script>{
+const fit=()=>document.querySelectorAll('.desk .vp').forEach(v=>{const f=v.querySelector('iframe');f.style.transform='scale('+(v.clientWidth/1440)+')'});
+const ro=new ResizeObserver(fit);document.querySelectorAll('.desk .vp').forEach(v=>ro.observe(v));fit();
+}</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* Direction B — Cultural platform.
+   Poster-scale condensed headline across the full width, a table of
+   overlapping candid prints, the call to action on a citron flyer taped
+   into the pile, and an ink strip naming the rooms. */
+.hxb{position:relative;overflow:hidden;padding-top:clamp(16px,2.4vw,32px)}
+.hxb .frame{max-width:1480px;margin:0 auto;padding:0 var(--pad)}
+.hxb h1{margin:0;position:relative;z-index:4}
+.hxb h1 .big{display:block;font-family:var(--poster);font-weight:780;font-stretch:76%;font-size:clamp(60px,10.9vw,168px);line-height:.8;letter-spacing:-.018em;text-transform:uppercase;white-space:nowrap}
+.hxb h1 .sub{display:flex;align-items:baseline;justify-content:flex-end;gap:.3em;margin-top:clamp(6px,.8vw,12px);font:500 clamp(26px,3.4vw,54px)/1 var(--display);letter-spacing:-.035em}
+.hxb h1 .sub em{font:italic 400 1.12em/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.hxb h1 .sub .hrule{flex:1;height:2px;background:var(--ink);margin:0 .4em .22em 0;max-width:38%}
+
+/* the table */
+.hxb .table{position:relative;height:clamp(440px,40vw,600px);margin-top:clamp(18px,2vw,30px)}
+.hxb .pr{position:absolute;margin:0;background:#fff;padding:8px 8px 26px;box-shadow:0 1px 1px rgba(35,35,35,.1),0 26px 44px -22px rgba(35,35,35,.45);transform:rotate(var(--r,0deg)) translate3d(var(--px,0),var(--py,0),0);transition:transform .9s var(--ease)}
+.hxb .pr img{display:block;width:100%;height:100%;object-fit:cover}
+.hxb .pr figcaption{position:absolute;left:10px;bottom:8px;font:500 10.5px/1 var(--sans);color:#6b6763;letter-spacing:.02em}
+.hxb .p1{left:31%;top:0;width:33%;height:76%;--r:-2.2deg;z-index:2}
+.hxb .p2{left:62%;top:8%;width:25%;height:52%;--r:3deg;z-index:3}
+.hxb .p3{left:56%;top:56%;width:22%;height:42%;--r:-4deg;z-index:4}
+.hxb .p4{left:80%;top:46%;width:21%;height:46%;--r:2.4deg;z-index:2}
+.hxb .note{position:absolute;right:-1%;top:-4%;width:9.5%;min-width:92px;z-index:5;transform:rotate(5deg);box-shadow:0 18px 30px -18px rgba(35,35,35,.5)}
+.hxb .halftone{position:absolute;left:24%;bottom:-2%;width:12%;z-index:5;transform:rotate(-7deg);box-shadow:0 16px 28px -18px rgba(35,35,35,.5)}
+.hxb .tape{position:absolute;z-index:6;height:24px;width:88px;background:center/cover;box-shadow:0 2px 3px rgba(0,0,0,.08)}
+.hxb .tape.s{background-image:url(../assets/temp/tape-silver.jpg)}
+.hxb .tape.c{background-image:url(../assets/temp/tape-citron.jpg)}
+.hxb .t1{left:44%;top:-1.6%;transform:rotate(-6deg)}
+.hxb .t2{left:72%;top:5.5%;transform:rotate(8deg)}
+.hxb .t3{left:89%;top:43%;transform:rotate(-12deg)}
+
+/* freestanding sculpture on the pile */
+.hxb .sculpt{position:absolute;z-index:7;left:53%;top:-6%;width:clamp(130px,15vw,240px);aspect-ratio:746/706;pointer-events:none}
+.hxb .sculpt img{width:100%;height:100%;display:block;transform:rotate(14deg);filter:drop-shadow(0 22px 22px rgba(35,35,35,.28)) drop-shadow(0 3px 4px rgba(35,35,35,.12))}
+
+/* citron flyer = the call to action */
+.hxb .flyer{position:absolute;z-index:6;left:0;top:2%;width:min(31%,430px);padding:clamp(26px,2.6vw,38px) clamp(22px,2.4vw,34px) clamp(26px,2.4vw,34px);background:var(--citron);transform:rotate(-1.4deg);box-shadow:0 1px 1px rgba(35,35,35,.08),0 30px 50px -26px rgba(35,35,35,.45);clip-path:polygon(0 1.5%,6% 0,14% 1.2%,23% .2%,34% 1.4%,46% .3%,58% 1.5%,70% .2%,82% 1.3%,92% 0,100% 1.2%,100% 100%,0 100%)}
+.hxb .flyer .lede{margin:0;padding-right:30px;font:400 clamp(16px,1.25vw,18px)/1.5 var(--sans);color:#2a2a24}
+.hxb .flyer .lede b{font-weight:600}
+.hxb .flyer .ctas{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.hxb .flyer .btn{width:100%}
+.hxb .flyer .btn.outline{background:rgba(255,255,255,.35)}
+.hxb .flyer .launch{display:flex;gap:9px;align-items:center;margin:18px 0 0;font:500 13px/1.35 var(--sans)}
+.hxb .flyer .launch svg{width:16px;height:16px;flex:none}
+.hxb .flyer .stamp{position:absolute;right:16px;top:14px;width:34px;height:34px;opacity:.9}
+
+/* ink strip */
+.hxb .strip{position:relative;z-index:5;margin-top:clamp(28px,3vw,44px);background:var(--ink);color:var(--porcelain)}
+.hxb .strip ul{list-style:none;margin:0 auto;max-width:1480px;padding:18px var(--pad);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font:500 clamp(15px,1.3vw,19px)/1.2 var(--display);letter-spacing:-.01em}
+.hxb .strip li{display:flex;align-items:center;gap:10px}
+.hxb .strip li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--citron)}
+
+@media (max-width:900px){
+  .hxb h1 .big{white-space:normal;font-size:clamp(64px,22vw,150px);line-height:.82}
+  .hxb h1 .sub{justify-content:flex-start;font-size:clamp(26px,7.4vw,40px);flex-wrap:wrap}
+  .hxb h1 .sub .hrule{display:none}
+  .hxb .flyer{position:relative;left:auto;top:auto;width:auto;margin:22px 0 0;transform:rotate(-1deg)}
+  .hxb .table{height:auto;aspect-ratio:1/1.05;margin-top:34px}
+  .hxb .p1{left:0;top:6%;width:62%;height:58%}
+  .hxb .p2{left:52%;top:0;width:48%;height:44%}
+  .hxb .p3{left:38%;top:52%;width:50%;height:40%}
+  .hxb .p4{display:none}
+  .hxb .note{right:0;top:auto;bottom:2%;width:26%}
+  .hxb .halftone{left:4%;bottom:6%;width:28%}
+  .hxb .sculpt{left:auto;right:30%;top:30%;width:34vw}
+  .hxb .t1{left:20%}.hxb .t2{left:70%}.hxb .t3{display:none}
+  .hxb .strip ul{justify-content:flex-start;gap:8px 18px}
+}
+.hxb .kstage{position:relative}
