@@ -77,6 +77,7 @@ s = re.sub(r'<link rel="preconnect"[^>]*>\n', '', s)
 s = re.sub(r'<link href="https://fonts.googleapis.com[^>]*>\n', '', s)
 s = s.replace('</head>', '<link rel="stylesheet" href="css/kanpai.css">\n</head>', 1)
 s = s.replace('content="The Kanpai flower and wordmark on soft lime"', 'content="The Kanpai flower and wordmark on citron"')
+s = s.replace('https://kanpai.events/og-image.png', 'https://kanpai.events/og-image.png?v=2')
 # identity
 s = re.sub(r'<div class="intro".*?</div>\n</div>\n', INTRO, s, count=1, flags=re.S)
 s = re.sub(r'<img class="wmk" data-v="horizontal-mono" src="brand/kanpai-logo-primary.svg" alt="Kanpai"[^>]*>',
