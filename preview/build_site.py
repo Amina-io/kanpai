@@ -87,6 +87,7 @@ s = s.replace('<img class="lockup rv wmk" data-v="vertical-mono" src="brand/kanp
 s = re.sub(r'<section class="hero".*?</section>', HERO, s, count=1, flags=re.S)
 s = re.sub(r'<section class="sec rule" id="rooms".*?</section>\n\n?<section class="sec problem rule".*?</section>', WHY, s, count=1, flags=re.S)
 s = re.sub(r'<nav aria-label="Footer">.*?</nav>', FOOT, s, count=1, flags=re.S)
+s = s.replace('<img src="assets/e4.jpg" alt="">', '<img src="assets/e1.jpg" alt="" style="object-position:50% 15%">')
 # no eyebrow labels anywhere
 s = re.sub(r'<span class="label[^"]*">[^<]*</span>', '', s)
 # drop the old wordmark switcher; add hero/why interactions
