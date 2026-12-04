@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://kanpai.events/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Kanpai flower and wordmark on soft lime">
+<meta property="og:image:alt" content="The Kanpai flower and wordmark on citron">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@kanpaievents">
 <meta name="twitter:title" content="Kanpai — Real-World Communities, Sponsored">
@@ -24,9 +24,6 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Zen+Old+Mincho:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -276,6 +273,7 @@ html.no-intro .intro{display:none}
 }
 </style>
 <script>try{if(sessionStorage.getItem("kanpai-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro");else{document.documentElement.classList.add("intro-on");sessionStorage.setItem("kanpai-intro","1")}}catch(e){document.documentElement.classList.add("intro-on")}</script>
+<link rel="stylesheet" href="css/kanpai.css">
 </head>
 <body>
 
@@ -301,21 +299,20 @@ html.no-intro .intro{display:none}
   </defs>
 </svg>
 
-<div class="intro" aria-hidden="true" onclick="this.style.display='none';document.documentElement.classList.remove('intro-on')">
+<div class="k-intro" aria-hidden="true" onclick="this.style.display='none';document.documentElement.classList.remove('intro-on')">
   <div class="lk">
-    <svg viewBox="0 0 100 100"><g fill="url(#iri)">
-      <g class="pt"><ellipse cx="26.6" cy="27.5" rx="24.1" ry="19.5" transform="rotate(-38 26.6 27.5)"/></g>
-      <g class="pt"><ellipse cx="73.4" cy="27.5" rx="24.1" ry="19.5" transform="rotate(-38 73.4 27.5)"/></g>
-      <g class="pt"><ellipse cx="26.6" cy="72.5" rx="24.1" ry="19.5" transform="rotate(-38 26.6 72.5)"/></g>
-      <g class="pt"><ellipse cx="73.4" cy="72.5" rx="24.1" ry="19.5" transform="rotate(-38 73.4 72.5)"/></g>
-    </g></svg>
-    <img class="wm wmk" data-v="wordmark" src="brand/kanpai-wordmark.svg" alt="">
+    <div class="bloom">
+      <img class="pt tl" src="assets/petal-tl.webp" alt=""><img class="pt tr" src="assets/petal-tr.webp" alt="">
+      <img class="pt bl" src="assets/petal-bl.webp" alt=""><img class="pt br" src="assets/petal-br.webp" alt="">
+      <span class="glint"></span>
+    </div>
+    <img class="iw" src="brand/v2/kanpai-wordmark.svg" alt="">
   </div>
 </div>
 
 <header class="nav" id="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Kanpai home"><img class="wmk" data-v="horizontal-mono" src="brand/kanpai-logo-primary.svg" alt="Kanpai" height="34"></a>
+    <a class="logo" href="#top" aria-label="Kanpai home"><img src="brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="26"></a>
     <nav class="links" aria-label="Main">
       <a href="#sponsors">For sponsors</a>
       <a href="#hosts">For hosts</a>
@@ -326,60 +323,49 @@ html.no-intro .intro{display:none}
 </header>
 
 <main>
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div>
-      <span class="label rv">Kanpai means cheers</span>
-      <h1 id="hero-title" class="rv" style="--d:.08s;margin-top:20px">Good things happen when people <em>get together.</em></h1>
-      <p class="lede rv" style="--d:.16s">Kanpai connects real-world communities with sponsors who want to reach them. From hack nights and salons to book clubs and supper clubs, we’re making good gatherings easier to fund.</p>
-      <p class="launch rv" style="--d:.22s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Launching in San Francisco. Coming to more cities soon.</p>
-      <div class="ctas rv" style="--d:.28s">
-        <button class="btn primary" type="button" data-open="sponsor">Find communities to sponsor</button>
-        <button class="btn outline" type="button" data-open="host">Get sponsored</button>
+<section class="hx hxb" aria-labelledby="hero-title">
+  <div class="frame">
+    <h1 id="hero-title">
+      <span class="big rv">Good things happen</span>
+      <span class="sub rv" style="--d:.08s">when people <em>get together.</em></span>
+    </h1>
+    <div class="kstage">
+      <div class="flyer rv" style="--d:.14s">
+        <p class="lede"><b>Kanpai connects real-world communities with sponsors who want to reach them.</b> From hack nights and salons to book clubs and supper clubs, we’re making good gatherings easier to fund.</p>
+        <div class="ctas">
+          <button class="btn primary" type="button" data-open="sponsor">Find communities to sponsor</button>
+          <button class="btn outline" type="button" data-open="host">Get sponsored</button>
+        </div>
+        <p class="launch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Launching in San Francisco. Coming to more cities soon.</p>
+      </div>
+      <div class="table" data-depth-root>
+        <figure class="pr p1" data-depth="6"><img src="assets/e3.jpg" alt="Friends reading together on the floor at a reading party" width="900" height="1165"><figcaption>Reading parties</figcaption></figure>
+        <figure class="pr p2" data-depth="11"><img src="assets/e1.jpg" alt="Two people talking over laptops at a hack night" width="900" height="1165" style="object-position:50% 30%"><figcaption>Hack nights</figcaption></figure>
+        <figure class="pr p3" data-depth="15"><img src="assets/e2.jpg" alt="Two people reading paperbacks at a book club" width="900" height="1165" style="object-position:50% 55%"><figcaption>Book clubs</figcaption></figure>
+        <span class="tape s t1" aria-hidden="true"></span><span class="tape c t2" aria-hidden="true"></span>
+        <div class="sculpt" aria-hidden="true"><img src="assets/flower-pearl-sm.webp" alt="" width="373" height="353"></div>
       </div>
     </div>
-    <div class="stage rv" style="--d:.2s" aria-hidden="true">
-      <div class="sym"><svg viewBox="0 0 100 100"><use href="#ovals" fill="url(#iri)"/><use href="#ovals" fill="url(#sheen)"/></svg></div>
-      <div class="ev b"><img src="assets/e1.jpg" alt=""><div><b>Hack night</b><span>Thursdays · SoMa</span></div></div>
-      <div class="ev a"><img src="assets/e3.jpg" alt=""><div><b>Book club</b><span>Sundays · the Mission</span></div></div>
-      <span class="chip cheers"><span class="dot"></span>Open to sponsors</span>
-    </div>
   </div>
 </section>
 
-<section class="sec rule" id="rooms" aria-labelledby="rooms-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="label rv">Community discovery</span><h2 id="rooms-title" class="rv" style="--d:.06s">There’s a room for everything.</h2></div>
-      <p class="rv" style="--d:.12s">Reading parties, hack nights, dinners, salons, workshops. If people show up for it, it belongs on Kanpai.</p>
-    </div>
-    <div class="rooms">
-      <figure class="room r1 rv" style="margin:0"><img src="assets/e3.jpg" alt="Friends reading together on the floor at a book club" loading="lazy"><figcaption class="tag"><b>Reading parties</b><span>Bring a book, stay for the people</span></figcaption></figure>
-      <figure class="room r2 rv" style="margin:0;--d:.06s"><img src="assets/e1.jpg" alt="Two people pairing on laptops at a hack night" loading="lazy" style="object-position:center 30%"><figcaption class="tag"><b>Hack nights</b><span>Ship something by midnight</span></figcaption></figure>
-      <figure class="room r3 rv" style="margin:0;--d:.12s"><img src="assets/e4.jpg" alt="Friends laughing over drinks" loading="lazy" style="object-position:center 35%"><figcaption class="tag"><b>Salons &amp; socials</b><span>Good talk, better company</span></figcaption></figure>
-      <figure class="room r4 rv" style="margin:0"><img src="assets/e2.jpg" alt="Two people reading side by side" loading="lazy"><figcaption class="tag"><b>Book clubs</b><span>Monthly, cover to cover</span></figcaption></figure>
-      <figure class="room r5 rv" style="margin:0;--d:.06s"><img src="assets/e5.jpg" alt="Two runners on a park path" loading="lazy"><figcaption class="tag"><b>Run clubs</b><span>Miles, then coffee</span></figcaption></figure>
-      <div class="room r6 more rv" style="--d:.12s"><b>Supper clubs, workshops, game nights <em>and whatever you dream up.</em></b><span>Small rooms count too.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec problem rule" aria-labelledby="problem-title">
-  <div class="wrap">
-    <div>
-      <span class="label rv">The problem</span>
-      <h2 id="problem-title" class="rv" style="--d:.06s;margin-top:16px">We’ve never been more connected. <span>So why aren’t we together?</span></h2>
-    </div>
-    <div class="rv" style="--d:.12s">
-      <p>The people bringing us together often fund their gatherings out of their own pockets. Meanwhile, brands spend enormous amounts trying to reach the very communities these hosts have already built. We think there’s a better way.</p>
-    </div>
+<section class="why" id="why" aria-labelledby="why-title">
+  <figure><img src="assets/e4.jpg" alt="Friends laughing together over drinks at a salon" width="900" height="1165" loading="lazy"></figure>
+  <div class="copy">
+    <h2 id="why-title" class="rv">We’ve never been more connected. <span>So why aren’t we together?</span></h2>
+    <dl class="nums">
+      <div class="rv"><dt>20 min</dt><dd>a day is how long the average American spends with friends in person, down from an hour in 2003.<cite>U.S. Surgeon General, <a href="https://www.hhs.gov/sites/default/files/sg-social-connection-graphic-trends.pdf" target="_blank" rel="noopener">Social Connection advisory</a>, 2023</cite></dd></div>
+      <div class="rv" style="--d:.06s"><dt>$524B</dt><dd>of 2025 ad spend is forecast to go to just three companies: Alphabet, Amazon and Meta.<cite>WARC <a href="https://www.mediaweek.com.au/data/global-ad-market-forecast-upgraded-as-social-media-spend-surges" target="_blank" rel="noopener">Global Ad Forecast</a>, Sept 2025</cite></dd></div>
+      <div class="rv" style="--d:.12s"><dt>88%</dt><dd>of people trust recommendations from people they know more than any other kind of advertising.<cite><a href="https://finance.yahoo.com/news/comes-building-trust-consumers-brands-202140805.html" target="_blank" rel="noopener">Nielsen Trust in Advertising</a>, 2021</cite></dd></div>
+    </dl>
+    <p class="turn rv">Hosts already have the room and the trust, but they often pay for it out of their own pockets. Kanpai lets brands fund those gatherings directly, <b>so the money follows the people.</b></p>
   </div>
 </section>
 
 <section class="sec solution rule" id="how" aria-labelledby="solution-title">
   <div class="wrap">
     <div class="lead">
-      <div><span class="label rv">The solution</span><h2 id="solution-title" class="rv" style="--d:.06s">Good company is good business.</h2></div>
+      <div><h2 id="solution-title" class="rv" style="--d:.06s">Good company is good business.</h2></div>
       <p class="rv" style="--d:.12s">Kanpai makes community sponsorship simpler, more accessible and more meaningful, for the hosts who hold the room and the sponsors who want to be in it.</p>
     </div>
     <div class="steps">
@@ -392,7 +378,7 @@ html.no-intro .intro{display:none}
 
 <section class="sec rule" aria-labelledby="paths-title" style="padding-bottom:clamp(48px,6vw,80px)">
   <div class="wrap">
-    <div class="sec-head"><div><span class="label rv">Two ways in</span><h2 id="paths-title" class="rv" style="--d:.06s">Pick your side of the room.</h2></div></div>
+    <div class="sec-head"><div><h2 id="paths-title" class="rv" style="--d:.06s">Pick your side of the room.</h2></div></div>
     <div class="paths">
       <article class="path sp rv" id="sponsors">
         <svg class="orb" viewBox="0 0 100 100" aria-hidden="true"><use href="#ovals" fill="url(#iri)"/><use href="#ovals" fill="url(#sheen)"/></svg>
@@ -416,7 +402,7 @@ html.no-intro .intro{display:none}
   <div class="wrap">
     <div class="box rv">
       <div>
-        <span class="label">More cities soon</span>
+        
         <h2 id="city-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bring Kanpai to your city.</h2>
         <p>We’re starting in San Francisco, but good gatherings happen everywhere. Tell us where you are and be the first to know when Kanpai comes to your city.</p>
       </div>
@@ -442,7 +428,7 @@ html.no-intro .intro{display:none}
 </section>
 
 <section class="final" aria-labelledby="final-title">
-  <img class="lockup rv wmk" data-v="vertical-mono" src="brand/kanpai-lockup-vertical-mono.svg" alt="">
+  <img class="lockup rv" src="brand/v2/kanpai-lockup-stacked.svg" alt="">
   <svg class="spark rv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"/></svg>
   <h2 id="final-title" class="rv" style="--d:.06s">The future is in person.</h2>
   <p class="rv" style="--d:.12s">Let’s build a world worth showing up for.</p>
@@ -454,13 +440,13 @@ html.no-intro .intro{display:none}
 </main>
 
 <footer>
-  <div class="l"><img class="wmk" data-v="horizontal-mono" src="brand/kanpai-logo-primary.svg" alt="Kanpai" style="height:28px;width:auto"><span>Launching in San Francisco. Coming to more cities soon.</span></div>
+  <div class="l"><img src="brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="26"><span>Launching in San Francisco. Coming to more cities soon.</span></div>
   <nav aria-label="Footer"><a href="https://x.com/kanpaievents" target="_blank" rel="noopener">X @kanpaievents</a><a href="https://amina-io.com" target="_blank" rel="noopener">amina-io.com</a></nav>
 </footer>
 
 <dialog id="join" aria-labelledby="join-title">
   <div class="sheet">
-    <div class="top"><img class="wmk" data-v="horizontal-mono" src="brand/kanpai-logo-primary.svg" alt="Kanpai" style="height:26px;width:auto"><button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1 1 13"/></svg></button></div>
+    <div class="top"><img src="brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="26"><button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1 1 13"/></svg></button></div>
 
     <div data-step="choose">
       <div class="stack" style="gap:18px">
@@ -596,8 +582,12 @@ html.no-intro .intro{display:none}
 })();
 </script>
 
-<div class="wsw" id="wsw" hidden><span>Wordmark</span><button data-k="A">A</button><button data-k="B">B</button><button data-k="C" aria-pressed="true">C</button></div>
-<style>.wsw{font-family:var(--sans)!important;position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(35,35,35,.92);color:#FAF9F6;font:500 12px/1 var(--sans);box-shadow:var(--shadow)}.wsw span{padding:0 8px 0 10px;opacity:.7}.wsw button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-weight:600}.wsw button[aria-pressed=true]{background:#FAF9F6;color:#232323}.wsw:not([hidden]){display:flex}</style>
-<script>{const w=document.getElementById("wsw");if(!/kanpai\.events$/.test(location.hostname)){w.hidden=false;const map={"horizontal-mono":"kanpai-lockup-horizontal-mono.svg","wordmark":"kanpai-wordmark.svg","vertical-mono":"kanpai-lockup-vertical-mono.svg"};w.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;w.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".wmk").forEach(i=>{i.src="brand/explorations/"+k+"/"+map[i.dataset.v]})})}}</script>
+<script>{const t=document.querySelector("[data-depth-root]"),w=document.querySelector(".why figure img");
+const ok=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(t&&ok&&matchMedia("(pointer:fine)").matches){const items=[...t.querySelectorAll("[data-depth]")];let raf=0;const h=t.closest(".hxb");
+h.addEventListener("pointermove",e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+items.forEach(i=>{const d=+i.dataset.depth;i.style.setProperty("--px",(x*-d).toFixed(1)+"px");i.style.setProperty("--py",(y*-d*.7).toFixed(1)+"px")})})});
+h.addEventListener("pointerleave",()=>items.forEach(i=>{i.style.removeProperty("--px");i.style.removeProperty("--py")}))}
+if(w&&ok){const f=()=>{const r=w.parentNode.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;w.style.setProperty("--wy",(p*-18).toFixed(1)+"px")};addEventListener("scroll",()=>requestAnimationFrame(f),{passive:true});f()}}</script>
 </body>
 </html>

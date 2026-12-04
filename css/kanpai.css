@@ -1,0 +1,134 @@
+/* Kanpai v2 visual system (Direction B: cultural platform).
+   Display: Funnel Display (A) / Bricolage Grotesque condensed (B), OFL.
+   UI + body: Inter Tight. Editorial passages: Zen Old Mincho. All self-hosted. */
+@font-face{font-family:"Funnel Display";src:url(../assets/fonts/funnel-display-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Funnel Display";src:url(../assets/fonts/funnel-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(../assets/fonts/bricolage-grotesque-latin-wdth-normal.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../assets/fonts/inter-tight-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../assets/fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../assets/fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Zen Old Mincho";src:url(../assets/fonts/zen-old-mincho-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  --porcelain:#FAF9F6;--ink:#232323;--citron:#E8F5BB;--citron-deep:#C9E06A;--silver:#D5D8D1;--opal:#DAD3E4;
+  --display:"Funnel Display","Inter Tight",system-ui,sans-serif;
+  --poster:"Bricolage Grotesque","Inter Tight",system-ui,sans-serif;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --edit:"Zen Old Mincho",Georgia,serif;
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+body{font-family:var(--sans)}
+
+/* nav: compact horizontal lockup */
+.nav .logo img{height:26px;width:auto;display:block}
+@media (max-width:760px){.nav .logo img{height:22px}}
+
+/* tactile buttons */
+.btn{position:relative;overflow:hidden;transition:transform .18s var(--ease),box-shadow .18s,background-color .2s,color .2s}
+.btn.primary{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 10px 22px -12px rgba(35,35,35,.7)}
+.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn.primary:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(2px) scale(.975);box-shadow:inset 0 3px 8px rgba(0,0,0,.28)}
+.btn.outline:active{background:var(--citron)}
+
+/* ---------- opening animation: petals gather, catch light, resolve ---------- */
+.k-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--porcelain);animation:kOut .6s var(--ease) 2.35s forwards;cursor:pointer}
+.k-intro .lk{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.4vw,28px)}
+.k-intro .bloom{position:relative;width:clamp(120px,14vw,180px);aspect-ratio:746/706}
+.k-intro .pt{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:kGather 1.05s var(--ease) forwards}
+.k-intro .pt.tl{--x:-70%;--y:-60%;--r:-28deg;animation-delay:.05s}
+.k-intro .pt.tr{--x:70%;--y:-55%;--r:24deg;animation-delay:.14s}
+.k-intro .pt.br{--x:65%;--y:60%;--r:-22deg;animation-delay:.23s}
+.k-intro .pt.bl{--x:-65%;--y:58%;--r:26deg;animation-delay:.32s}
+.k-intro .glint{position:absolute;inset:0;-webkit-mask:url(../assets/flower-pearl-sm.webp) center/contain no-repeat;mask:url(../assets/flower-pearl-sm.webp) center/contain no-repeat;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%) 0 0/300% 100% no-repeat;background-position:120% 0;opacity:0;animation:kGlint .8s ease-out 1.15s forwards;mix-blend-mode:screen}
+.k-intro .iw{height:clamp(30px,3.6vw,44px);width:auto;opacity:0;transform:translateY(12px);clip-path:inset(0 0 100% 0);animation:kWord .8s var(--ease) 1.25s forwards}
+@keyframes kGather{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.85);filter:blur(6px)}55%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+@keyframes kGlint{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
+@keyframes kWord{to{opacity:1;transform:none;clip-path:inset(0 0 -10% 0)}}
+@keyframes kOut{to{opacity:0;visibility:hidden}}
+html.no-intro .k-intro{display:none}
+html.intro-on .hx .rv{transition-delay:calc(var(--d,0s) + 2.45s)}
+
+
+@media (prefers-reduced-motion:reduce){.k-intro{display:none}.btn.primary::after{display:none}}
+/* align nav with the wider editorial frame */
+.nav .wrap{max-width:1440px}
+
+/* ---------- type system: display grotesk for headings, serif italic only as an accent ---------- */
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.035em;line-height:1}
+h2 em,h3 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.final h2{font-family:"Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.label{display:none}               /* no eyebrow labels */
+.sec-head{align-items:end}
+
+/* ---------- hero: cultural platform ---------- */
+.hxb{position:relative;padding-top:clamp(16px,2.4vw,32px);padding-bottom:clamp(56px,7vw,104px)}
+.hxb .frame{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.hxb h1{margin:0;position:relative;z-index:4}
+.hxb h1 .big{display:block;font-family:var(--poster);font-weight:780;font-stretch:76%;font-size:clamp(60px,10.9vw,168px);line-height:.8;letter-spacing:-.018em;text-transform:uppercase;white-space:nowrap}
+.hxb h1 .sub{display:block;text-align:right;margin-top:clamp(8px,1vw,14px);font:500 clamp(26px,3.3vw,52px)/1 var(--display);letter-spacing:-.035em}
+.hxb h1 .sub em{font:italic 400 1.12em/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+
+.hxb .kstage{position:relative;margin-top:clamp(28px,3.4vw,52px)}
+.hxb .flyer{position:absolute;z-index:6;left:0;top:4%;width:min(32%,440px);padding:clamp(28px,2.6vw,40px) clamp(24px,2.4vw,36px) clamp(26px,2.4vw,34px);background:var(--citron);transform:rotate(-1.4deg);box-shadow:0 1px 1px rgba(35,35,35,.08),0 30px 50px -26px rgba(35,35,35,.4);clip-path:polygon(0 1.5%,6% 0,14% 1.2%,23% .2%,34% 1.4%,46% .3%,58% 1.5%,70% .2%,82% 1.3%,92% 0,100% 1.2%,100% 100%,0 100%)}
+.hxb .flyer .lede{margin:0;font:400 clamp(16px,1.2vw,18px)/1.55 var(--sans);color:#2a2a24}
+.hxb .flyer .lede b{font-weight:600}
+.hxb .flyer .ctas{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.hxb .flyer .btn{width:100%}
+.hxb .flyer .btn.outline{background:rgba(255,255,255,.4)}
+.hxb .flyer .launch{display:flex;gap:9px;align-items:center;margin:18px 0 0;font:500 13px/1.4 var(--sans)}
+.hxb .flyer .launch svg{width:16px;height:16px;flex:none}
+
+.hxb .table{position:relative;height:clamp(440px,38vw,580px)}
+.hxb .pr{position:absolute;margin:0;background:#fff;padding:9px 9px 30px;box-shadow:0 1px 1px rgba(35,35,35,.1),0 26px 44px -22px rgba(35,35,35,.42);transform:rotate(var(--r,0deg)) translate3d(var(--px,0),var(--py,0),0);transition:transform .9s var(--ease)}
+.hxb .pr img{display:block;width:100%;height:100%;object-fit:cover}
+.hxb .pr figcaption{position:absolute;left:11px;bottom:9px;font:500 11px/1 var(--sans);color:#6b6763}
+.hxb .p1{left:37%;top:0;width:25%;height:94%;--r:-2deg;z-index:2}
+.hxb .p2{left:65%;top:7%;width:23%;height:58%;--r:2.6deg;z-index:3}
+.hxb .p3{left:58%;top:60%;width:21%;height:38%;--r:-3.4deg;z-index:4}
+.hxb .tape{position:absolute;z-index:6;width:92px;height:26px;clip-path:polygon(3% 0,97% 4%,100% 22%,96% 44%,100% 66%,97% 100%,4% 96%,0 74%,3% 52%,0 30%);box-shadow:0 2px 3px rgba(0,0,0,.06)}
+.hxb .tape.c{background:rgba(222,240,150,.88)}
+.hxb .tape.s{background:linear-gradient(100deg,#d9dcd6,#f3f4f1 40%,#c9cdc6 70%,#eef0ec)}
+.hxb .t1{left:45%;top:-2.4%;transform:rotate(-5deg)}
+.hxb .t2{left:73%;top:4.6%;transform:rotate(7deg)}
+.hxb .sculpt{position:absolute;z-index:7;left:57%;top:-12%;width:clamp(120px,13vw,210px);aspect-ratio:746/706;pointer-events:none}
+.hxb .sculpt img{width:100%;height:100%;display:block;transform:rotate(14deg);filter:drop-shadow(0 22px 22px rgba(35,35,35,.26)) drop-shadow(0 3px 4px rgba(35,35,35,.12))}
+
+@media (max-width:900px){
+  .hxb h1 .big{white-space:normal;font-size:clamp(62px,21vw,150px);line-height:.82}
+  .hxb h1 .sub{text-align:left;font-size:clamp(26px,7.4vw,40px)}
+  .hxb .flyer{position:relative;left:auto;top:auto;width:auto;transform:rotate(-1deg)}
+  .hxb .table{height:auto;aspect-ratio:1/.92;margin-top:44px}
+  .hxb .p1{left:2%;top:4%;width:52%;height:90%}
+  .hxb .p2{left:50%;top:0;width:46%;height:60%}
+  .hxb .p3{display:none}
+  .hxb .t1{left:16%;top:0}.hxb .t2{left:64%;top:-3%}
+  .hxb .sculpt{left:auto;right:4%;top:auto;bottom:0;width:34vw}
+}
+
+/* ---------- why: one big image, the problem in real numbers, and the turn ---------- */
+.why{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:min(92vh,880px);background:var(--ink);color:var(--porcelain)}
+.why figure{margin:0;position:relative;overflow:hidden}
+.why figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.04) translate3d(0,var(--wy,0),0);transition:transform 1.2s var(--ease)}
+.why .copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,6vw,96px) clamp(24px,5vw,88px)}
+.why h2{font-size:clamp(38px,4.2vw,64px);line-height:.98;margin:0;max-width:11em;text-wrap:balance}
+.why h2 span{color:var(--citron)}
+.why .nums{margin:clamp(36px,4vw,56px) 0 0;display:grid;gap:clamp(22px,2.4vw,30px)}
+.why .nums div{display:grid;grid-template-columns:clamp(130px,11.5vw,200px) minmax(0,1fr);gap:22px;align-items:baseline;padding-top:clamp(18px,2vw,24px);border-top:1px solid rgba(250,249,246,.18)}
+.why dt{font:500 clamp(40px,4.4vw,68px)/.9 var(--poster);font-stretch:80%;font-weight:760;letter-spacing:-.01em;min-width:3.2ch;white-space:nowrap}
+.why dd{margin:0;font-size:clamp(15px,1.15vw,17px);line-height:1.45;color:rgba(250,249,246,.8);max-width:24em}
+.why dd cite{display:block;font-style:normal;font-size:12px;color:rgba(250,249,246,.5);margin-top:4px}
+.why dd cite a{color:inherit}
+.why .turn{margin:clamp(36px,4vw,52px) 0 0;font:400 clamp(19px,1.5vw,23px)/1.5 var(--edit);max-width:28em}
+.why .turn b{font-weight:400;background:var(--citron);color:var(--ink);padding:0 .18em}
+@media (max-width:900px){
+  .why{grid-template-columns:1fr;min-height:0}
+  .why figure{aspect-ratio:4/4.4}
+  .why .nums div{grid-template-columns:1fr;gap:8px}
+}
+
+/* path cards: the flower replaces the old oval decoration */
+.path .orb{display:none}
+.path::after{content:"";position:absolute;right:-34px;top:-30px;width:170px;aspect-ratio:746/706;background:url(../assets/flower-pearl-sm.webp) center/contain no-repeat;transform:rotate(18deg);opacity:.9;filter:drop-shadow(0 14px 16px rgba(35,35,35,.16));pointer-events:none}
+.path.ho::after{transform:rotate(-12deg)}
+@media (max-width:900px){.path::after{width:120px;right:-24px;top:-22px}}
