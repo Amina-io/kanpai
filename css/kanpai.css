@@ -132,3 +132,46 @@ h2 em,h3 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-
 .path::after{content:"";position:absolute;right:-34px;top:-30px;width:170px;aspect-ratio:746/706;background:url(../assets/flower-pearl-sm.webp) center/contain no-repeat;transform:rotate(18deg);opacity:.9;filter:drop-shadow(0 14px 16px rgba(35,35,35,.16));pointer-events:none}
 .path.ho::after{transform:rotate(-12deg)}
 @media (max-width:900px){.path::after{width:120px;right:-24px;top:-22px}}
+
+/* ================= tactile layer =================
+   Everything here is static texture (no animation) so it costs almost nothing. */
+:root{
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .13 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+/* 1. porcelain reads as paper: a fine grain over the whole page */
+body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;background:var(--grain);opacity:.13;mix-blend-mode:multiply}
+
+/* 2. photos read as flash prints: slightly blown highlights, vignette, film grain, real paper border */
+.hxb .pr{background:#fdfcf7;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(35,35,35,.05),2px 3px 0 -1px rgba(35,35,35,.06),0 28px 44px -22px rgba(35,35,35,.5)}
+.hxb .pr img{filter:contrast(1.1) saturate(1.06) brightness(1.03)}
+.hxb .pr::after{content:"";position:absolute;inset:9px 9px 30px;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.16),transparent 45%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.32)),var(--grain);background-size:auto,auto,180px;mix-blend-mode:normal;opacity:.9}
+.why figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 45% 35%,rgba(255,255,255,.12),transparent 40%),radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.38)),var(--grain);background-size:auto,auto,200px}
+.why figure img{filter:contrast(1.08) saturate(1.05)}
+
+/* 3. the citron flyer is a sheet of paper: fibres, a fold crease, a lifted corner */
+.hxb .flyer{background:var(--fibre),linear-gradient(90deg,transparent 47.6%,rgba(35,35,35,.06) 48%,rgba(255,255,255,.35) 48.4%,transparent 49%),linear-gradient(160deg,#eef8c6,var(--citron) 55%,#e0efa8);background-size:300px,auto,auto}
+.hxb .flyer::after{content:"";position:absolute;right:0;bottom:0;width:34px;height:34px;background:linear-gradient(135deg,rgba(0,0,0,0) 50%,#f4f9dc 50%,#d6e69a);box-shadow:-2px -2px 4px rgba(35,35,35,.12)}
+
+/* 4. buttons feel pressable: soft rubber highlight on top, weight underneath */
+.btn.primary{background:linear-gradient(180deg,#3a3a3a,#1e1e1e);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 -2px 0 rgba(0,0,0,.35) inset,0 2px 0 #0f0f0f,0 12px 22px -12px rgba(35,35,35,.8)}
+.btn.primary:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 2px 6px rgba(0,0,0,.5) inset,0 0 0 #0f0f0f}
+.btn.outline{box-shadow:0 2px 0 rgba(35,35,35,.85)}
+.btn.outline:active{transform:translateY(2px);box-shadow:0 0 0 rgba(35,35,35,.85)}
+
+/* 5. the dark section is printed: grain on ink, numbers set like letterpress */
+.why{position:relative;background:var(--grain),var(--ink);background-size:200px,auto}
+.why dt{text-shadow:0 1px 0 rgba(0,0,0,.7),0 -1px 0 rgba(255,255,255,.08)}
+.why .turn b{box-shadow:0 1px 0 rgba(0,0,0,.25)}
+
+/* 6. step cards become index cards: ruled line, paper tone, slight lift */
+.step{background:linear-gradient(transparent 63px,rgba(35,35,35,.07) 63px,rgba(35,35,35,.07) 64px,transparent 64px),#fdfcf7!important;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 30px -24px rgba(35,35,35,.4)}
+.step:nth-child(2){transform:rotate(.6deg)}.step:nth-child(3){transform:rotate(-.5deg)}
+
+/* footer social links */
+footer .social{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+footer .social a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:500}
+footer .social svg{width:20px;height:20px;flex:none}
+footer .social a:hover{opacity:.7}
+
+@media (prefers-reduced-motion:reduce){.step:nth-child(n){transform:none}}

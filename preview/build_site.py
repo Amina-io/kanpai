@@ -35,9 +35,9 @@ HERO = f'''<section class="hx hxb" aria-labelledby="hero-title">
         <p class="launch">{PIN}Launching in San Francisco. Coming to more cities soon.</p>
       </div>
       <div class="table" data-depth-root>
-        <figure class="pr p1" data-depth="6"><img src="assets/e3.jpg" alt="Friends reading together on the floor at a reading party" width="900" height="1165"><figcaption>Reading parties</figcaption></figure>
-        <figure class="pr p2" data-depth="11"><img src="assets/e1.jpg" alt="Two people talking over laptops at a hack night" width="900" height="1165" style="object-position:50% 30%"><figcaption>Hack nights</figcaption></figure>
-        <figure class="pr p3" data-depth="15"><img src="assets/e2.jpg" alt="Two people reading paperbacks at a book club" width="900" height="1165" style="object-position:50% 55%"><figcaption>Book clubs</figcaption></figure>
+        <figure class="pr p1" data-depth="6"><img src="assets/e2.jpg" alt="Two people reading paperbacks side by side at a book club" width="900" height="1165" style="object-position:50% 45%"><figcaption>Book clubs</figcaption></figure>
+        <figure class="pr p2" data-depth="11"><img src="assets/e1.jpg" alt="Two people talking over laptops at a hack night" width="900" height="1165" style="object-position:50% 12%"><figcaption>Hack nights</figcaption></figure>
+        <figure class="pr p3" data-depth="15"><img src="assets/e5.jpg" alt="Two friends jogging together at a run club" width="900" height="1164" style="object-position:50% 45%"><figcaption>Run clubs</figcaption></figure>
         <span class="tape s t1" aria-hidden="true"></span><span class="tape c t2" aria-hidden="true"></span>
         <div class="sculpt" aria-hidden="true"><img src="assets/flower-pearl-sm.webp" alt="" width="373" height="353"></div>
       </div>
@@ -46,7 +46,7 @@ HERO = f'''<section class="hx hxb" aria-labelledby="hero-title">
 </section>'''
 
 WHY = '''<section class="why" id="why" aria-labelledby="why-title">
-  <figure><img src="assets/e4.jpg" alt="Friends laughing together over drinks at a salon" width="900" height="1165" loading="lazy"></figure>
+  <figure><img src="assets/e3.jpg" alt="Friends piled on the floor reading together at a reading party" width="900" height="1165" loading="lazy"></figure>
   <div class="copy">
     <h2 id="why-title" class="rv">We’ve never been more connected. <span>So why aren’t we together?</span></h2>
     <dl class="nums">
@@ -57,6 +57,12 @@ WHY = '''<section class="why" id="why" aria-labelledby="why-title">
     <p class="turn rv">Hosts already have the room and the trust, but they often pay for it out of their own pockets. Kanpai lets brands fund those gatherings directly, <b>so the money follows the people.</b></p>
   </div>
 </section>'''
+
+FOOT = '''<nav aria-label="Kanpai elsewhere" class="social">
+    <a href="https://www.instagram.com/kanpaievents/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a>
+    <a href="https://x.com/kanpaievents" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></svg><span>@kanpaievents</span></a>
+    <a href="https://amina-io.com" target="_blank" rel="noopener">amina-io.com</a>
+  </nav>'''
 
 JS_B = '''<script>{const t=document.querySelector("[data-depth-root]"),w=document.querySelector(".why figure img");
 const ok=!matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -80,6 +86,7 @@ s = s.replace('<img class="lockup rv wmk" data-v="vertical-mono" src="brand/kanp
 # hero, then the new problem section replaces rooms + problem
 s = re.sub(r'<section class="hero".*?</section>', HERO, s, count=1, flags=re.S)
 s = re.sub(r'<section class="sec rule" id="rooms".*?</section>\n\n?<section class="sec problem rule".*?</section>', WHY, s, count=1, flags=re.S)
+s = re.sub(r'<nav aria-label="Footer">.*?</nav>', FOOT, s, count=1, flags=re.S)
 # no eyebrow labels anywhere
 s = re.sub(r'<span class="label[^"]*">[^<]*</span>', '', s)
 # drop the old wordmark switcher; add hero/why interactions
