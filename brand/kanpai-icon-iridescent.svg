@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs>
+  <linearGradient id="iri" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E4DEF6"/>
+    <stop offset=".2" stop-color="#C3B8E6"/>
+    <stop offset=".42" stop-color="#A9D6CB"/>
+    <stop offset=".6" stop-color="#F0C4CF"/>
+    <stop offset=".8" stop-color="#D9E88A"/>
+    <stop offset="1" stop-color="#CFC6EE"/>
+  </linearGradient>
+  <radialGradient id="sheen" cx=".32" cy=".28" r=".55">
+    <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+  <ellipse cx="26.54" cy="27.46" rx="24.10" ry="19.50" transform="rotate(-38 26.54 27.46)" fill="url(#iri)"/>
+  <ellipse cx="26.54" cy="72.54" rx="24.10" ry="19.50" transform="rotate(-38 26.54 72.54)" fill="url(#iri)"/>
+  <ellipse cx="73.46" cy="27.46" rx="24.10" ry="19.50" transform="rotate(-38 73.46 27.46)" fill="url(#iri)"/>
+  <ellipse cx="73.46" cy="72.54" rx="24.10" ry="19.50" transform="rotate(-38 73.46 72.54)" fill="url(#iri)"/>
+  <ellipse cx="26.54" cy="27.46" rx="24.10" ry="19.50" transform="rotate(-38 26.54 27.46)" fill="url(#sheen)"/>
+  <ellipse cx="26.54" cy="72.54" rx="24.10" ry="19.50" transform="rotate(-38 26.54 72.54)" fill="url(#sheen)"/>
+  <ellipse cx="73.46" cy="27.46" rx="24.10" ry="19.50" transform="rotate(-38 73.46 27.46)" fill="url(#sheen)"/>
+  <ellipse cx="73.46" cy="72.54" rx="24.10" ry="19.50" transform="rotate(-38 73.46 72.54)" fill="url(#sheen)"/>
+</svg>

@@ -3,347 +3,478 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kanpai: sponsors for the gatherings that bring people together</title>
-<meta name="description" content="Kanpai is where community hosts list their gatherings and sponsors find the ones worth backing. Supper clubs, salons, run clubs, hack nights. Now in beta in San Francisco.">
-<meta name="theme-color" content="#0d0b10">
-<link rel="apple-touch-icon" href="assets/kanpai-avatar.png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Kanpai — Real-World Communities, Sponsored</title>
+<meta name="description" content="Good things happen when people get together. Kanpai connects real-world communities with sponsors.">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="canonical" href="https://kanpai.events/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Kanpai">
 <meta property="og:url" content="https://kanpai.events/">
-<meta property="og:title" content="Kanpai: good things happen when people get together">
-<meta property="og:description" content="Where community hosts list their gatherings and sponsors find the ones worth backing. Beta, San Francisco first.">
-<meta property="og:image" content="https://kanpai.events/og.png">
+<meta property="og:title" content="Kanpai — Real-World Communities, Sponsored">
+<meta property="og:description" content="Good things happen when people get together. Kanpai connects real-world communities with sponsors.">
+<meta property="og:image" content="https://kanpai.events/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Kanpai flower and wordmark on soft lime">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kanpai: good things happen when people get together">
-<meta name="twitter:description" content="Where community hosts list their gatherings and sponsors find the ones worth backing. Beta, San Francisco first.">
-<meta name="twitter:image" content="https://kanpai.events/og.png">
+<meta name="twitter:site" content="@kanpaievents">
+<meta name="twitter:title" content="Kanpai — Real-World Communities, Sponsored">
+<meta name="twitter:description" content="Good things happen when people get together. Kanpai connects real-world communities with sponsors.">
+<meta name="twitter:image" content="https://kanpai.events/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Zen+Old+Mincho:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Instrument Serif";src:url(assets/fonts/InstrumentSerif-Regular.woff2) format("woff2");font-display:block}
-:root{--night:#0d0b10;--plum:#251c2e;--lilac:#c9a7ff;--rose:#ff8fc7;--butter:#ffe7a3;--cloud:#f6f2f8;--muted:#cfc7d8;
---zen:"Zen Old Mincho",serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--pad:clamp(20px,6vw,96px)}
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/InstrumentSerif-Regular.woff2) format("woff2");font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/InstrumentSerif-Italic.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{
+  --porcelain:#FAF9F6;--ink:#232323;--sea:#C8E0D9;--opal:#D7D2EB;--petal:#EDD1D6;--citron:#DDEB96;--lime:#E8F5BB;
+  --muted:#5E5B58;--line:rgba(35,35,35,.12);--card:#fff;
+  --iri:linear-gradient(135deg,#E4DEF6 0%,#C3B8E6 20%,#A9D6CB 42%,#F0C4CF 60%,#D9E88A 80%,#CFC6EE 100%);
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Zen Old Mincho","Instrument Serif",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --shadow:0 1px 2px rgba(35,35,35,.04),0 14px 36px -14px rgba(35,35,35,.18);
+  --pad:clamp(20px,4vw,56px);--max:1240px;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--cloud);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;background-image:url(assets/grain.png),url(assets/dither.png);background-size:256px,64px;opacity:.5;mix-blend-mode:overlay}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--porcelain);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--zen);font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
-p{margin:0;line-height:1.6;color:var(--muted);text-wrap:pretty}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lilac)}
-.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:var(--cloud);white-space:nowrap;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.chip.butter{background:rgba(255,231,163,.92);border-color:var(--butter);color:var(--night)}
-.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--butter);box-shadow:0 0 10px var(--butter);animation:pulse 2.4s ease-in-out infinite}
-.btn{display:inline-flex;justify-content:center;align-items:center;font:600 16px/1 var(--sans);padding:16px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .2s,background-color .2s,opacity .2s;min-height:48px}
-.btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--cloud);color:var(--night)}
-.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.26);color:var(--cloud);font-weight:500}
-.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
-.sparkle{display:block;width:var(--s,20px);height:var(--s,20px)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.label{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px}
+.label::before{content:"";width:18px;height:1px;background:currentColor;opacity:.6}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 24px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--ink);transition:transform .2s,background-color .2s,color .2s,box-shadow .2s}
+.btn.primary{background:var(--ink);color:var(--porcelain)}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(35,35,35,.5)}
+.btn.outline{background:transparent;color:var(--ink)}
+.btn.outline:hover{background:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn svg{width:16px;height:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font:500 12px/1 var(--sans);background:rgba(255,255,255,.78);border:1px solid rgba(35,35,35,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);white-space:nowrap}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:#B9D65A;box-shadow:0 0 0 3px var(--lime)}
 
 /* nav */
-.nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px clamp(16px,3.4vw,48px)}
-.nav .links{display:flex;align-items:center;gap:26px}
-.nav .links a:not(.btn){font-size:15px;text-decoration:none;opacity:.92}
-.nav .links .btn{padding:12px 20px;font-size:15px;min-height:44px}
-.kmark{height:30px;width:auto;display:block;color:var(--cloud)}
-.menu-btn{display:none;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:var(--cloud);cursor:pointer;align-items:center;justify-content:center}
-.nav .mobile-mark{display:none}
+.nav{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav .logo img{height:34px;width:auto;display:block}
+.nav .links{font-family:var(--sans);display:flex;align-items:center;gap:30px}
+.nav .links a:not(.btn){font-size:15px;text-decoration:none;opacity:.8}
+.nav .links a:not(.btn):hover{opacity:1}
+.nav .btn{min-height:42px;padding:11px 18px;font-size:14px}
 
 /* hero */
-.hero{position:relative;min-height:min(100svh,980px);overflow:hidden;isolation:isolate}
-.hero .glow{position:absolute;inset:-20px;z-index:-2;background:url(assets/glow.jpg) center/cover;opacity:.85;animation:drift 16s ease-in-out infinite alternate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,11,16,.1),rgba(13,11,16,.35) 45%,var(--night))}
-.scan{position:absolute;left:0;right:0;top:0;height:90px;z-index:5;pointer-events:none;opacity:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.16) 0 1px,transparent 1px 4px);animation:scan 1.1s cubic-bezier(.6,0,.4,1) 1s forwards}
-.hero-inner{position:relative;max-width:1440px;margin:0 auto;padding:104px clamp(20px,7vw,110px) 120px}
-.wordmark{display:block;width:100%;max-width:1120px;margin:0 auto;height:auto;overflow:visible;color:var(--cloud)}
-.wm-p rect{opacity:0;animation:pop .01s linear var(--d) forwards}
-.wm-v{clip-path:inset(0 100% 0 0);animation:wipe 1.3s cubic-bezier(.6,0,.2,1) .5s forwards}
-.hero-copy{position:relative;z-index:3;max-width:600px;margin:clamp(28px,4vw,48px) auto 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-.hero-copy h1{font-size:clamp(32px,3.2vw,46px)}
-.hero-copy p{font-size:clamp(16px,1.3vw,18px)}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.fine{font-size:14px;color:var(--muted)}
-.cards{position:absolute;inset:0;pointer-events:none}
-.card-wrap{position:absolute;z-index:2;pointer-events:auto}
-.card-wrap.left{left:clamp(24px,8.6vw,124px);top:560px}
-.card-wrap.right{right:clamp(24px,7vw,100px);top:510px}
-.card{position:relative;width:260px;height:330px;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.left .card{transform:rotate(-6deg)}.right .card{transform:rotate(5deg)}
-.card:hover{transform:rotate(0) scale(1.04)}
-.frame{position:absolute;inset:0;opacity:0;animation:6.6s steps(1,end) infinite}
-.frame:nth-child(1){animation-name:f0}.frame:nth-child(2){animation-name:f1}.frame:nth-child(3){animation-name:f2}
-.right .frame{animation-delay:-2.2s}
-.frame img{width:100%;height:100%;object-fit:cover}
-.frame .meta{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(180deg,rgba(13,11,16,0),rgba(13,11,16,.88));display:flex;flex-direction:column;gap:8px}
-.frame .t{font-family:var(--zen);font-size:22px}
-.frame .w{font-size:13px;color:var(--muted)}
-.frame .chips{display:flex;gap:6px;flex-wrap:wrap}
-.deco{position:absolute;z-index:3;pointer-events:none;height:auto}
-.deco.cd-d{width:90px;left:-30px;top:-62px;z-index:-1}.deco.cd-m{display:none}
-.deco.book{width:92px;left:400px;top:832px;transform:rotate(-10deg)}
-.tw{position:absolute;z-index:4;animation:tw 4s ease-in-out infinite}
-.rise{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) var(--rd,2s) forwards}
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(64px,8vw,112px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,5.4vw,78px)}
+.hero h1 em{font-style:italic}
+.hero .lede{font-size:clamp(17px,1.4vw,19px);max-width:34em;margin-top:26px;color:#3b3937}
+.hero .launch{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:15px;font-weight:500}
+.hero .launch svg{width:18px;height:18px;flex:none}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stage{position:relative;aspect-ratio:1/1.02;border-radius:32px;overflow:hidden;background:#efedf3 url(assets/tex/tex-silk-sm.jpg) center/cover;box-shadow:var(--shadow);isolation:isolate}
+.stage::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);pointer-events:none}
+.stage .sym{position:absolute;left:50%;top:44%;width:52%;translate:-50% -50%;filter:drop-shadow(0 24px 30px rgba(120,110,150,.28));animation:float 9s ease-in-out infinite}
+.stage .sym svg{width:100%;height:auto;overflow:visible}
+.ev{position:absolute;display:flex;gap:12px;align-items:center;padding:10px 16px 10px 10px;border-radius:20px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
+.ev img{width:56px;height:56px;border-radius:14px;object-fit:cover}
+.ev b{display:block;font:400 21px/1.1 var(--serif)}
+.ev span{font-size:13px;color:var(--muted)}
+.ev.a{left:6%;bottom:9%;animation:float 11s ease-in-out -3s infinite}
+.ev.b{right:6%;top:8%;animation:float 10s ease-in-out -6s infinite}
+.stage .cheers{position:absolute;right:7%;bottom:12%}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
-/* ticker */
-.ticker{overflow:hidden;border-block:1px solid rgba(255,255,255,.12);padding:18px 0;background:rgba(255,255,255,.03)}
-.ticker .track{display:flex;width:max-content;animation:tick 34s linear infinite}
-.ticker span{display:inline-flex;align-items:center;gap:22px;padding-right:22px;font-family:var(--zen);font-size:clamp(18px,1.6vw,22px);white-space:nowrap}
-
-/* sections */
+/* section shells */
 section{position:relative}
-.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
-.mission{padding-block:clamp(64px,9vw,120px)}
-.mission .grid{display:grid;grid-template-columns:7fr 1fr 4fr;gap:24px;align-items:center}
-.mission .text{display:flex;flex-direction:column;gap:22px}
-.mission h2{font-size:clamp(32px,3.7vw,52px)}
-.mission p{font-size:clamp(16px,1.35vw,19px)}
-.mission .photo{grid-column:3;position:relative;height:380px}
-.mission .photo img.main{width:300px;height:360px;object-fit:cover;border-radius:26px;transform:rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.5)}
-.mission .photo .glass{position:absolute;left:-70px;top:170px;width:120px}
-.mission .photo .chip{position:absolute;left:200px;top:316px}
-.how{padding-block:40px clamp(64px,9vw,120px)}
-.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin-bottom:44px}
-.head-row h2,.sponsors h2{font-size:clamp(32px,3.2vw,46px)}
-.stack{display:flex;flex-direction:column;gap:14px}
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.steps h3{font-size:26px;margin-bottom:4px}
-.step{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-.step .n{font-family:var(--zen);font-size:30px;line-height:1;min-width:22px}
-.step b{display:block;font-size:17px;font-weight:600;margin-bottom:4px}
-.step p{font-size:15px;line-height:1.5}
-.sponsors{margin:0 clamp(12px,3.4vw,48px);padding:clamp(44px,6vw,88px) clamp(20px,3.4vw,48px);border-radius:clamp(30px,3vw,40px);background:var(--plum);overflow:hidden;isolation:isolate}
-.sponsors::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/glow.jpg) center/cover;opacity:.35}
-.sponsors .lead{max-width:780px;display:flex;flex-direction:column;gap:18px;margin-bottom:40px}
-.sponsors .lead p{color:var(--cloud);font-size:clamp(16px,1.35vw,19px)}
-.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:40px}
-.why div{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-.why b{font-size:17px;font-weight:600}
-.why p{font-size:15px;line-height:1.5}
-.sponsors .cta-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.sponsors .phone{position:absolute;right:56px;bottom:40px;width:170px;transform-origin:50% 90%}
-.final{padding:clamp(80px,10vw,140px) var(--pad) clamp(64px,8vw,120px);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
-.final h2{font-size:clamp(40px,4.4vw,64px)}
-.final .cd{width:70px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:32px clamp(20px,3.4vw,48px) 40px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:var(--muted)}
-footer .l{display:flex;align-items:center;gap:12px}
-footer a{text-decoration:none}
+.sec{padding:clamp(72px,9vw,128px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,52px)}
+.sec-head h2{font-size:clamp(38px,4.6vw,62px);margin-top:16px}
+.sec-head p{max-width:30em;color:var(--muted)}
+.rule{border-top:1px solid var(--line)}
 
-/* modal */
-dialog{border:0;padding:0;background:transparent;color:var(--cloud);max-width:min(660px,calc(100vw - 24px));width:100%;max-height:calc(100svh - 24px)}
-dialog::backdrop{background:rgba(8,6,10,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-dialog[open]{animation:modal-in .35s cubic-bezier(.2,.7,.2,1)}
-.sheet{padding:28px clamp(20px,4vw,34px) 30px;border-radius:32px;background:rgba(28,22,34,.62);-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4);border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 100px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);display:flex;flex-direction:column;gap:20px;max-height:calc(100svh - 24px);overflow:auto}
-.sheet .top{display:flex;justify-content:space-between;align-items:center}
-.icon-btn{width:44px;height:44px;border-radius:999px;border:0;background:rgba(255,255,255,.08);color:var(--cloud);cursor:pointer;display:flex;align-items:center;justify-content:center}
-.sheet h2{font-size:clamp(28px,4vw,38px)}
+/* discovery */
+.rooms{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(220px,22vw,300px);gap:16px}
+.room{position:relative;border-radius:24px;overflow:hidden;background:#eee}
+.room img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.room:hover img{transform:scale(1.04)}
+.room .tag{position:absolute;left:14px;bottom:14px;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:16px;background:rgba(250,249,246,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.room .tag b{font:400 22px/1.1 var(--serif)}
+.room .tag span{font-size:13px;color:var(--muted)}
+.room.r1{grid-column:span 3;grid-row:span 2}
+.room.r2,.room.r3{grid-column:span 3}
+.room.r4,.room.r5,.room.r6{grid-column:span 2}
+.room.more{background:url(assets/tex/tex-caustics-sm.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.room.more b{font:400 clamp(26px,2.4vw,34px)/1.05 var(--serif)}
+.room.more b em{font-style:italic}
+.room.more span{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* problem */
+.problem .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:end}
+.problem h2{font-size:clamp(40px,5vw,72px)}
+.problem h2 span{color:#8a8582}
+.problem p{font-size:clamp(17px,1.4vw,19px);color:#3b3937}
+.problem .stat{display:flex;gap:28px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.problem .stat div{flex:1}
+.problem .stat b{display:block;font:400 40px/1 var(--serif)}
+.problem .stat span{font-size:13px;color:var(--muted)}
+
+/* solution */
+.solution .lead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+.solution h2{font-size:clamp(40px,5vw,72px);margin-top:16px}
+.solution .lead p{font-size:clamp(17px,1.4vw,19px);color:#3b3937}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,5vw,64px)}
+.step{padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.step .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--porcelain);border:1px solid var(--line);margin-bottom:22px}
+.step .ic svg{width:20px;height:20px}
+.step h3{font-size:28px;margin-bottom:8px}
+.step p{font-size:15px;color:var(--muted)}
+
+/* paths */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.path{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:420px;padding:clamp(28px,3vw,40px);border-radius:28px;border:1px solid rgba(35,35,35,.06)}
+.path.sp{background:linear-gradient(160deg,#E3F0EC 0%,var(--sea) 100%)}
+.path.ho{background:linear-gradient(160deg,#F8E9EC 0%,var(--petal) 100%)}
+.path .who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.path .who svg{width:22px;height:22px}
+.path h3{font-size:clamp(40px,4.2vw,60px);margin:auto 0 18px;padding-top:64px}
+.path p{max-width:26em;color:#3b3937}
+.path .go{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-weight:600;font-size:15px;border-bottom:1px solid currentColor;padding-bottom:3px;align-self:flex-start}
+.path .go svg{width:14px;height:14px;transition:transform .2s}
+.path .go:hover svg{transform:translate(2px,-2px)}
+.path .orb{position:absolute;right:-60px;top:-60px;width:240px;opacity:.5;pointer-events:none;z-index:0}
+.path>*:not(.orb){position:relative;z-index:1}
+
+/* city */
+.city .box{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);padding:clamp(28px,4vw,56px);border-radius:32px;background:linear-gradient(150deg,#EFECF7 0%,var(--opal) 100%);border:1px solid rgba(35,35,35,.06)}
+.city h2{font-size:clamp(38px,4.4vw,58px);margin:18px 0 16px;display:flex;gap:14px;align-items:flex-start}
+.city h2 svg{width:30px;height:30px;flex:none;margin-top:.15em}
+.city p{color:#3b3937;max-width:28em}
+.wl{display:flex;flex-direction:column;gap:12px}
+.wl input,.wl select{width:100%;font:16px var(--sans);color:var(--ink);padding:15px 18px;border-radius:14px;border:1px solid rgba(35,35,35,.14);background:rgba(255,255,255,.88);appearance:none;-webkit-appearance:none}
+.wl select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23232323' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;padding-right:44px}
+.wl input[aria-invalid=true]{border-color:#b4566a}
+.wl .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.wl .msg{font-size:14px;min-height:1.2em}
+.wl .msg.err{color:#a3384f}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* final */
+.final{position:relative;isolation:isolate;margin:0 var(--pad) clamp(16px,2vw,24px);border-radius:36px;overflow:hidden;text-align:center;padding:clamp(88px,12vw,168px) var(--pad);background:var(--lime)}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/tex/tex-glass.jpg) center/cover;mix-blend-mode:soft-light;opacity:.5}
+.final .lockup{display:block;width:clamp(150px,16vw,210px);height:auto;margin:0 auto 40px}
+.final .spark{display:none}
+.final h2{font-size:clamp(52px,8vw,120px);font-style:italic}
+.final p{font-size:clamp(18px,1.6vw,22px);margin-top:20px;color:#3b3937}
+.final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:36px}
+
+footer{max-width:var(--max);margin:0 auto;padding:40px var(--pad) 48px;display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+footer .l{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:26px;width:auto}
+footer nav{display:flex;gap:24px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* dialog */
+dialog{border:0;padding:0;background:transparent;max-width:min(720px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);color:var(--ink)}
+dialog::backdrop{background:rgba(35,35,35,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet{background:var(--porcelain);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 30px 80px -20px rgba(35,35,35,.35);max-height:calc(100dvh - 24px);overflow:auto}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.sheet .top img{height:24px;width:auto}
+.x{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.x svg{width:14px;height:14px}
+.sheet h2{font-size:clamp(32px,4.2vw,44px)}
+.stack{display:flex;flex-direction:column}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pick{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:14px 14px 20px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:background-color .2s,transform .2s}
-.pick:hover{background:rgba(255,255,255,.11);transform:translateY(-2px)}
-.pick:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
-.pick img{width:100%;height:120px;object-fit:cover;border-radius:14px}
-.pick .body{padding:0 6px;display:flex;flex-direction:column;gap:6px}
-.pick .ttl{font-family:var(--zen);font-size:24px}
-.pick p{font-size:14px;line-height:1.5}
+.pick{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:transform .2s,box-shadow .2s}
+.pick:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.pick:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pick img{height:150px;width:100%;object-fit:cover}
+.pick .body{display:flex;flex-direction:column;gap:8px;padding:18px}
+.pick .ttl{font:400 26px/1.05 var(--serif)}
+.pick p{font-size:14px;color:var(--muted)}
+.pick.ho .chip{background:var(--petal)}
+.pick.sp .chip{background:var(--sea)}
 .back{all:unset;cursor:pointer;font-size:14px;color:var(--muted);align-self:flex-start}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--muted);min-width:0}
-.fields input,.fields select{font:16px var(--sans);padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:var(--cloud);width:100%}
-.fields select option{color:#111}
-.fields input::placeholder{color:rgba(246,242,248,.4)}
-.fields input[aria-invalid=true]{border-color:var(--rose)}
+.fields input,.fields select{font:16px var(--sans);padding:13px 16px;border-radius:14px;border:1px solid rgba(35,35,35,.14);background:#fff;color:var(--ink);width:100%}
+.fields input[aria-invalid=true]{border-color:#b4566a}
 .form-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.err{color:var(--rose);font-size:14px;min-height:1em}
-.done{display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 0;text-align:center}
-[hidden]{display:none!important}
+.err{color:#a3384f;font-size:14px;min-height:1em}
+.fine{font-size:13px;color:var(--muted)}
+.done{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 0}
+.done svg{width:84px}
 
-/* motion */
-@keyframes pop{to{opacity:1}}
-@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
-@keyframes scan{0%{transform:translateY(-120px);opacity:0}10%{opacity:1}100%{transform:translateY(960px);opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes f0{0%,33%{opacity:1}33.4%,100%{opacity:0}}
-@keyframes f1{0%,33.3%{opacity:0}33.4%,66.6%{opacity:1}66.7%,100%{opacity:0}}
-@keyframes f2{0%,66.6%{opacity:0}66.7%,100%{opacity:1}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes tick{to{transform:translateX(-50%)}}
-@keyframes tw{0%,80%,100%{transform:scale(1)}88%{transform:scale(1.5) rotate(45deg)}}
-@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-2deg)}}
-@keyframes drift{to{transform:scale(1.08) translateX(-30px)}}
-@keyframes pulse{50%{opacity:.5}}
-@keyframes modal-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
-.spin{animation:spin 14s linear infinite}
-.sway{animation:sway 5s ease-in-out infinite;transform-origin:50% 90%}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.iri-shift stop{animation:none}
 
-/* tablet + phone */
-@media (max-width:1280px){
-  .cards{position:static;display:flex;justify-content:center;gap:24px;margin-top:48px}
-  .card-wrap{position:relative;left:auto!important;right:auto!important;top:auto!important}
-  .card-wrap.right{display:none}
-  .deco.cd-m{display:block;width:72px;right:-28px;top:-26px}
-  .deco.book{display:none}
-  .tw{display:none}
-  .mission .grid{grid-template-columns:1fr}
-  .mission .photo{grid-column:1;height:auto;display:flex;justify-content:center;padding:20px 0 40px}
-  .mission .photo .glass{left:auto;right:8%;top:-10px;width:90px}
-  .mission .photo .chip{left:50%;top:auto;bottom:24px;transform:translateX(-50%)}
-  .why{grid-template-columns:1fr 1fr}
-  .sponsors .phone{width:120px;right:24px;bottom:24px}
+@media (max-width:960px){
+  .hero .wrap,.problem .wrap,.solution .lead,.city .box{grid-template-columns:1fr}
+  .stage{max-width:560px;width:100%;margin:0 auto}
+  .rooms{grid-template-columns:repeat(2,1fr);grid-auto-rows:240px}
+  .room.r1{grid-column:span 2;grid-row:span 1}
+  .room.r2,.room.r3,.room.r4,.room.r5,.room.r6{grid-column:span 1}
+  .room.more{grid-column:span 2}
+  .steps{grid-template-columns:1fr}
+  .paths{grid-template-columns:1fr}
+  .path{min-height:360px}
+  .path .orb{width:170px;right:-50px;top:-50px}
+  .nav .links a:not(.btn){display:none}
 }
-@media (max-width:720px){
-  .nav .links{display:none}
-  .nav .links.open{display:flex;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;align-items:stretch;gap:6px;padding:14px;border-radius:24px;background:rgba(28,22,34,.85);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.16)}
-  .nav .links.open a:not(.btn){padding:12px}
-  .menu-btn{display:inline-flex}
-  .nav .mobile-mark{display:block}
-  .nav .beta-wide{display:none}
-  .hero-inner{padding:84px 20px 56px}
-  .beta-mobile{display:flex!important;margin-bottom:18px}
-  .hero-copy{text-align:left;align-items:stretch}
-  .ctas{flex-direction:column}
-  .ctas .btn{width:100%}
-  .fine{text-align:center}
-  .card{width:min(300px,80vw);height:360px}
-  .deco.cd-m{right:-8px;top:-20px;width:60px}
-  .cards{position:relative}
-  .steps,.why,.fields,.picks{grid-template-columns:1fr}
-  .sponsors .phone{display:none}
-  .final .btn{width:100%}
-  .final .ctas{align-self:stretch}
-  .pick img{height:96px}
+@media (max-width:560px){
+  body{font-size:16px}
+  .nav .wrap{height:64px}
+  .nav .logo img{height:28px}
+  .hero{padding-top:28px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .stage{aspect-ratio:1/1.08;border-radius:26px}
+  .ev{padding:8px 12px 8px 8px;gap:10px;border-radius:16px}
+  .ev img{width:44px;height:44px;border-radius:11px}
+  .ev b{font-size:18px}
+  .ev span{font-size:12px}
+  .ev.a{left:4%;bottom:5%}.ev.b{right:4%;top:5%}
+  .stage .cheers{display:none}
+  .rooms{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 6px;scrollbar-width:none}
+  .rooms::-webkit-scrollbar{display:none}
+  .room{flex:0 0 78%;height:360px;scroll-snap-align:center}
+  .room.r1{height:360px}
+  .problem .stat{flex-direction:column;gap:18px}
+  .picks,.fields{grid-template-columns:1fr}
+  .pick img{height:110px}
+  .final{border-radius:28px}
+  footer{flex-direction:column;align-items:flex-start}
 }
+/* entrance: flower blooms petal by petal, wordmark rises beneath, curtain lifts */
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--porcelain);animation:introOut .7s cubic-bezier(.7,0,.2,1) 2.05s forwards;cursor:pointer}
+.intro .lk{display:flex;flex-direction:column;align-items:center;gap:22px}
+.intro svg{width:clamp(76px,9vw,104px);height:auto;overflow:visible}
+.intro .pt{transform-box:fill-box;transform-origin:center;opacity:0;animation:petal .9s cubic-bezier(.2,.9,.25,1.15) forwards}
+.intro .pt:nth-child(2){animation-delay:.12s}.intro .pt:nth-child(4){animation-delay:.24s}.intro .pt:nth-child(3){animation-delay:.36s}
+.intro .pt:first-child{animation-delay:0s}
+.intro .wm{height:clamp(44px,5.4vw,64px);width:auto;opacity:0;transform:translateY(14px);animation:wm .9s cubic-bezier(.2,.7,.2,1) .7s forwards}
+@keyframes petal{0%{opacity:0;transform:scale(.2) rotate(-40deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes wm{to{opacity:1;transform:none}}
+@keyframes introOut{to{opacity:0;transform:translateY(-3%);visibility:hidden}}
+html.intro-on .hero .rv{transition-delay:calc(var(--d,0s) + 2.2s)}
+html.no-intro .intro{display:none}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;animation-delay:0s!important;scroll-behavior:auto!important}
-  .wm-p rect,.rise{opacity:1}
-  .wm-v{clip-path:none}
-  .frame:not(:first-child){opacity:0!important}.frame:first-child{opacity:1!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
 }
 </style>
+<script>try{if(sessionStorage.getItem("kanpai-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro");else{document.documentElement.classList.add("intro-on");sessionStorage.setItem("kanpai-intro","1")}}catch(e){document.documentElement.classList.add("intro-on")}</script>
 </head>
 <body>
 
-<header class="nav">
-  <span class="mobile-mark"><svg class="kmark" aria-hidden="true" viewBox="38 14 556 353"><defs><clipPath id="kmc1"><path clip-rule="evenodd" d="M0 0H1500V420H0Z M42.0 14.0H294.0V364.0H42.0Z"/></clipPath></defs><g fill="currentColor"><path d="M445.90000000000003 361.05Q422.8 361.05 401.185 346.69500000000005Q379.57 332.34000000000003 364.39000000000004 299.01Q357.79 284.16 353.665 268.98Q349.54 253.8 347.56000000000006 240.6Q345.58000000000004 227.39999999999998 345.58000000000004 218.82Q345.58000000000004 208.26 347.89 206.94Q354.16 207.6 368.845 201.66Q383.53000000000003 195.72 403.82500000000005 184.17000000000002Q424.12 172.62 447.71500000000003 156.285Q471.31 139.95 495.235 119.49Q519.1600000000001 99.03 541.27 75.27Q563.38 51.50999999999999 580.21 25.439999999999998Q582.52 21.810000000000002 583.84 20.159999999999997Q585.1600000000001 18.50999999999999 586.48 18.50999999999999Q588.13 18.50999999999999 589.45 19.994999999999976Q590.77 21.47999999999996 590.77 23.129999999999995Q590.77 25.769999999999982 588.46 29.399999999999977Q572.62 55.79999999999998 551.0050000000001 81.04499999999999Q529.3900000000001 106.28999999999999 504.97 128.39999999999998Q480.55 150.51 455.8 168.32999999999998Q431.05 186.14999999999998 408.61 198.02999999999997Q386.17 209.91 369.01 214.2Q368.02000000000004 213.54 368.02000000000004 217.5Q368.02000000000004 223.11 370.33000000000004 235.485Q372.64000000000004 247.86 377.42500000000007 263.53499999999997Q382.21000000000004 279.21 389.14000000000004 295.38Q401.68 324.75 418.675 335.805Q435.67 346.86 453.82 346.86Q465.37 346.86 477.58000000000004 342.24Q489.79 337.62 500.02 329.53499999999997Q510.25 321.45 515.86 310.56Q517.84 307.26 518.83 307.26Q521.1400000000001 307.26 521.1400000000001 309.9Q521.1400000000001 310.89 520.6450000000001 312.04499999999996Q520.1500000000001 313.2 518.5 316.83Q513.88 326.07 503.155 336.46500000000003Q492.43 346.86 477.745 353.95500000000004Q463.06 361.05 445.90000000000003 361.05ZM165.73000000000002 356.76Q143.29000000000002 356.76 122.33500000000001 350.655Q101.38 344.55 84.715 332.67Q68.05 320.79 58.315 303.63Q48.58 286.47 48.58 264.69Q48.58 248.85 53.365 236.475Q58.150000000000006 224.1 65.245 215.85Q72.34 207.6 79.435 203.31Q86.53 199.01999999999998 91.15 199.01999999999998Q94.45 199.01999999999998 94.45 201.0Q94.45 202.64999999999998 92.80000000000001 203.64Q85.21000000000001 207.6 77.29 215.19Q69.37 222.78 64.09 234.99Q58.81 247.2 58.81 265.35Q58.81 285.15 67.225 299.17499999999995Q75.64 313.2 89.33500000000001 322.11Q103.03 331.02 118.87 335.145Q134.71 339.27 149.23000000000002 339.27Q181.57 339.27 209.62 326.73Q237.67000000000002 314.19 260.93500000000006 293.235Q284.20000000000005 272.28 302.02000000000004 246.54Q319.84000000000003 220.8 331.39 194.39999999999998Q335.68 184.82999999999998 341.62 171.46499999999997Q347.56 158.1 354.49 142.92Q361.42 127.73999999999998 368.02 113.21999999999998Q374.62 98.69999999999999 380.065 86.98499999999999Q385.51 75.26999999999998 388.81 69.0Q366.7 71.63999999999999 341.125 73.78499999999998Q315.55 75.92999999999998 292.45000000000005 82.53Q266.71000000000004 89.78999999999999 250.37500000000003 103.64999999999999Q234.04000000000002 117.50999999999999 226.28500000000003 133.68Q218.53 149.85 218.53 164.04Q218.53 181.2 227.11 192.255Q235.69 203.31 251.86 203.31Q264.07000000000005 203.31 273.64000000000004 196.215Q283.21000000000004 189.12 288.82000000000005 177.735Q294.43 166.35 294.43 153.48Q294.43 148.2 293.44000000000005 144.57Q292.45000000000005 140.94 292.45000000000005 138.95999999999998Q292.45000000000005 136.65 294.1 136.65Q296.41 136.65 298.39 140.60999999999999Q301.69 148.2 301.69 155.45999999999998Q301.69 170.97 294.1 183.345Q286.51 195.72 274.63 202.98000000000002Q262.75 210.24 249.55 210.24Q234.04000000000002 210.24 222.65500000000003 202.815Q211.27 195.39 205.0 183.18Q198.73000000000002 170.97 198.73000000000002 156.78Q198.73000000000002 140.60999999999999 207.64000000000001 123.945Q216.55 107.28 236.35 93.585Q256.15 79.88999999999999 288.49 72.63Q315.55 66.69 343.6 64.875Q371.65000000000003 63.06 393.1 61.079999999999984Q404.65000000000003 43.25999999999999 411.91 38.474999999999994Q419.17 33.69 425.11 33.69Q431.05 33.69 434.515 36.98999999999998Q437.98 40.289999999999964 437.98 44.91Q437.98 51.50999999999999 428.90500000000003 58.93499999999999Q419.83000000000004 66.35999999999999 398.38 68.66999999999999Q387.82 88.13999999999999 378.90999999999997 112.06499999999998Q370.0 135.98999999999998 361.09000000000003 162.06Q352.18 188.13 341.62 213.87Q323.8 256.77 299.38 288.945Q274.96000000000004 321.12 241.96000000000004 338.94Q208.96 356.76 165.73000000000002 356.76ZM404.65000000000003 60.41999999999999Q412.90000000000003 59.75999999999999 420.49 55.63499999999999Q428.08000000000004 51.50999999999999 428.08000000000004 46.56Q428.08000000000004 43.25999999999999 424.78000000000003 43.25999999999999Q421.81 43.25999999999999 416.53 47.05499999999999Q411.25 50.849999999999994 404.65000000000003 60.41999999999999Z" clip-path="url(#kmc1)"/></g><g fill="currentColor" shape-rendering="crispEdges" stroke="currentColor" stroke-width="1.2" stroke-linejoin="miter"><rect x="266" y="70" width="28" height="14"/><rect x="238" y="84" width="42" height="14"/><rect x="224" y="98" width="28" height="14"/><rect x="210" y="112" width="28" height="14"/><rect x="196" y="126" width="28" height="14"/><rect x="196" y="140" width="28" height="14"/><rect x="196" y="154" width="28" height="14"/><rect x="196" y="168" width="28" height="14"/><rect x="280" y="168" width="14" height="14"/><rect x="210" y="182" width="14" height="14"/><rect x="280" y="182" width="14" height="14"/><rect x="70" y="196" width="28" height="14"/><rect x="210" y="196" width="70" height="14"/><rect x="56" y="210" width="28" height="14"/><rect x="56" y="224" width="14" height="14"/><rect x="42" y="238" width="28" height="14"/><rect x="42" y="252" width="28" height="14"/><rect x="42" y="266" width="28" height="14"/><rect x="280" y="266" width="14" height="14"/><rect x="42" y="280" width="28" height="14"/><rect x="266" y="280" width="28" height="14"/><rect x="56" y="294" width="14" height="14"/><rect x="252" y="294" width="42" height="14"/><rect x="56" y="308" width="28" height="14"/><rect x="224" y="308" width="56" height="14"/><rect x="70" y="322" width="42" height="14"/><rect x="196" y="322" width="70" height="14"/><rect x="98" y="336" width="140" height="14"/><rect x="126" y="350" width="84" height="14"/></g></svg></span>
-  <span class="chip beta-wide rise" style="--rd:2s"><span class="dot"></span>Beta · applications open for hosts &amp; sponsors</span>
-  <nav class="links" id="menu" aria-label="Main">
-    <a href="#why">About</a>
-    <a href="#how">How it works</a>
-    <a href="#sponsors">For sponsors</a>
-    <button class="btn primary" type="button" data-open="choose">Get involved</button>
-  </nav>
-  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-    <svg aria-hidden="true" viewBox="0 0 18 12" width="18" height="12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 1h18M0 6h18M0 11h18"/></svg>
-  </button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="iri" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4DEF6"><animate attributeName="stop-color" values="#E4DEF6;#C8E0D9;#EDD1D6;#E4DEF6" dur="14s" repeatCount="indefinite"/></stop>
+      <stop offset=".22" stop-color="#C3B8E6"><animate attributeName="stop-color" values="#C3B8E6;#A9D6CB;#F0C4CF;#C3B8E6" dur="14s" repeatCount="indefinite"/></stop>
+      <stop offset=".45" stop-color="#A9D6CB"><animate attributeName="stop-color" values="#A9D6CB;#F0C4CF;#D9E88A;#A9D6CB" dur="14s" repeatCount="indefinite"/></stop>
+      <stop offset=".65" stop-color="#F0C4CF"><animate attributeName="stop-color" values="#F0C4CF;#D9E88A;#C3B8E6;#F0C4CF" dur="14s" repeatCount="indefinite"/></stop>
+      <stop offset=".85" stop-color="#D9E88A"><animate attributeName="stop-color" values="#D9E88A;#C3B8E6;#A9D6CB;#D9E88A" dur="14s" repeatCount="indefinite"/></stop>
+      <stop offset="1" stop-color="#CFC6EE"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx=".32" cy=".28" r=".55">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="ovals">
+      <ellipse cx="26.6" cy="27.5" rx="24.1" ry="19.5" transform="rotate(-38 26.6 27.5)"/>
+      <ellipse cx="26.6" cy="72.5" rx="24.1" ry="19.5" transform="rotate(-38 26.6 72.5)"/>
+      <ellipse cx="73.4" cy="27.5" rx="24.1" ry="19.5" transform="rotate(-38 73.4 27.5)"/>
+      <ellipse cx="73.4" cy="72.5" rx="24.1" ry="19.5" transform="rotate(-38 73.4 72.5)"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="intro" aria-hidden="true" onclick="this.style.display='none';document.documentElement.classList.remove('intro-on')">
+  <div class="lk">
+    <svg viewBox="0 0 100 100"><g fill="url(#iri)">
+      <g class="pt"><ellipse cx="26.6" cy="27.5" rx="24.1" ry="19.5" transform="rotate(-38 26.6 27.5)"/></g>
+      <g class="pt"><ellipse cx="73.4" cy="27.5" rx="24.1" ry="19.5" transform="rotate(-38 73.4 27.5)"/></g>
+      <g class="pt"><ellipse cx="26.6" cy="72.5" rx="24.1" ry="19.5" transform="rotate(-38 26.6 72.5)"/></g>
+      <g class="pt"><ellipse cx="73.4" cy="72.5" rx="24.1" ry="19.5" transform="rotate(-38 73.4 72.5)"/></g>
+    </g></svg>
+    <img class="wm wmk" data-v="wordmark" src="brand/kanpai-wordmark.svg" alt="">
+  </div>
+</div>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Kanpai home"><img class="wmk" data-v="horizontal-mono" src="brand/kanpai-logo-primary.svg" alt="Kanpai" height="34"></a>
+    <nav class="links" aria-label="Main">
+      <a href="#sponsors">For sponsors</a>
+      <a href="#hosts">For hosts</a>
+      <a href="#city">Your city</a>
+      <button class="btn primary" type="button" data-open="choose">Join Kanpai</button>
+    </nav>
+  </div>
 </header>
 
 <main>
-<section class="hero" aria-label="Kanpai">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="scan" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <span class="chip beta-mobile" style="display:none"><span class="dot"></span>Beta · applications open</span>
-    <div><svg class="wordmark" role="img" aria-label="Kanpai" viewBox="38 14 1095 353"><defs><clipPath id="wmc1"><path clip-rule="evenodd" d="M0 0H1500V420H0Z M42.0 14.0H294.0V364.0H42.0Z"/></clipPath></defs><g class="wm-v" fill="currentColor"><path d="M445.90000000000003 361.05Q422.8 361.05 401.185 346.69500000000005Q379.57 332.34000000000003 364.39000000000004 299.01Q357.79 284.16 353.665 268.98Q349.54 253.8 347.56000000000006 240.6Q345.58000000000004 227.39999999999998 345.58000000000004 218.82Q345.58000000000004 208.26 347.89 206.94Q354.16 207.6 368.845 201.66Q383.53000000000003 195.72 403.82500000000005 184.17000000000002Q424.12 172.62 447.71500000000003 156.285Q471.31 139.95 495.235 119.49Q519.1600000000001 99.03 541.27 75.27Q563.38 51.50999999999999 580.21 25.439999999999998Q582.52 21.810000000000002 583.84 20.159999999999997Q585.1600000000001 18.50999999999999 586.48 18.50999999999999Q588.13 18.50999999999999 589.45 19.994999999999976Q590.77 21.47999999999996 590.77 23.129999999999995Q590.77 25.769999999999982 588.46 29.399999999999977Q572.62 55.79999999999998 551.0050000000001 81.04499999999999Q529.3900000000001 106.28999999999999 504.97 128.39999999999998Q480.55 150.51 455.8 168.32999999999998Q431.05 186.14999999999998 408.61 198.02999999999997Q386.17 209.91 369.01 214.2Q368.02000000000004 213.54 368.02000000000004 217.5Q368.02000000000004 223.11 370.33000000000004 235.485Q372.64000000000004 247.86 377.42500000000007 263.53499999999997Q382.21000000000004 279.21 389.14000000000004 295.38Q401.68 324.75 418.675 335.805Q435.67 346.86 453.82 346.86Q465.37 346.86 477.58000000000004 342.24Q489.79 337.62 500.02 329.53499999999997Q510.25 321.45 515.86 310.56Q517.84 307.26 518.83 307.26Q521.1400000000001 307.26 521.1400000000001 309.9Q521.1400000000001 310.89 520.6450000000001 312.04499999999996Q520.1500000000001 313.2 518.5 316.83Q513.88 326.07 503.155 336.46500000000003Q492.43 346.86 477.745 353.95500000000004Q463.06 361.05 445.90000000000003 361.05ZM165.73000000000002 356.76Q143.29000000000002 356.76 122.33500000000001 350.655Q101.38 344.55 84.715 332.67Q68.05 320.79 58.315 303.63Q48.58 286.47 48.58 264.69Q48.58 248.85 53.365 236.475Q58.150000000000006 224.1 65.245 215.85Q72.34 207.6 79.435 203.31Q86.53 199.01999999999998 91.15 199.01999999999998Q94.45 199.01999999999998 94.45 201.0Q94.45 202.64999999999998 92.80000000000001 203.64Q85.21000000000001 207.6 77.29 215.19Q69.37 222.78 64.09 234.99Q58.81 247.2 58.81 265.35Q58.81 285.15 67.225 299.17499999999995Q75.64 313.2 89.33500000000001 322.11Q103.03 331.02 118.87 335.145Q134.71 339.27 149.23000000000002 339.27Q181.57 339.27 209.62 326.73Q237.67000000000002 314.19 260.93500000000006 293.235Q284.20000000000005 272.28 302.02000000000004 246.54Q319.84000000000003 220.8 331.39 194.39999999999998Q335.68 184.82999999999998 341.62 171.46499999999997Q347.56 158.1 354.49 142.92Q361.42 127.73999999999998 368.02 113.21999999999998Q374.62 98.69999999999999 380.065 86.98499999999999Q385.51 75.26999999999998 388.81 69.0Q366.7 71.63999999999999 341.125 73.78499999999998Q315.55 75.92999999999998 292.45000000000005 82.53Q266.71000000000004 89.78999999999999 250.37500000000003 103.64999999999999Q234.04000000000002 117.50999999999999 226.28500000000003 133.68Q218.53 149.85 218.53 164.04Q218.53 181.2 227.11 192.255Q235.69 203.31 251.86 203.31Q264.07000000000005 203.31 273.64000000000004 196.215Q283.21000000000004 189.12 288.82000000000005 177.735Q294.43 166.35 294.43 153.48Q294.43 148.2 293.44000000000005 144.57Q292.45000000000005 140.94 292.45000000000005 138.95999999999998Q292.45000000000005 136.65 294.1 136.65Q296.41 136.65 298.39 140.60999999999999Q301.69 148.2 301.69 155.45999999999998Q301.69 170.97 294.1 183.345Q286.51 195.72 274.63 202.98000000000002Q262.75 210.24 249.55 210.24Q234.04000000000002 210.24 222.65500000000003 202.815Q211.27 195.39 205.0 183.18Q198.73000000000002 170.97 198.73000000000002 156.78Q198.73000000000002 140.60999999999999 207.64000000000001 123.945Q216.55 107.28 236.35 93.585Q256.15 79.88999999999999 288.49 72.63Q315.55 66.69 343.6 64.875Q371.65000000000003 63.06 393.1 61.079999999999984Q404.65000000000003 43.25999999999999 411.91 38.474999999999994Q419.17 33.69 425.11 33.69Q431.05 33.69 434.515 36.98999999999998Q437.98 40.289999999999964 437.98 44.91Q437.98 51.50999999999999 428.90500000000003 58.93499999999999Q419.83000000000004 66.35999999999999 398.38 68.66999999999999Q387.82 88.13999999999999 378.90999999999997 112.06499999999998Q370.0 135.98999999999998 361.09000000000003 162.06Q352.18 188.13 341.62 213.87Q323.8 256.77 299.38 288.945Q274.96000000000004 321.12 241.96000000000004 338.94Q208.96 356.76 165.73000000000002 356.76ZM404.65000000000003 60.41999999999999Q412.90000000000003 59.75999999999999 420.49 55.63499999999999Q428.08000000000004 51.50999999999999 428.08000000000004 46.56Q428.08000000000004 43.25999999999999 424.78000000000003 43.25999999999999Q421.81 43.25999999999999 416.53 47.05499999999999Q411.25 50.849999999999994 404.65000000000003 60.41999999999999Z" clip-path="url(#wmc1)"/><path d="M444.3897802734375 288.30010986328125Q447.5898229980469 288.30010986328125 451.33988403320313 285.17504119873047Q455.0899450683594 282.0499725341797 459.09000610351563 275.5498733520508Q463.0900671386719 269.0497741699219 467.24010681152345 258.7496795654297Q471.390146484375 248.4495849609375 475.390146484375 233.8995361328125L469.3401739501953 261.0995330810547Q464.24010681152345 276.99969482421875 457.440065612793 286.3247985839844Q450.6400244140625 295.64990234375 442.5899984741211 299.574951171875Q434.5399725341797 303.5 425.53995727539063 303.5Q410.59000610351563 303.5 403.3150274658203 295.2999954223633Q396.040048828125 287.09999084472656 396.040048828125 272.45001220703125Q396.040048828125 258.4500427246094 400.74003814697267 243.62505340576172Q405.4400274658203 228.80006408691406 413.56501220703126 215.10005950927734Q421.6899969482422 201.40005493164062 431.83998321533204 190.60004425048828Q441.9899694824219 179.80003356933594 453.16496490478517 173.4000244140625Q464.33996032714845 167.00001525878906 474.9899694824219 167.00001525878906Q483.1399786376953 167.00001525878906 487.56498168945313 172.72505950927734Q491.98998474121095 178.45010375976562 490.4399664306641 191.75013732910156L487.6899664306641 193.25013732910156Q489.0399725341797 185.6000518798828 487.3399450683594 181.67498779296875Q485.6399176025391 177.7499237060547 481.6398565673828 177.7499237060547Q476.9398291015625 177.7499237060547 471.2148077392578 183.32493591308594Q465.48978637695313 188.8999481201172 459.6647741699219 198.57496643066406Q453.83976196289063 208.24998474121094 448.864755859375 220.6500015258789Q443.8897497558594 233.05001831054688 440.9647467041016 246.72502899169922Q438.03974365234376 260.40003967285156 438.03974365234376 273.85003662109375Q438.03974365234376 281.60008239746094 439.5147573852539 284.9500961303711Q440.9897711181641 288.30010986328125 444.3897802734375 288.30010986328125ZM493.98998474121095 170.70001220703125Q506.18989013671876 170.45001220703125 515.8898336791992 169.60001373291016Q525.5897772216797 168.75001525878906 534.7897131347656 167.00001525878906L501.53974365234376 278.6999969482422Q500.4397528076172 282.3499755859375 500.36474060058595 284.97499084472656Q500.2897283935547 287.6000061035156 501.3647253417969 288.90003204345703Q502.4397222900391 290.20005798339844 504.6897528076172 290.20005798339844Q507.48978637695313 290.20005798339844 511.2398016357422 287.0000228881836Q514.9898168945313 283.79998779296875 519.1398260498047 272.49993896484375L523.9397985839844 259.4499969482422H528.6897985839844L522.4397985839844 277.6999969482422Q518.9397985839844 288.09999084472656 513.2648107910156 293.62499237060547Q507.5898229980469 299.1499938964844 501.03984283447267 301.3249969482422Q494.48986267089845 303.5 488.08988403320313 303.5Q473.939951171875 303.5 467.93998168945313 295.2000274658203Q464.28998779296876 289.8500213623047 464.29001068115235 281.52503204345703Q464.29003356933595 273.2000427246094 467.4900152587891 262.0500946044922Z"/><path d="M834.4900305175781 181.99990844726562Q829.99 181.99990844726562 824.8649542236328 187.42496490478516Q819.7399084472656 192.8500213623047 814.6648580932617 202.37511444091797Q809.5898077392578 211.90020751953125 805.1147634887695 224.0003204345703Q800.6397192382813 236.10043334960938 797.439691772461 249.50054931640625L802.1396887207031 224.50051879882812Q809.0897467041016 204.15032958984375 816.4897863769531 191.4752197265625Q823.8898260498047 178.80010986328125 832.3148519897461 172.90006256103516Q840.7398779296875 167.00001525878906 850.5398962402344 167.00001525878906Q866.8898260498047 167.00001525878906 875.0148107910156 177.24999237060547Q883.1397955322266 187.49996948242188 883.1397955322266 206.6499481201172Q883.1397955322266 218.29994201660156 879.9147970581055 231.49994659423828Q876.6897985839844 244.699951171875 870.4648001098633 257.44995880126953Q864.2398016357422 270.19996643066406 855.0648062133789 280.6249771118164Q845.8898107910156 291.04998779296875 834.0898153686524 297.2749938964844Q822.2898199462891 303.5 807.8898260498047 303.5Q799.589838256836 303.5 792.8148519897461 300.9999694824219Q786.0398657226563 298.49993896484375 782.4398901367188 294.59986877441406L784.2398931884766 290.9998474121094Q786.5399114990234 293.449951171875 789.0649435424805 294.59999084472656Q791.5899755859375 295.7500305175781 794.8400213623047 295.7500305175781Q801.9400427246094 295.7500305175781 808.7900564575195 290.02501678466797Q815.6400701904297 284.3000030517578 821.5400793457031 274.59998321533203Q827.4400885009766 264.89996337890625 832.0150930786133 252.82494354248047Q836.59009765625 240.7499237060547 839.1150991821289 227.67491912841797Q841.6401007080078 214.59991455078125 841.6401007080078 202.5499267578125Q841.6401007080078 189.7499542236328 839.715082397461 185.87493133544922Q837.7900640869141 181.99990844726562 834.4900305175781 181.99990844726562ZM790.390131225586 136.2499542236328Q802.1900427246094 135.19996643066406 812.4649755859375 133.14998626708984Q822.7399084472656 131.10000610351562 832.339838256836 127.95002746582031L778.7398168945313 317.80006408691406Q774.9398291015625 331.50001525878906 779.9398443603516 335.65000915527344Q784.9398596191406 339.8000030517578 797.7898352050781 340.0L796.2898352050781 345.25Q790.089853515625 345.0 778.764887084961 344.625Q767.4399206542969 344.25 754.7899572753906 344.25Q744.0400030517578 344.25 733.2400457763672 344.625Q722.4400885009766 345.0 717.0401098632813 345.25L718.5401098632813 340.0Q727.5401098632813 340.0 731.5401098632813 336.625Q735.5401098632813 333.25 738.0401098632813 324.5ZM743.1900579833984 212.94996643066406Q752.1400701904297 203.24996948242188 759.940080871582 193.4749755859375Q767.7400915527344 183.69998168945312 775.1401007080078 170.39998626708984Q782.5401098632813 157.09999084472656 790.1901190185547 136.9499969482422L790.9401190185547 140.9499969482422Q785.8401129150391 158.34999084472656 778.9151022338867 171.62498474121094Q771.9900915527344 184.8999786376953 763.690080871582 195.4749755859375Q755.3900701904297 206.0499725341797 745.9400579833984 216.19996643066406Z"/><path d="M933.3897802734375 288.30010986328125Q936.5898229980469 288.30010986328125 940.3398840332031 285.17504119873047Q944.0899450683594 282.0499725341797 948.0900061035156 275.5498733520508Q952.0900671386719 269.0497741699219 956.2401068115234 258.7496795654297Q960.390146484375 248.4495849609375 964.390146484375 233.8995361328125L958.3401739501953 261.0995330810547Q953.2401068115234 276.99969482421875 946.440065612793 286.3247985839844Q939.6400244140625 295.64990234375 931.5899984741211 299.574951171875Q923.5399725341797 303.5 914.5399572753906 303.5Q899.5900061035156 303.5 892.3150274658203 295.2999954223633Q885.040048828125 287.09999084472656 885.040048828125 272.45001220703125Q885.040048828125 258.4500427246094 889.7400381469727 243.62505340576172Q894.4400274658203 228.80006408691406 902.5650122070313 215.10005950927734Q910.6899969482422 201.40005493164062 920.839983215332 190.60004425048828Q930.9899694824219 179.80003356933594 942.1649649047852 173.4000244140625Q953.3399603271484 167.00001525878906 963.9899694824219 167.00001525878906Q972.1399786376953 167.00001525878906 976.5649816894531 172.72505950927734Q980.989984741211 178.45010375976562 979.4399664306641 191.75013732910156L976.6899664306641 193.25013732910156Q978.0399725341797 185.6000518798828 976.3399450683594 181.67498779296875Q974.6399176025391 177.7499237060547 970.6398565673828 177.7499237060547Q965.9398291015625 177.7499237060547 960.2148077392578 183.32493591308594Q954.4897863769531 188.8999481201172 948.6647741699219 198.57496643066406Q942.8397619628906 208.24998474121094 937.864755859375 220.6500015258789Q932.8897497558594 233.05001831054688 929.9647467041016 246.72502899169922Q927.0397436523438 260.40003967285156 927.0397436523438 273.85003662109375Q927.0397436523438 281.60008239746094 928.5147573852539 284.9500961303711Q929.9897711181641 288.30010986328125 933.3897802734375 288.30010986328125ZM982.989984741211 170.70001220703125Q995.1898901367188 170.45001220703125 1004.8898336791992 169.60001373291016Q1014.5897772216797 168.75001525878906 1023.7897131347656 167.00001525878906L990.5397436523438 278.6999969482422Q989.4397528076172 282.3499755859375 989.364740600586 284.97499084472656Q989.2897283935547 287.6000061035156 990.3647253417969 288.90003204345703Q991.4397222900391 290.20005798339844 993.6897528076172 290.20005798339844Q996.4897863769531 290.20005798339844 1000.2398016357422 287.0000228881836Q1003.9898168945313 283.79998779296875 1008.1398260498047 272.49993896484375L1012.9397985839844 259.4499969482422H1017.6897985839844L1011.4397985839844 277.6999969482422Q1007.9397985839844 288.09999084472656 1002.2648107910156 293.62499237060547Q996.5898229980469 299.1499938964844 990.0398428344727 301.3249969482422Q983.4898626708984 303.5 977.0898840332031 303.5Q962.939951171875 303.5 956.9399816894531 295.2000274658203Q953.2899877929688 289.8500213623047 953.2900106811524 281.52503204345703Q953.290033569336 273.2000427246094 956.4900152587891 262.0500946044922Z"/></g><g class="wm-p" fill="currentColor" shape-rendering="crispEdges" stroke="currentColor" stroke-width="1.2" stroke-linejoin="miter"><rect x="266" y="70" width="28" height="14" style="--d:0.42s"/><rect x="238" y="84" width="42" height="14" style="--d:0.48s"/><rect x="224" y="98" width="28" height="14" style="--d:0.54s"/><rect x="210" y="112" width="28" height="14" style="--d:0.59s"/><rect x="196" y="126" width="28" height="14" style="--d:0.65s"/><rect x="196" y="140" width="28" height="14" style="--d:0.70s"/><rect x="196" y="154" width="28" height="14" style="--d:0.76s"/><rect x="196" y="168" width="28" height="14" style="--d:0.82s"/><rect x="280" y="168" width="14" height="14" style="--d:0.82s"/><rect x="210" y="182" width="14" height="14" style="--d:0.87s"/><rect x="280" y="182" width="14" height="14" style="--d:0.87s"/><rect x="70" y="196" width="28" height="14" style="--d:0.93s"/><rect x="210" y="196" width="70" height="14" style="--d:0.93s"/><rect x="56" y="210" width="28" height="14" style="--d:0.98s"/><rect x="56" y="224" width="14" height="14" style="--d:1.04s"/><rect x="42" y="238" width="28" height="14" style="--d:1.10s"/><rect x="42" y="252" width="28" height="14" style="--d:1.15s"/><rect x="42" y="266" width="28" height="14" style="--d:1.21s"/><rect x="280" y="266" width="14" height="14" style="--d:1.21s"/><rect x="42" y="280" width="28" height="14" style="--d:1.26s"/><rect x="266" y="280" width="28" height="14" style="--d:1.26s"/><rect x="56" y="294" width="14" height="14" style="--d:1.32s"/><rect x="252" y="294" width="42" height="14" style="--d:1.32s"/><rect x="56" y="308" width="28" height="14" style="--d:1.38s"/><rect x="224" y="308" width="56" height="14" style="--d:1.38s"/><rect x="70" y="322" width="42" height="14" style="--d:1.43s"/><rect x="196" y="322" width="70" height="14" style="--d:1.43s"/><rect x="98" y="336" width="140" height="14" style="--d:1.49s"/><rect x="126" y="350" width="84" height="14" style="--d:1.54s"/><rect x="577.49" y="172" width="16" height="16" style="--d:0.83s"/><rect x="593.49" y="172" width="16" height="16" style="--d:0.83s"/><rect x="641.49" y="172" width="16" height="16" style="--d:0.83s"/><rect x="657.49" y="172" width="16" height="16" style="--d:0.83s"/><rect x="673.49" y="172" width="16" height="16" style="--d:0.83s"/><rect x="689.49" y="172" width="16" height="16" style="--d:0.83s"/><rect x="561.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="577.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="593.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="609.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="625.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="641.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="657.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="673.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="689.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="577.49" y="204" width="16" height="16" style="--d:0.96s"/><rect x="593.49" y="204" width="16" height="16" style="--d:0.96s"/><rect x="673.49" y="204" width="16" height="16" style="--d:0.96s"/><rect x="689.49" y="204" width="16" height="16" style="--d:0.96s"/><rect x="577.49" y="220" width="16" height="16" style="--d:1.02s"/><rect x="593.49" y="220" width="16" height="16" style="--d:1.02s"/><rect x="673.49" y="220" width="16" height="16" style="--d:1.02s"/><rect x="689.49" y="220" width="16" height="16" style="--d:1.02s"/><rect x="577.49" y="236" width="16" height="16" style="--d:1.09s"/><rect x="593.49" y="236" width="16" height="16" style="--d:1.09s"/><rect x="673.49" y="236" width="16" height="16" style="--d:1.09s"/><rect x="689.49" y="236" width="16" height="16" style="--d:1.09s"/><rect x="561.49" y="252" width="16" height="16" style="--d:1.15s"/><rect x="577.49" y="252" width="16" height="16" style="--d:1.15s"/><rect x="657.49" y="252" width="16" height="16" style="--d:1.15s"/><rect x="673.49" y="252" width="16" height="16" style="--d:1.15s"/><rect x="561.49" y="268" width="16" height="16" style="--d:1.22s"/><rect x="577.49" y="268" width="16" height="16" style="--d:1.22s"/><rect x="657.49" y="268" width="16" height="16" style="--d:1.22s"/><rect x="673.49" y="268" width="16" height="16" style="--d:1.22s"/><rect x="561.49" y="284" width="16" height="16" style="--d:1.28s"/><rect x="577.49" y="284" width="16" height="16" style="--d:1.28s"/><rect x="657.49" y="284" width="16" height="16" style="--d:1.28s"/><rect x="673.49" y="284" width="16" height="16" style="--d:1.28s"/><rect x="689.49" y="284" width="16" height="16" style="--d:1.28s"/><rect x="1098.49" y="140" width="16" height="16" style="--d:0.70s"/><rect x="1114.49" y="140" width="16" height="16" style="--d:0.70s"/><rect x="1098.49" y="156" width="16" height="16" style="--d:0.77s"/><rect x="1114.49" y="156" width="16" height="16" style="--d:0.77s"/><rect x="1050.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="1066.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="1082.49" y="188" width="16" height="16" style="--d:0.90s"/><rect x="1066.49" y="204" width="16" height="16" style="--d:0.96s"/><rect x="1082.49" y="204" width="16" height="16" style="--d:0.96s"/><rect x="1066.49" y="220" width="16" height="16" style="--d:1.02s"/><rect x="1082.49" y="220" width="16" height="16" style="--d:1.02s"/><rect x="1066.49" y="236" width="16" height="16" style="--d:1.09s"/><rect x="1082.49" y="236" width="16" height="16" style="--d:1.09s"/><rect x="1050.49" y="252" width="16" height="16" style="--d:1.15s"/><rect x="1066.49" y="252" width="16" height="16" style="--d:1.15s"/><rect x="1050.49" y="268" width="16" height="16" style="--d:1.22s"/><rect x="1066.49" y="268" width="16" height="16" style="--d:1.22s"/><rect x="1050.49" y="284" width="16" height="16" style="--d:1.28s"/><rect x="1066.49" y="284" width="16" height="16" style="--d:1.28s"/><rect x="1082.49" y="284" width="16" height="16" style="--d:1.28s"/></g></svg></div>
-    <div class="hero-copy rise" style="--rd:2.1s">
-      <h1>Good things happen when people get together.</h1>
-      <p>Kanpai is where community hosts list their gatherings and sponsors find the ones worth backing. Supper clubs, salons, run clubs, hack nights, all real and in person.</p>
-      <div class="ctas">
-        <button class="btn primary" type="button" data-open="sponsor">Become a sponsor</button>
-        <button class="btn ghost" type="button" data-open="host">Apply to host</button>
-      </div>
-      <span class="fine">Free to apply · Hosts are reviewed · Starting in San Francisco</span>
-    </div>
-    <div class="cards">
-      <div class="card-wrap left rise" style="--rd:2.5s">
-        <div class="card" aria-label="Gatherings hosted on Kanpai"><div class="frame"><img src="assets/e3.jpg" alt="A book club reading together on the floor"><div class="meta"><span class="t">Book club</span><span class="w">Sundays · the Mission</span><span class="chips"><span class="chip">Host</span><span class="chip butter">Open to sponsors</span></span></div></div><div class="frame"><img src="assets/e5.jpg" alt="Two runners at a run club"><div class="meta"><span class="t">Run club</span><span class="w">Wednesdays · Golden Gate Park</span><span class="chips"><span class="chip">Host</span><span class="chip butter">Open to sponsors</span></span></div></div><div class="frame"><img src="assets/e2.jpg" alt="People reading together"><div class="meta"><span class="t">Reading room</span><span class="w">Monthly · Hayes Valley</span><span class="chips"><span class="chip">Host</span><span class="chip butter">Open to sponsors</span></span></div></div></div>
-        <img class="deco cd cd-m spin" src="assets/cd.png" alt="" aria-hidden="true">
-      </div>
-      <div class="card-wrap right rise" style="--rd:2.65s"><img class="deco cd cd-d spin" src="assets/cd.png" alt="" aria-hidden="true"><div class="card" aria-hidden="true"><div class="frame"><img src="assets/e1.jpg" alt=""><div class="meta"><span class="t">Hack night</span><span class="w">Thursdays · SoMa</span><span class="chips"><span class="chip">Host</span><span class="chip butter">Open to sponsors</span></span></div></div><div class="frame"><img src="assets/e4.jpg" alt=""><div class="meta"><span class="t">After-party</span><span class="w">Fridays · Lower Haight</span><span class="chips"><span class="chip">Host</span><span class="chip butter">Open to sponsors</span></span></div></div><div class="frame"><img src="assets/e3.jpg" alt=""><div class="meta"><span class="t">Book club</span><span class="w">Saturdays · Noe Valley</span><span class="chips"><span class="chip">Host</span><span class="chip butter">Open to sponsors</span></span></div></div></div></div>
-    </div>
-    <img class="deco book rise" style="--rd:2.7s" src="assets/book.png" alt="" aria-hidden="true">
-    <svg class="sparkle tw" style="--s:24px;left:372px;top:522px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg>
-  </div>
-</section>
-
-<div class="ticker" aria-hidden="true"><div class="track"><span>Supper clubs<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Salons<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Run clubs<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Hack nights<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Book clubs<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Game nights<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Dinner parties<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Demo nights<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Reading rooms<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>After-parties<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Supper clubs<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Salons<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Run clubs<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Hack nights<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Book clubs<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Game nights<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Dinner parties<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Demo nights<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>Reading rooms<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span><span>After-parties<svg class="sparkle" style="--s:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg></span></div></div>
-
-<section class="mission" id="why">
-  <div class="wrap grid">
-    <div class="text">
-      <span class="eyebrow">Why Kanpai</span>
-      <h2>We’ve never been more connected, or more alone.</h2>
-      <p>About half of U.S. adults say they’ve felt lonely, and in 2020 Americans spent around 20 minutes a day with friends in person, down from an hour two decades earlier (U.S. Surgeon General, 2023). The fix isn’t another feed. It’s a room, a table and someone who bothered to host. Hosts carry those nights mostly out of their own pockets. Kanpai makes it easy for the brands and people who care to keep them going.</p>
-    </div>
-    <div class="photo">
-      <img class="main" src="assets/e4.jpg" alt="Friends laughing over drinks at a bar night" loading="lazy">
-      <img class="glass sway" src="assets/glass.png" alt="" aria-hidden="true" loading="lazy">
-      <span class="chip butter">Kanpai means cheers</span>
-    </div>
-  </div>
-</section>
-
-<section class="how" id="how">
+<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <div class="head-row">
-      <div class="stack"><span class="eyebrow">How it works</span><h2>One platform, two ways in</h2></div>
-      <span class="chip">Beta: the first SF cohort is onboarding now</span>
+    <div>
+      <span class="label rv">Kanpai means cheers</span>
+      <h1 id="hero-title" class="rv" style="--d:.08s;margin-top:20px">Good things happen when people <em>get together.</em></h1>
+      <p class="lede rv" style="--d:.16s">Kanpai connects real-world communities with sponsors who want to reach them. From hack nights and salons to book clubs and supper clubs, we’re making good gatherings easier to fund.</p>
+      <p class="launch rv" style="--d:.22s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Launching in San Francisco. Coming to more cities soon.</p>
+      <div class="ctas rv" style="--d:.28s">
+        <button class="btn primary" type="button" data-open="sponsor">Find communities to sponsor</button>
+        <button class="btn outline" type="button" data-open="host">Get sponsored</button>
+      </div>
+    </div>
+    <div class="stage rv" style="--d:.2s" aria-hidden="true">
+      <div class="sym"><svg viewBox="0 0 100 100"><use href="#ovals" fill="url(#iri)"/><use href="#ovals" fill="url(#sheen)"/></svg></div>
+      <div class="ev b"><img src="assets/e1.jpg" alt=""><div><b>Hack night</b><span>Thursdays · SoMa</span></div></div>
+      <div class="ev a"><img src="assets/e3.jpg" alt=""><div><b>Book club</b><span>Sundays · the Mission</span></div></div>
+      <span class="chip cheers"><span class="dot"></span>Open to sponsors</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec rule" id="rooms" aria-labelledby="rooms-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label rv">Community discovery</span><h2 id="rooms-title" class="rv" style="--d:.06s">There’s a room for everything.</h2></div>
+      <p class="rv" style="--d:.12s">Reading parties, hack nights, dinners, salons, workshops. If people show up for it, it belongs on Kanpai.</p>
+    </div>
+    <div class="rooms">
+      <figure class="room r1 rv" style="margin:0"><img src="assets/e3.jpg" alt="Friends reading together on the floor at a book club" loading="lazy"><figcaption class="tag"><b>Reading parties</b><span>Bring a book, stay for the people</span></figcaption></figure>
+      <figure class="room r2 rv" style="margin:0;--d:.06s"><img src="assets/e1.jpg" alt="Two people pairing on laptops at a hack night" loading="lazy" style="object-position:center 30%"><figcaption class="tag"><b>Hack nights</b><span>Ship something by midnight</span></figcaption></figure>
+      <figure class="room r3 rv" style="margin:0;--d:.12s"><img src="assets/e4.jpg" alt="Friends laughing over drinks" loading="lazy" style="object-position:center 35%"><figcaption class="tag"><b>Salons &amp; socials</b><span>Good talk, better company</span></figcaption></figure>
+      <figure class="room r4 rv" style="margin:0"><img src="assets/e2.jpg" alt="Two people reading side by side" loading="lazy"><figcaption class="tag"><b>Book clubs</b><span>Monthly, cover to cover</span></figcaption></figure>
+      <figure class="room r5 rv" style="margin:0;--d:.06s"><img src="assets/e5.jpg" alt="Two runners on a park path" loading="lazy"><figcaption class="tag"><b>Run clubs</b><span>Miles, then coffee</span></figcaption></figure>
+      <div class="room r6 more rv" style="--d:.12s"><b>Supper clubs, workshops, game nights <em>and whatever you dream up.</em></b><span>Small rooms count too.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec problem rule" aria-labelledby="problem-title">
+  <div class="wrap">
+    <div>
+      <span class="label rv">The problem</span>
+      <h2 id="problem-title" class="rv" style="--d:.06s;margin-top:16px">We’ve never been more connected. <span>So why aren’t we together?</span></h2>
+    </div>
+    <div class="rv" style="--d:.12s">
+      <p>The people bringing us together often fund their gatherings out of their own pockets. Meanwhile, brands spend enormous amounts trying to reach the very communities these hosts have already built. We think there’s a better way.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec solution rule" id="how" aria-labelledby="solution-title">
+  <div class="wrap">
+    <div class="lead">
+      <div><span class="label rv">The solution</span><h2 id="solution-title" class="rv" style="--d:.06s">Good company is good business.</h2></div>
+      <p class="rv" style="--d:.12s">Kanpai makes community sponsorship simpler, more accessible and more meaningful, for the hosts who hold the room and the sponsors who want to be in it.</p>
     </div>
     <div class="steps">
-      <div class="stack"><h3>If you host</h3><div class="step"><span class="n" style="color:#ffe7a3">1</span><div><b>Apply with your community</b><p>Tell us what you host, how often and who comes. Every host is reviewed.</p></div></div><div class="step"><span class="n" style="color:#ffe7a3">2</span><div><b>Get listed</b><p>Once approved, your gathering shows up for sponsors looking for rooms like yours.</p></div></div><div class="step"><span class="n" style="color:#ffe7a3">3</span><div><b>Get backed</b><p>Accept the offers that fit: money, space, food, drink or product.</p></div></div></div>
-      <div class="stack"><h3>If you sponsor</h3><div class="step"><span class="n" style="color:#c9a7ff">1</span><div><b>Apply as a founding sponsor</b><p>Tell us who you want to reach and where.</p></div></div><div class="step"><span class="n" style="color:#c9a7ff">2</span><div><b>Browse vetted gatherings</b><p>Filter by city, size and kind of crowd. Every host is real and reviewed.</p></div></div><div class="step"><span class="n" style="color:#c9a7ff">3</span><div><b>Back the ones you love</b><p>Choose what you give, and show up in rooms people actually want to be in.</p></div></div></div>
+      <div class="step rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div><h3>Discover</h3><p>Find aligned communities by city, crowd and kind of gathering.</p></div>
+      <div class="step rv" style="--d:.08s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></div><h3>Connect</h3><p>Partner on support that means something: funding, space, food and drink, product.</p></div>
+      <div class="step rv" style="--d:.16s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></div><h3>Make it happen</h3><p>Fund great gatherings and build relationships that last past the night.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sponsors" id="sponsors">
-  <div class="lead">
-    <span class="eyebrow">For sponsors · founding cohort</span>
-    <h2>Sponsor the nights people remember.</h2>
-    <p>Kanpai is a curated network of San Francisco’s supper clubs, salons, run clubs and hack nights. Sponsors get a real seat at the table, not another impression in a feed.</p>
+<section class="sec rule" aria-labelledby="paths-title" style="padding-bottom:clamp(48px,6vw,80px)">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="label rv">Two ways in</span><h2 id="paths-title" class="rv" style="--d:.06s">Pick your side of the room.</h2></div></div>
+    <div class="paths">
+      <article class="path sp rv" id="sponsors">
+        <svg class="orb" viewBox="0 0 100 100" aria-hidden="true"><use href="#ovals" fill="url(#iri)"/><use href="#ovals" fill="url(#sheen)"/></svg>
+        <span class="who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8"/><path d="M10 20v-4.5h4V20"/></svg>For sponsors</span>
+        <h3>Get into the room. <br>Not just the feed.</h3>
+        <p>Reach relevant audiences through experiences they’ll actually remember.</p>
+        <button class="go" type="button" data-open="sponsor">Become a founding sponsor <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></button>
+      </article>
+      <article class="path ho rv" id="hosts" style="--d:.08s">
+        <svg class="orb" viewBox="0 0 100 100" aria-hidden="true"><use href="#ovals" fill="url(#iri)"/><use href="#ovals" fill="url(#sheen)"/></svg>
+        <span class="who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.4 3-5.3 6-5.3s5.4 1.9 6 5.3"/><circle cx="16.8" cy="9" r="2.4"/><path d="M16.2 14.3c2.5.1 4.3 1.8 4.8 4.6"/></svg>For hosts</span>
+        <h3>Make gathering <br>your thing.</h3>
+        <p>Find funding for the communities you love building.</p>
+        <button class="go" type="button" data-open="host">Become a founding host <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></button>
+      </article>
+    </div>
   </div>
-  <div class="why"><div><svg class="sparkle" style="--s:16px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#c9a7ff"/></svg><b>Real rooms, not feeds</b><p>Put your brand in front of people who are present, curious and talking to each other.</p></div><div><svg class="sparkle" style="--s:16px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#c9a7ff"/></svg><b>Vetted hosts</b><p>We review every host and their past events before they're listed.</p></div><div><svg class="sparkle" style="--s:16px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#c9a7ff"/></svg><b>Founding sponsor perks</b><p>Early sponsors get first pick of SF's best gatherings, a founding badge and a say in what we build.</p></div><div><svg class="sparkle" style="--s:16px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#c9a7ff"/></svg><b>Fund the cure for loneliness</b><p>Every sponsorship keeps a table, a run or a reading room going.</p></div></div>
-  <div class="cta-row">
-    <button class="btn primary" type="button" data-open="sponsor">Become a founding sponsor</button>
-    <span class="fine">Takes 2 minutes. No commitment.</span>
-  </div>
-  <img class="phone sway" src="assets/phone.png" alt="" aria-hidden="true" loading="lazy">
 </section>
 
-<section class="final">
-  <img class="cd spin" src="assets/cd.png" alt="" aria-hidden="true" loading="lazy">
-  <h2>Pull up a chair.</h2>
-  <p>Join the beta as a host or a sponsor. San Francisco first, with more cities soon.</p>
-  <div class="ctas">
-    <button class="btn primary" type="button" data-open="sponsor">Become a sponsor</button>
-    <button class="btn ghost" type="button" data-open="host">Apply to host</button>
+<section class="city" id="city" aria-labelledby="city-title" style="padding-bottom:clamp(72px,9vw,128px)">
+  <div class="wrap">
+    <div class="box rv">
+      <div>
+        <span class="label">More cities soon</span>
+        <h2 id="city-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bring Kanpai to your city.</h2>
+        <p>We’re starting in San Francisco, but good gatherings happen everywhere. Tell us where you are and be the first to know when Kanpai comes to your city.</p>
+      </div>
+      <form class="wl" id="waitlist" novalidate>
+        <label class="vh" for="wl-email">Email address</label>
+        <input id="wl-email" name="email" type="email" autocomplete="email" placeholder="Email address" required>
+        <label class="vh" for="wl-city">Your city</label>
+        <input id="wl-city" name="city" autocomplete="address-level2" placeholder="Your city" required>
+        <label class="vh" for="wl-role">I’m a…</label>
+        <select id="wl-role" name="i_am">
+          <option value="Interested" selected disabled hidden>I’m a…</option>
+          <option value="Host">Host</option>
+          <option value="Sponsor">Sponsor</option>
+          <option value="Interested">Interested</option>
+        </select>
+        <div class="row">
+          <button class="btn primary" type="submit">Join the city waitlist <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+          <span class="msg" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-title">
+  <img class="lockup rv wmk" data-v="vertical-mono" src="brand/kanpai-lockup-vertical-mono.svg" alt="">
+  <svg class="spark rv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"/></svg>
+  <h2 id="final-title" class="rv" style="--d:.06s">The future is in person.</h2>
+  <p class="rv" style="--d:.12s">Let’s build a world worth showing up for.</p>
+  <div class="ctas rv" style="--d:.18s">
+    <button class="btn primary" type="button" data-open="sponsor">Become a founding sponsor</button>
+    <button class="btn outline" type="button" data-open="host">Become a founding host</button>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="l"><svg class="kmark" aria-hidden="true" viewBox="38 14 556 353"><defs><clipPath id="kmc1"><path clip-rule="evenodd" d="M0 0H1500V420H0Z M42.0 14.0H294.0V364.0H42.0Z"/></clipPath></defs><g fill="currentColor"><path d="M445.90000000000003 361.05Q422.8 361.05 401.185 346.69500000000005Q379.57 332.34000000000003 364.39000000000004 299.01Q357.79 284.16 353.665 268.98Q349.54 253.8 347.56000000000006 240.6Q345.58000000000004 227.39999999999998 345.58000000000004 218.82Q345.58000000000004 208.26 347.89 206.94Q354.16 207.6 368.845 201.66Q383.53000000000003 195.72 403.82500000000005 184.17000000000002Q424.12 172.62 447.71500000000003 156.285Q471.31 139.95 495.235 119.49Q519.1600000000001 99.03 541.27 75.27Q563.38 51.50999999999999 580.21 25.439999999999998Q582.52 21.810000000000002 583.84 20.159999999999997Q585.1600000000001 18.50999999999999 586.48 18.50999999999999Q588.13 18.50999999999999 589.45 19.994999999999976Q590.77 21.47999999999996 590.77 23.129999999999995Q590.77 25.769999999999982 588.46 29.399999999999977Q572.62 55.79999999999998 551.0050000000001 81.04499999999999Q529.3900000000001 106.28999999999999 504.97 128.39999999999998Q480.55 150.51 455.8 168.32999999999998Q431.05 186.14999999999998 408.61 198.02999999999997Q386.17 209.91 369.01 214.2Q368.02000000000004 213.54 368.02000000000004 217.5Q368.02000000000004 223.11 370.33000000000004 235.485Q372.64000000000004 247.86 377.42500000000007 263.53499999999997Q382.21000000000004 279.21 389.14000000000004 295.38Q401.68 324.75 418.675 335.805Q435.67 346.86 453.82 346.86Q465.37 346.86 477.58000000000004 342.24Q489.79 337.62 500.02 329.53499999999997Q510.25 321.45 515.86 310.56Q517.84 307.26 518.83 307.26Q521.1400000000001 307.26 521.1400000000001 309.9Q521.1400000000001 310.89 520.6450000000001 312.04499999999996Q520.1500000000001 313.2 518.5 316.83Q513.88 326.07 503.155 336.46500000000003Q492.43 346.86 477.745 353.95500000000004Q463.06 361.05 445.90000000000003 361.05ZM165.73000000000002 356.76Q143.29000000000002 356.76 122.33500000000001 350.655Q101.38 344.55 84.715 332.67Q68.05 320.79 58.315 303.63Q48.58 286.47 48.58 264.69Q48.58 248.85 53.365 236.475Q58.150000000000006 224.1 65.245 215.85Q72.34 207.6 79.435 203.31Q86.53 199.01999999999998 91.15 199.01999999999998Q94.45 199.01999999999998 94.45 201.0Q94.45 202.64999999999998 92.80000000000001 203.64Q85.21000000000001 207.6 77.29 215.19Q69.37 222.78 64.09 234.99Q58.81 247.2 58.81 265.35Q58.81 285.15 67.225 299.17499999999995Q75.64 313.2 89.33500000000001 322.11Q103.03 331.02 118.87 335.145Q134.71 339.27 149.23000000000002 339.27Q181.57 339.27 209.62 326.73Q237.67000000000002 314.19 260.93500000000006 293.235Q284.20000000000005 272.28 302.02000000000004 246.54Q319.84000000000003 220.8 331.39 194.39999999999998Q335.68 184.82999999999998 341.62 171.46499999999997Q347.56 158.1 354.49 142.92Q361.42 127.73999999999998 368.02 113.21999999999998Q374.62 98.69999999999999 380.065 86.98499999999999Q385.51 75.26999999999998 388.81 69.0Q366.7 71.63999999999999 341.125 73.78499999999998Q315.55 75.92999999999998 292.45000000000005 82.53Q266.71000000000004 89.78999999999999 250.37500000000003 103.64999999999999Q234.04000000000002 117.50999999999999 226.28500000000003 133.68Q218.53 149.85 218.53 164.04Q218.53 181.2 227.11 192.255Q235.69 203.31 251.86 203.31Q264.07000000000005 203.31 273.64000000000004 196.215Q283.21000000000004 189.12 288.82000000000005 177.735Q294.43 166.35 294.43 153.48Q294.43 148.2 293.44000000000005 144.57Q292.45000000000005 140.94 292.45000000000005 138.95999999999998Q292.45000000000005 136.65 294.1 136.65Q296.41 136.65 298.39 140.60999999999999Q301.69 148.2 301.69 155.45999999999998Q301.69 170.97 294.1 183.345Q286.51 195.72 274.63 202.98000000000002Q262.75 210.24 249.55 210.24Q234.04000000000002 210.24 222.65500000000003 202.815Q211.27 195.39 205.0 183.18Q198.73000000000002 170.97 198.73000000000002 156.78Q198.73000000000002 140.60999999999999 207.64000000000001 123.945Q216.55 107.28 236.35 93.585Q256.15 79.88999999999999 288.49 72.63Q315.55 66.69 343.6 64.875Q371.65000000000003 63.06 393.1 61.079999999999984Q404.65000000000003 43.25999999999999 411.91 38.474999999999994Q419.17 33.69 425.11 33.69Q431.05 33.69 434.515 36.98999999999998Q437.98 40.289999999999964 437.98 44.91Q437.98 51.50999999999999 428.90500000000003 58.93499999999999Q419.83000000000004 66.35999999999999 398.38 68.66999999999999Q387.82 88.13999999999999 378.90999999999997 112.06499999999998Q370.0 135.98999999999998 361.09000000000003 162.06Q352.18 188.13 341.62 213.87Q323.8 256.77 299.38 288.945Q274.96000000000004 321.12 241.96000000000004 338.94Q208.96 356.76 165.73000000000002 356.76ZM404.65000000000003 60.41999999999999Q412.90000000000003 59.75999999999999 420.49 55.63499999999999Q428.08000000000004 51.50999999999999 428.08000000000004 46.56Q428.08000000000004 43.25999999999999 424.78000000000003 43.25999999999999Q421.81 43.25999999999999 416.53 47.05499999999999Q411.25 50.849999999999994 404.65000000000003 60.41999999999999Z" clip-path="url(#kmc1)"/></g><g fill="currentColor" shape-rendering="crispEdges" stroke="currentColor" stroke-width="1.2" stroke-linejoin="miter"><rect x="266" y="70" width="28" height="14"/><rect x="238" y="84" width="42" height="14"/><rect x="224" y="98" width="28" height="14"/><rect x="210" y="112" width="28" height="14"/><rect x="196" y="126" width="28" height="14"/><rect x="196" y="140" width="28" height="14"/><rect x="196" y="154" width="28" height="14"/><rect x="196" y="168" width="28" height="14"/><rect x="280" y="168" width="14" height="14"/><rect x="210" y="182" width="14" height="14"/><rect x="280" y="182" width="14" height="14"/><rect x="70" y="196" width="28" height="14"/><rect x="210" y="196" width="70" height="14"/><rect x="56" y="210" width="28" height="14"/><rect x="56" y="224" width="14" height="14"/><rect x="42" y="238" width="28" height="14"/><rect x="42" y="252" width="28" height="14"/><rect x="42" y="266" width="28" height="14"/><rect x="280" y="266" width="14" height="14"/><rect x="42" y="280" width="28" height="14"/><rect x="266" y="280" width="28" height="14"/><rect x="56" y="294" width="14" height="14"/><rect x="252" y="294" width="42" height="14"/><rect x="56" y="308" width="28" height="14"/><rect x="224" y="308" width="56" height="14"/><rect x="70" y="322" width="42" height="14"/><rect x="196" y="322" width="70" height="14"/><rect x="98" y="336" width="140" height="14"/><rect x="126" y="350" width="84" height="14"/></g></svg><span>San Francisco first. More cities soon.</span></div>
-  <a href="https://amina-io.com" target="_blank" rel="noopener">amina-io.com</a>
+  <div class="l"><img class="wmk" data-v="horizontal-mono" src="brand/kanpai-logo-primary.svg" alt="Kanpai" style="height:28px;width:auto"><span>Launching in San Francisco. Coming to more cities soon.</span></div>
+  <nav aria-label="Footer"><a href="https://x.com/kanpaievents" target="_blank" rel="noopener">X @kanpaievents</a><a href="https://amina-io.com" target="_blank" rel="noopener">amina-io.com</a></nav>
 </footer>
 
 <dialog id="join" aria-labelledby="join-title">
   <div class="sheet">
-    <div class="top"><svg class="kmark" aria-hidden="true" viewBox="38 14 556 353"><defs><clipPath id="kmc1"><path clip-rule="evenodd" d="M0 0H1500V420H0Z M42.0 14.0H294.0V364.0H42.0Z"/></clipPath></defs><g fill="currentColor"><path d="M445.90000000000003 361.05Q422.8 361.05 401.185 346.69500000000005Q379.57 332.34000000000003 364.39000000000004 299.01Q357.79 284.16 353.665 268.98Q349.54 253.8 347.56000000000006 240.6Q345.58000000000004 227.39999999999998 345.58000000000004 218.82Q345.58000000000004 208.26 347.89 206.94Q354.16 207.6 368.845 201.66Q383.53000000000003 195.72 403.82500000000005 184.17000000000002Q424.12 172.62 447.71500000000003 156.285Q471.31 139.95 495.235 119.49Q519.1600000000001 99.03 541.27 75.27Q563.38 51.50999999999999 580.21 25.439999999999998Q582.52 21.810000000000002 583.84 20.159999999999997Q585.1600000000001 18.50999999999999 586.48 18.50999999999999Q588.13 18.50999999999999 589.45 19.994999999999976Q590.77 21.47999999999996 590.77 23.129999999999995Q590.77 25.769999999999982 588.46 29.399999999999977Q572.62 55.79999999999998 551.0050000000001 81.04499999999999Q529.3900000000001 106.28999999999999 504.97 128.39999999999998Q480.55 150.51 455.8 168.32999999999998Q431.05 186.14999999999998 408.61 198.02999999999997Q386.17 209.91 369.01 214.2Q368.02000000000004 213.54 368.02000000000004 217.5Q368.02000000000004 223.11 370.33000000000004 235.485Q372.64000000000004 247.86 377.42500000000007 263.53499999999997Q382.21000000000004 279.21 389.14000000000004 295.38Q401.68 324.75 418.675 335.805Q435.67 346.86 453.82 346.86Q465.37 346.86 477.58000000000004 342.24Q489.79 337.62 500.02 329.53499999999997Q510.25 321.45 515.86 310.56Q517.84 307.26 518.83 307.26Q521.1400000000001 307.26 521.1400000000001 309.9Q521.1400000000001 310.89 520.6450000000001 312.04499999999996Q520.1500000000001 313.2 518.5 316.83Q513.88 326.07 503.155 336.46500000000003Q492.43 346.86 477.745 353.95500000000004Q463.06 361.05 445.90000000000003 361.05ZM165.73000000000002 356.76Q143.29000000000002 356.76 122.33500000000001 350.655Q101.38 344.55 84.715 332.67Q68.05 320.79 58.315 303.63Q48.58 286.47 48.58 264.69Q48.58 248.85 53.365 236.475Q58.150000000000006 224.1 65.245 215.85Q72.34 207.6 79.435 203.31Q86.53 199.01999999999998 91.15 199.01999999999998Q94.45 199.01999999999998 94.45 201.0Q94.45 202.64999999999998 92.80000000000001 203.64Q85.21000000000001 207.6 77.29 215.19Q69.37 222.78 64.09 234.99Q58.81 247.2 58.81 265.35Q58.81 285.15 67.225 299.17499999999995Q75.64 313.2 89.33500000000001 322.11Q103.03 331.02 118.87 335.145Q134.71 339.27 149.23000000000002 339.27Q181.57 339.27 209.62 326.73Q237.67000000000002 314.19 260.93500000000006 293.235Q284.20000000000005 272.28 302.02000000000004 246.54Q319.84000000000003 220.8 331.39 194.39999999999998Q335.68 184.82999999999998 341.62 171.46499999999997Q347.56 158.1 354.49 142.92Q361.42 127.73999999999998 368.02 113.21999999999998Q374.62 98.69999999999999 380.065 86.98499999999999Q385.51 75.26999999999998 388.81 69.0Q366.7 71.63999999999999 341.125 73.78499999999998Q315.55 75.92999999999998 292.45000000000005 82.53Q266.71000000000004 89.78999999999999 250.37500000000003 103.64999999999999Q234.04000000000002 117.50999999999999 226.28500000000003 133.68Q218.53 149.85 218.53 164.04Q218.53 181.2 227.11 192.255Q235.69 203.31 251.86 203.31Q264.07000000000005 203.31 273.64000000000004 196.215Q283.21000000000004 189.12 288.82000000000005 177.735Q294.43 166.35 294.43 153.48Q294.43 148.2 293.44000000000005 144.57Q292.45000000000005 140.94 292.45000000000005 138.95999999999998Q292.45000000000005 136.65 294.1 136.65Q296.41 136.65 298.39 140.60999999999999Q301.69 148.2 301.69 155.45999999999998Q301.69 170.97 294.1 183.345Q286.51 195.72 274.63 202.98000000000002Q262.75 210.24 249.55 210.24Q234.04000000000002 210.24 222.65500000000003 202.815Q211.27 195.39 205.0 183.18Q198.73000000000002 170.97 198.73000000000002 156.78Q198.73000000000002 140.60999999999999 207.64000000000001 123.945Q216.55 107.28 236.35 93.585Q256.15 79.88999999999999 288.49 72.63Q315.55 66.69 343.6 64.875Q371.65000000000003 63.06 393.1 61.079999999999984Q404.65000000000003 43.25999999999999 411.91 38.474999999999994Q419.17 33.69 425.11 33.69Q431.05 33.69 434.515 36.98999999999998Q437.98 40.289999999999964 437.98 44.91Q437.98 51.50999999999999 428.90500000000003 58.93499999999999Q419.83000000000004 66.35999999999999 398.38 68.66999999999999Q387.82 88.13999999999999 378.90999999999997 112.06499999999998Q370.0 135.98999999999998 361.09000000000003 162.06Q352.18 188.13 341.62 213.87Q323.8 256.77 299.38 288.945Q274.96000000000004 321.12 241.96000000000004 338.94Q208.96 356.76 165.73000000000002 356.76ZM404.65000000000003 60.41999999999999Q412.90000000000003 59.75999999999999 420.49 55.63499999999999Q428.08000000000004 51.50999999999999 428.08000000000004 46.56Q428.08000000000004 43.25999999999999 424.78000000000003 43.25999999999999Q421.81 43.25999999999999 416.53 47.05499999999999Q411.25 50.849999999999994 404.65000000000003 60.41999999999999Z" clip-path="url(#kmc1)"/></g><g fill="currentColor" shape-rendering="crispEdges" stroke="currentColor" stroke-width="1.2" stroke-linejoin="miter"><rect x="266" y="70" width="28" height="14"/><rect x="238" y="84" width="42" height="14"/><rect x="224" y="98" width="28" height="14"/><rect x="210" y="112" width="28" height="14"/><rect x="196" y="126" width="28" height="14"/><rect x="196" y="140" width="28" height="14"/><rect x="196" y="154" width="28" height="14"/><rect x="196" y="168" width="28" height="14"/><rect x="280" y="168" width="14" height="14"/><rect x="210" y="182" width="14" height="14"/><rect x="280" y="182" width="14" height="14"/><rect x="70" y="196" width="28" height="14"/><rect x="210" y="196" width="70" height="14"/><rect x="56" y="210" width="28" height="14"/><rect x="56" y="224" width="14" height="14"/><rect x="42" y="238" width="28" height="14"/><rect x="42" y="252" width="28" height="14"/><rect x="42" y="266" width="28" height="14"/><rect x="280" y="266" width="14" height="14"/><rect x="42" y="280" width="28" height="14"/><rect x="266" y="280" width="28" height="14"/><rect x="56" y="294" width="14" height="14"/><rect x="252" y="294" width="42" height="14"/><rect x="56" y="308" width="28" height="14"/><rect x="224" y="308" width="56" height="14"/><rect x="70" y="322" width="42" height="14"/><rect x="196" y="322" width="70" height="14"/><rect x="98" y="336" width="140" height="14"/><rect x="126" y="350" width="84" height="14"/></g></svg><button class="icon-btn" type="button" data-close aria-label="Close"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
+    <div class="top"><img class="wmk" data-v="horizontal-mono" src="brand/kanpai-logo-primary.svg" alt="Kanpai" style="height:26px;width:auto"><button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1 1 13"/></svg></button></div>
 
     <div data-step="choose">
       <div class="stack" style="gap:18px">
         <h2 id="join-title">What brings you here?</h2>
         <div class="picks">
-          <button class="pick" type="button" data-go="host">
+          <button class="pick ho" type="button" data-go="host">
             <img src="assets/e3.jpg" alt="">
             <span class="body"><span class="chip" style="align-self:flex-start">For hosts</span><span class="ttl">I organize gatherings</span>
-            <p>Salons, supper clubs, run clubs, hack nights. List your gathering for sponsors who can fund the night or cover the space, food or drinks.</p></span>
+            <p>Salons, supper clubs, run clubs, hack nights. Find sponsors who can fund the night or cover the space, food or drinks.</p></span>
           </button>
-          <button class="pick" type="button" data-go="sponsor">
+          <button class="pick sp" type="button" data-go="sponsor">
             <img src="assets/e4.jpg" alt="">
             <span class="body"><span class="chip" style="align-self:flex-start">For sponsors</span><span class="ttl">I’d like to sponsor</span>
-            <p>Find the rooms your people already go to. Back vetted hosts and be part of the night, not an ad in it.</p></span>
+            <p>Find the rooms your people already go to. Back real communities and be part of the night, not an ad in it.</p></span>
           </button>
         </div>
         <span class="fine" style="text-align:center">Hosts are reviewed before they’re listed · Free to join</span>
@@ -353,8 +484,8 @@ dialog[open]{animation:modal-in .35s cubic-bezier(.2,.7,.2,1)}
     <form data-step="host" data-role="host" novalidate hidden>
       <div class="stack" style="gap:16px">
         <button class="back" type="button" data-go="choose">← Back</button>
-        <h2>Tell us about your gatherings</h2>
-        <p style="font-size:15px">We review every host and their past events before anyone is listed, so sponsors only ever see real communities.</p>
+        <h2>Become a founding host</h2>
+        <p style="font-size:15px" class="muted">We review every host and their past events before anyone is listed, so sponsors only ever see real communities.</p>
         <div class="fields">
           <label>Name<input name="name" autocomplete="name" placeholder="Your name" required></label>
           <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
@@ -364,16 +495,16 @@ dialog[open]{animation:modal-in .35s cubic-bezier(.2,.7,.2,1)}
           <label>City<input name="city" autocomplete="address-level2" value="San Francisco" required></label>
           <label>Website or social (optional)<input name="past_events_profile" type="url" placeholder="Past event page, IG, Discord"></label>
         </div>
-        <div class="form-foot"><span class="err" role="alert"></span><button class="btn primary" type="submit">Join the list</button></div>
-        <span class="fine">No account needed. We email once, when the beta opens.</span>
+        <div class="form-foot"><span class="err" role="alert"></span><button class="btn primary" type="submit">Join as a host</button></div>
+        <span class="fine">No account needed. We’ll email you when the beta opens.</span>
       </div>
     </form>
 
     <form data-step="sponsor" data-role="sponsor" novalidate hidden>
       <div class="stack" style="gap:16px">
         <button class="back" type="button" data-go="choose">← Back</button>
-        <h2>Tell us what you’d like to support</h2>
-        <p style="font-size:15px">Founding sponsors get first pick of San Francisco’s best gatherings and help shape what we build.</p>
+        <h2>Become a founding sponsor</h2>
+        <p style="font-size:15px" class="muted">Founding sponsors get first pick of San Francisco’s best gatherings and help shape what comes next.</p>
         <div class="fields">
           <label>Name<input name="name" autocomplete="name" placeholder="Your name" required></label>
           <label>Work email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
@@ -382,17 +513,17 @@ dialog[open]{animation:modal-in .35s cubic-bezier(.2,.7,.2,1)}
           <label>Budget per event (optional)<select name="budget"><option>Not sure yet</option><option>Under $500</option><option>$500–2,000</option><option>$2,000–5,000</option><option>$5,000+</option></select></label>
           <label>Cities<input name="city" value="San Francisco"></label>
         </div>
-        <div class="form-foot"><span class="err" role="alert"></span><button class="btn primary" type="submit">Join the list</button></div>
+        <div class="form-foot"><span class="err" role="alert"></span><button class="btn primary" type="submit">Join as a sponsor</button></div>
         <span class="fine">No account needed. No commitment.</span>
       </div>
     </form>
 
     <div data-step="done" hidden>
       <div class="done">
-        <svg class="sparkle" style="--s:40px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#ffe7a3"/></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ovals" fill="url(#iri)"/><use href="#ovals" fill="url(#sheen)"/></svg>
         <h2>Kanpai! You’re on the list.</h2>
-        <p>We’ll be in touch when the first San Francisco cohort opens.</p>
-        <button class="btn ghost" type="button" data-close>Close</button>
+        <p class="muted">We’ll be in touch when the first San Francisco cohort opens.</p>
+        <button class="btn outline" type="button" data-close>Close</button>
       </div>
     </div>
   </div>
@@ -401,6 +532,19 @@ dialog[open]{animation:modal-in .35s cubic-bezier(.2,.7,.2,1)}
 <script>
 (() => {
   const FORM = "https://formspree.io/f/xppzqvgv";
+  const post = (payload) => fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
+    .then(r => { if (!r.ok) throw new Error(r.status); });
+
+  // nav border on scroll
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // reveal
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
+  document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+  // signup dialog
   const dlg = document.getElementById("join");
   const steps = dlg.querySelectorAll("[data-step]");
   const show = (name) => {
@@ -408,10 +552,7 @@ dialog[open]{animation:modal-in .35s cubic-bezier(.2,.7,.2,1)}
     const first = dlg.querySelector(`[data-step="${name}"] input, [data-step="${name}"] .pick, [data-step="${name}"] .btn`);
     if (first) setTimeout(() => first.focus(), 30);
   };
-  document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => {
-    menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
-    show(b.dataset.open); if (!dlg.open) dlg.showModal();
-  }));
+  document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => { show(b.dataset.open); if (!dlg.open) dlg.showModal(); }));
   dlg.addEventListener("click", e => {
     const go = e.target.closest("[data-go]"); if (go) show(go.dataset.go);
     if (e.target.closest("[data-close]") || e.target === dlg) dlg.close();
@@ -419,33 +560,44 @@ dialog[open]{animation:modal-in .35s cubic-bezier(.2,.7,.2,1)}
 
   dlg.querySelectorAll("form").forEach(form => form.addEventListener("submit", async e => {
     e.preventDefault();
-    const err = form.querySelector(".err"); const btn = form.querySelector("[type=submit]");
+    const err = form.querySelector(".err"); const btn = form.querySelector("[type=submit]"); const label = btn.textContent;
     let bad = null;
     form.querySelectorAll("input").forEach(i => { const ok = i.checkValidity(); i.setAttribute("aria-invalid", ok ? "false" : "true"); if (!ok && !bad) bad = i; });
     if (bad) { err.textContent = bad.type === "email" ? "That email doesn't look right." : "Please fill in the highlighted field."; bad.focus(); return; }
     const host = form.dataset.role === "host";
-    const data = Object.fromEntries(new FormData(form));
-    const payload = Object.assign(data, {
+    const payload = Object.assign(Object.fromEntries(new FormData(form)), {
       role: host ? "Host" : "Startup",
       _subject: "Kanpai waitlist — " + (host ? "host" : "startup")
     });
     if (host && !payload.past_events_profile) payload.past_events_profile = "(none given)";
     if (!host && !payload.associated_org) payload.associated_org = "(individual)";
     btn.disabled = true; btn.textContent = "Sending…"; err.textContent = "";
-    try {
-      const res = await fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
-      if (!res.ok) throw new Error(res.status);
-      form.reset(); show("done");
-    } catch (_) {
-      err.textContent = "Something went wrong. Please try again in a moment.";
-    } finally { btn.disabled = false; btn.textContent = "Join the list"; }
+    try { await post(payload); form.reset(); show("done"); }
+    catch (_) { err.textContent = "Something went wrong. Please try again in a moment."; }
+    finally { btn.disabled = false; btn.textContent = label; }
   }));
 
-  const menu = document.getElementById("menu");
-  const menuBtn = document.querySelector(".menu-btn");
-  menuBtn.addEventListener("click", () => { const o = menu.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(o)); });
-  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }));
+  // city waitlist
+  const wl = document.getElementById("waitlist");
+  wl.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = wl.querySelector(".msg"); const btn = wl.querySelector("[type=submit]");
+    let bad = null;
+    wl.querySelectorAll("input").forEach(i => { const ok = i.checkValidity(); i.setAttribute("aria-invalid", ok ? "false" : "true"); if (!ok && !bad) bad = i; });
+    msg.className = "msg";
+    if (bad) { msg.classList.add("err"); msg.textContent = bad.type === "email" ? "That email doesn't look right." : "Tell us your city."; bad.focus(); return; }
+    const d = Object.fromEntries(new FormData(wl));
+    const payload = { email: d.email, city: d.city, role: d.i_am === "Sponsor" ? "Startup" : d.i_am, source: "City waitlist", _subject: "Kanpai city waitlist — " + d.city + " (" + d.i_am.toLowerCase() + ")" };
+    btn.disabled = true; msg.textContent = "Sending…";
+    try { await post(payload); wl.reset(); msg.textContent = "You’re on the list. We’ll let you know when Kanpai comes to your city."; }
+    catch (_) { msg.classList.add("err"); msg.textContent = "Something went wrong. Please try again in a moment."; }
+    finally { btn.disabled = false; }
+  });
 })();
 </script>
+
+<div class="wsw" id="wsw" hidden><span>Wordmark</span><button data-k="A">A</button><button data-k="B">B</button><button data-k="C" aria-pressed="true">C</button></div>
+<style>.wsw{font-family:var(--sans)!important;position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(35,35,35,.92);color:#FAF9F6;font:500 12px/1 var(--sans);box-shadow:var(--shadow)}.wsw span{padding:0 8px 0 10px;opacity:.7}.wsw button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-weight:600}.wsw button[aria-pressed=true]{background:#FAF9F6;color:#232323}.wsw:not([hidden]){display:flex}</style>
+<script>{const w=document.getElementById("wsw");if(!/kanpai\.events$/.test(location.hostname)){w.hidden=false;const map={"horizontal-mono":"kanpai-lockup-horizontal-mono.svg","wordmark":"kanpai-wordmark.svg","vertical-mono":"kanpai-lockup-vertical-mono.svg"};w.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;w.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".wmk").forEach(i=>{i.src="brand/explorations/"+k+"/"+map[i.dataset.v]})})}}</script>
 </body>
 </html>

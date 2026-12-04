@@ -1,0 +1,127 @@
+{
+  "name": "Kanpai",
+  "version": "1.0",
+  "color": {
+    "porcelain": {
+      "value": "#FAF9F6",
+      "use": "Page background"
+    },
+    "ink": {
+      "value": "#232323",
+      "use": "Text, primary buttons, logo"
+    },
+    "sea-glass": {
+      "value": "#C8E0D9",
+      "use": "Sponsor accents"
+    },
+    "opal": {
+      "value": "#D7D2EB",
+      "use": "Waitlist and community accents"
+    },
+    "petal": {
+      "value": "#EDD1D6",
+      "use": "Host accents"
+    },
+    "citron": {
+      "value": "#DDEB96",
+      "use": "Small highlights, sparingly"
+    },
+    "ink-muted": {
+      "value": "#5E5B58",
+      "use": "Secondary text"
+    },
+    "line": {
+      "value": "rgba(35,35,35,0.12)",
+      "use": "Borders and dividers"
+    },
+    "lime": {
+      "value": "#E8F5BB",
+      "use": "Social share card and closing band"
+    }
+  },
+  "gradient": {
+    "iridescent": "linear-gradient(135deg, #E4DEF6 0%, #C3B8E6 20%, #A9D6CB 42%, #F0C4CF 60%, #D9E88A 80%, #CFC6EE 100%)"
+  },
+  "type": {
+    "display": {
+      "family": "Instrument Serif",
+      "weight": 400,
+      "use": "Headlines; italic for the wordmark and the closing line"
+    },
+    "body": {
+      "family": "Inter Tight",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "use": "Body copy, buttons, forms"
+    },
+    "label": {
+      "family": "IBM Plex Mono",
+      "weight": 400,
+      "use": "Small uppercase labels and section numbers"
+    },
+    "scale": {
+      "h1": "clamp(44px, 6vw, 84px)",
+      "h2": "clamp(34px, 4.2vw, 56px)",
+      "h3": "28px",
+      "body": "17px",
+      "small": "14px",
+      "label": "12px"
+    },
+    "wordmark": {
+      "family": "Custom lettering (no font)",
+      "use": "Logo only; outlines in kanpai-wordmark.svg"
+    }
+  },
+  "space": {
+    "unit": 4,
+    "steps": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128
+    ]
+  },
+  "radius": {
+    "sm": 12,
+    "md": 20,
+    "lg": 28,
+    "pill": 999
+  },
+  "shadow": {
+    "soft": "0 1px 2px rgba(35,35,35,.04), 0 12px 32px -12px rgba(35,35,35,.14)"
+  },
+  "logo": {
+    "clear-space": "At least one oval's width on every side",
+    "files": [
+      "kanpai-logo-primary.svg",
+      "kanpai-logo-reverse.svg",
+      "kanpai-logo-iridescent.svg",
+      "kanpai-wordmark.svg",
+      "kanpai-wordmark-reverse.svg",
+      "kanpai-lockup-vertical.svg",
+      "kanpai-lockup-vertical-reverse.svg",
+      "kanpai-lockup-vertical-mono.svg",
+      "kanpai-icon.svg",
+      "kanpai-icon-outline.svg",
+      "kanpai-icon-iridescent.svg"
+    ],
+    "composition": "Flower centred above the wordmark (vertical) or beside it at ascender height (horizontal)"
+  },
+  "texture": {
+    "rule": "Use as accents, not full-page backgrounds",
+    "files": [
+      "assets/tex/tex-silk.jpg",
+      "assets/tex/tex-caustics.jpg",
+      "assets/tex/tex-glass.jpg"
+    ]
+  }
+}
