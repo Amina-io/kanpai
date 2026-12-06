@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sponsors — Kanpai</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/InstrumentSerif-Regular.woff2) format("woff2");font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/InstrumentSerif-Italic.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{--porcelain:#FAF9F6;--ink:#232323;--sea:#C8E0D9;--opal:#D7D2EB;--petal:#EDD1D6;--lime:#E8F5BB;--muted:#5E5B58;--line:rgba(35,35,35,.12);
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 1px 2px rgba(35,35,35,.04),0 14px 36px -14px rgba(35,35,35,.18);--pad:clamp(20px,4vw,56px);--max:1180px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+[hidden]{display:none!important}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:13px 22px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--porcelain)}
+.btn.outline{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.link{all:unset;cursor:pointer;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.nav img{height:24px;width:auto;display:block}
+.nav .who{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--muted)}
+
+/* login */
+.login{min-height:calc(100dvh - 64px);display:grid;place-items:center;padding:40px var(--pad)}
+.login .box{width:100%;max-width:440px;padding:clamp(26px,4vw,40px);border-radius:28px;background:linear-gradient(160deg,#F5FADF 0%,var(--lime) 100%);box-shadow:var(--shadow)}
+.login h1{font-size:clamp(38px,5vw,52px)}
+.login p{margin:12px 0 22px;color:#3b3937}
+.f{display:flex;flex-direction:column;gap:12px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--muted)}
+.f input,.f select,.f textarea{font:16px var(--sans);padding:12px 15px;border-radius:14px;border:1px solid rgba(35,35,35,.14);background:#fff;color:var(--ink);width:100%}
+.f textarea{min-height:90px;resize:vertical}
+.err{color:#a3384f;font-size:14px;min-height:1.2em}
+.fine{font-size:13px;color:var(--muted)}
+
+/* directory */
+.head{padding:clamp(40px,6vw,80px) 0 clamp(24px,3vw,36px)}
+.head h1{font-size:clamp(42px,5.5vw,76px)}
+.head h1 em{font-style:italic}
+.head p{max-width:38em;margin-top:16px;color:#3b3937}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{all:unset;cursor:pointer;padding:9px 15px;border-radius:999px;border:1px solid var(--line);font:500 14px/1 var(--sans);background:#fff}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--porcelain);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:clamp(56px,8vw,104px)}
+.card{all:unset;cursor:pointer;display:flex;flex-direction:column;min-height:250px;padding:24px;border-radius:24px;border:1px solid rgba(35,35,35,.06);box-shadow:var(--shadow);transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.t0{background:linear-gradient(160deg,#F9EDEF 0%,var(--petal) 100%)}
+.t1{background:linear-gradient(160deg,#E9F3F0 0%,var(--sea) 100%)}
+.t2{background:linear-gradient(160deg,#F0EEF8 0%,var(--opal) 100%)}
+.t3{background:linear-gradient(160deg,#F5FADF 0%,var(--lime) 100%)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 11px;border-radius:999px;font:500 12px/1 var(--sans);background:rgba(255,255,255,.75);border:1px solid rgba(35,35,35,.08)}
+.card h2{font-size:clamp(26px,2.2vw,32px);margin:auto 0 8px;padding-top:36px}
+.card p{font-size:14px;color:#3b3937;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .more{margin-top:16px;font-weight:600;font-size:14px}
+.state{padding:48px 0 96px;text-align:center;color:var(--muted)}
+
+/* profile */
+.profile{padding:clamp(28px,4vw,48px) 0 clamp(56px,8vw,104px)}
+.profile .crumb{margin-bottom:22px}
+.hero{padding:clamp(28px,5vw,56px);border-radius:32px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(44px,6vw,84px);margin-top:28px}
+.hero .by{margin-top:10px;font-size:17px;color:#3b3937}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,48px);margin-top:clamp(24px,4vw,40px)}
+.block h3{font-size:28px;margin-bottom:10px}
+.block p{color:#3b3937}
+.block + .block{margin-top:28px}
+.facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts li span:first-child{color:var(--muted)}
+.back-card{padding:clamp(22px,3vw,30px);border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);align-self:start;position:sticky;top:84px}
+.back-card h3{font-size:30px;margin-bottom:6px}
+.back-card .done{text-align:center;padding:12px 0}
+
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.back-card{position:static}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.nav .who span{display:none}}
+</style>
+<link rel="stylesheet" href="/css/kanpai.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a href="/" aria-label="Kanpai home"><img src="/brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="24"></a>
+    <div class="who" id="who" hidden><span id="who-email"></span><button class="link" type="button" id="logout">Log out</button></div>
+  </div>
+</header>
+
+<main>
+  <!-- login -->
+  <section class="login" id="v-login" hidden>
+    <div class="box">
+      <h1>Sponsor login</h1>
+      <p>See the communities on Kanpai and choose the gatherings you'd like to back.</p>
+      <form class="f" id="login-form" novalidate>
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <span class="err" role="alert"></span>
+        <button class="btn primary" type="submit">Log in</button>
+        <span class="fine">Not a sponsor yet? <a href="/#sponsors">Become a founding sponsor</a> and we'll send you access.</span>
+      </form>
+    </div>
+  </section>
+
+  <!-- directory -->
+  <section id="v-list" hidden>
+    <div class="wrap">
+      <div class="head">
+        <h1>Gatherings worth <em>backing.</em></h1>
+        <p>Communities in San Francisco that have joined Kanpai. Open a host to see what they run, then tell us what you'd like to support. Please keep host details private.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
+      <div class="grid" id="grid"></div>
+      <div class="state" id="list-state">Loading hosts…</div>
+    </div>
+  </section>
+
+  <!-- profile -->
+  <section class="profile" id="v-host" hidden>
+    <div class="wrap">
+      <div class="crumb"><a class="link" href="#">← All hosts</a></div>
+      <div class="hero" id="h-hero">
+        <div class="chips" id="h-chips"></div>
+        <h1 id="h-title"></h1>
+        <p class="by" id="h-by"></p>
+      </div>
+      <div class="cols">
+        <div>
+          <div class="block" id="h-about-wrap"><h3>About the gathering</h3><p id="h-about"></p></div>
+          <div class="block"><h3>The details</h3><ul class="facts" id="h-facts"></ul></div>
+          <div class="block"><h3>What sponsors can fund</h3><p>Food and drink, venue costs, a full evening, or a recurring series. Hosts approve every sponsor, attendees stay free, and no guest data is shared. Credit is light-touch: “this gathering is supported by…”.</p></div>
+        </div>
+        <aside class="back-card">
+          <form class="f" id="back-form" novalidate>
+            <h3>Back this gathering</h3>
+            <p class="fine">We'll check fit with the host and make the introduction.</p>
+            <label>Your name<input name="name" autocomplete="name" required></label>
+            <label>Company (optional)<input name="associated_org" autocomplete="organization"></label>
+            <label>Budget<select name="budget"><option>Not sure yet</option><option>Under $500</option><option>$500–2,000</option><option>$2,000–5,000</option><option>$5,000+</option></select></label>
+            <label>One-time or recurring?<select name="cadence"><option>One gathering</option><option>Recurring</option><option>Not sure yet</option></select></label>
+            <label>How you'd support<select name="offering"><option>Money</option><option>Space</option><option>Food &amp; drink</option><option>Product or credits</option><option>Not sure yet</option></select></label>
+            <label>Notes (optional)<textarea name="notes" placeholder="Timing, who you'd like to reach, ideas"></textarea></label>
+            <span class="err" role="alert"></span>
+            <button class="btn primary" type="submit">Send interest</button>
+          </form>
+          <div class="done" id="back-done" hidden>
+            <h3>Kanpai!</h3>
+            <p class="muted">We'll be in touch within a few days.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const FORM = "https://formspree.io/f/xppzqvgv";
+  const $ = id => document.getElementById(id);
+  const views = { login: $("v-login"), list: $("v-list"), host: $("v-host") };
+  let hosts = null, sponsor = "", filter = "All";
+  const tone = s => "t" + ([...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 4);
+  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const show = v => Object.entries(views).forEach(([k, el]) => el.hidden = k !== v);
+
+  async function load() {
+    const r = await fetch("/api/hosts", { credentials: "same-origin" });
+    if (r.status === 401) { show("login"); $("who").hidden = true; return false; }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { show("list"); $("list-state").textContent = j.error || "Couldn't load hosts right now."; return false; }
+    hosts = j.hosts || []; sponsor = j.sponsor || "";
+    $("who").hidden = false; $("who-email").textContent = sponsor;
+    return true;
+  }
+
+  function renderList() {
+    show("list");
+    const types = ["All", ...new Set(hosts.map(h => h.eventType).filter(Boolean))];
+    $("filters").innerHTML = types.map(t => `<button type="button" aria-pressed="${t === filter}">${esc(t)}</button>`).join("");
+    [...$("filters").children].forEach((b, i) => b.onclick = () => { filter = types[i]; renderList(); });
+    const list = hosts.filter(h => filter === "All" || h.eventType === filter);
+    $("grid").innerHTML = list.map(h => `
+      <a class="card ${tone(h.id)}" href="#${esc(h.id)}">
+        <div class="chips">${h.eventType ? `<span class="chip">${esc(h.eventType)}</span>` : ""}${h.city ? `<span class="chip">${esc(h.city)}</span>` : ""}</div>
+        <h2>${esc(h.title)}</h2>
+        ${h.about ? `<p>${esc(h.about)}</p>` : (h.name && h.organization ? `<p>Hosted by ${esc(h.name)}</p>` : "")}
+        <span class="more">View host →</span>
+      </a>`).join("");
+    $("list-state").hidden = list.length > 0;
+    $("list-state").textContent = "No hosts here yet.";
+    document.title = "Sponsors — Kanpai";
+  }
+
+  function renderHost(h) {
+    show("host");
+    $("h-hero").className = "hero " + tone(h.id);
+    $("h-chips").innerHTML = [h.eventType, h.city].filter(Boolean).map(c => `<span class="chip">${esc(c)}</span>`).join("");
+    $("h-title").textContent = h.title;
+    $("h-by").textContent = h.name && h.organization ? "Hosted by " + h.name : "";
+    $("h-about").textContent = h.about;
+    $("h-about-wrap").hidden = !h.about;
+    const facts = [["Type", h.eventType], ["City", h.city], ["Rhythm", h.cadence], ["Open to", (h.offers || []).join(", ")]].filter(f => f[1]);
+    if (h.link) facts.push(["Past events", `<a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.link.replace(/^https?:\/\/(www\.)?/, "").slice(0, 40))}</a>`]);
+    $("h-facts").innerHTML = facts.map(([k, v]) => `<li><span>${k}</span><span>${k === "Past events" ? v : esc(v)}</span></li>`).join("");
+    $("back-form").hidden = false; $("back-done").hidden = true; $("back-form").dataset.host = h.title;
+    document.title = h.title + " — Kanpai";
+    scrollTo(0, 0);
+  }
+
+  function route() {
+    if (!hosts) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    const h = id && hosts.find(x => x.id === id);
+    h ? renderHost(h) : renderList();
+  }
+
+  $("login-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, err = f.querySelector(".err"), btn = f.querySelector("button");
+    if (!f.email.value || !f.password.value) { err.textContent = "Enter your email and password."; return; }
+    btn.disabled = true; err.textContent = "";
+    try {
+      const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: f.email.value, password: f.password.value }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { err.textContent = j.error || "Couldn't log in."; return; }
+      f.reset(); if (await load()) route();
+    } catch (_) { err.textContent = "Something went wrong. Try again."; }
+    finally { btn.disabled = false; }
+  });
+
+  $("logout").onclick = async () => { await fetch("/api/login", { method: "DELETE" }); hosts = null; $("who").hidden = true; location.hash = ""; show("login"); };
+
+  $("back-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, err = f.querySelector(".err"), btn = f.querySelector("button");
+    if (!f.name.value.trim()) { err.textContent = "Add your name."; f.name.focus(); return; }
+    const payload = Object.assign(Object.fromEntries(new FormData(f)), { email: sponsor, interested_in: f.dataset.host, role: "Startup", source: "Sponsor portal", _subject: "Kanpai sponsor interest — " + f.dataset.host });
+    btn.disabled = true; err.textContent = "";
+    try {
+      const r = await fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+      if (!r.ok) throw 0;
+      f.reset(); f.hidden = true; $("back-done").hidden = false;
+    } catch (_) { err.textContent = "Something went wrong. Try again in a moment."; }
+    finally { btn.disabled = false; }
+  });
+
+  addEventListener("hashchange", route);
+  load().then(ok => ok && route());
+})();
+</script>
+</body>
+</html>
