@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hosts — Kanpai</title>
+<meta name="description" content="Real-world communities in San Francisco looking for sponsors. Back a gathering on Kanpai.">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="canonical" href="https://kanpai.events/hosts">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kanpai">
+<meta property="og:url" content="https://kanpai.events/hosts">
+<meta property="og:title" content="Hosts on Kanpai">
+<meta property="og:description" content="Real-world communities in San Francisco looking for sponsors.">
+<meta property="og:image" content="https://kanpai.events/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kanpaievents">
+<meta name="twitter:image" content="https://kanpai.events/og-image.png?v=2">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/InstrumentSerif-Regular.woff2) format("woff2");font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/InstrumentSerif-Italic.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{
+  --porcelain:#FAF9F6;--ink:#232323;--sea:#C8E0D9;--opal:#D7D2EB;--petal:#EDD1D6;--lime:#E8F5BB;
+  --muted:#5E5B58;--line:rgba(35,35,35,.12);
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 1px 2px rgba(35,35,35,.04),0 14px 36px -14px rgba(35,35,35,.18);
+  --pad:clamp(20px,4vw,56px);--max:1240px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:13px 22px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--porcelain)}
+.btn.outline{background:transparent;color:var(--ink)}
+.btn.outline:hover{background:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav .logo img{height:26px;width:auto;display:block}
+.nav .links{display:flex;align-items:center;gap:26px}
+.nav .links a:not(.btn){font-size:15px;text-decoration:none;opacity:.8}
+.nav .links a:not(.btn):hover{opacity:1}
+.nav .btn{min-height:40px;padding:10px 18px;font-size:14px}
+
+.head{padding:clamp(48px,7vw,96px) 0 clamp(28px,4vw,44px)}
+.head h1{font-size:clamp(46px,6vw,84px)}
+.head h1 em{font-style:italic}
+.head p{max-width:36em;margin-top:20px;font-size:clamp(16px,1.3vw,18px);color:#3b3937}
+.head .note{margin-top:14px;font-size:14px;color:var(--muted)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{all:unset;cursor:pointer;padding:9px 15px;border-radius:999px;border:1px solid var(--line);font:500 14px/1 var(--sans);background:#fff}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--porcelain);border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:clamp(64px,8vw,112px)}
+.card{display:flex;flex-direction:column;min-height:300px;padding:26px;border-radius:24px;border:1px solid rgba(35,35,35,.06);background:#fff;box-shadow:var(--shadow)}
+.card[data-tone=sea]{background:linear-gradient(160deg,#E9F3F0 0%,var(--sea) 100%)}
+.card[data-tone=petal]{background:linear-gradient(160deg,#F9EDEF 0%,var(--petal) 100%)}
+.card[data-tone=opal]{background:linear-gradient(160deg,#F0EEF8 0%,var(--opal) 100%)}
+.card[data-tone=lime]{background:linear-gradient(160deg,#F5FADF 0%,var(--lime) 100%)}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px}
+.card .chip{padding:6px 11px;border-radius:999px;font:500 12px/1 var(--sans);background:rgba(255,255,255,.75);border:1px solid rgba(35,35,35,.08)}
+.card h2{font-size:clamp(28px,2.4vw,34px);margin:auto 0 10px;padding-top:44px}
+.card p{font-size:15px;color:#3b3937}
+.card .back{all:unset;cursor:pointer;margin-top:22px;align-self:flex-start;font-weight:600;font-size:15px;border-bottom:1px solid currentColor;padding-bottom:3px}
+.card .back:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.card[hidden]{display:none}
+
+.cta{margin:0 var(--pad) clamp(16px,2vw,24px);border-radius:32px;padding:clamp(56px,8vw,104px) var(--pad);background:var(--lime);text-align:center}
+.cta h2{font-size:clamp(40px,5.5vw,76px);font-style:italic}
+.cta p{margin:16px auto 0;max-width:32em;color:#3b3937}
+.cta .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+footer{max-width:var(--max);margin:0 auto;padding:32px var(--pad) 44px;display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+footer img{height:24px;width:auto}
+footer nav{display:flex;gap:22px}
+footer a{text-decoration:none}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(620px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);color:var(--ink)}
+dialog::backdrop{background:rgba(35,35,35,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet{background:var(--porcelain);border-radius:28px;padding:clamp(22px,4vw,36px);box-shadow:0 30px 80px -20px rgba(35,35,35,.35);max-height:calc(100dvh - 24px);overflow:auto}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.sheet .top img{height:22px;width:auto}
+.x{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.x svg{width:14px;height:14px}
+.sheet h2{font-size:clamp(30px,4vw,40px)}
+.sheet .for{margin:10px 0 18px;font-size:15px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--muted);min-width:0}
+.fields .full{grid-column:1/-1}
+.fields input,.fields select,.fields textarea{font:16px var(--sans);padding:12px 15px;border-radius:14px;border:1px solid rgba(35,35,35,.14);background:#fff;color:var(--ink);width:100%}
+.fields textarea{min-height:84px;resize:vertical}
+.fields input[aria-invalid=true]{border-color:#b4566a}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.err{color:#a3384f;font-size:14px;min-height:1em}
+.fine{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+.done{text-align:center;padding:18px 0;display:flex;flex-direction:column;gap:12px;align-items:center}
+.done[hidden],form[hidden]{display:none}
+
+@media (max-width:960px){.grid{grid-template-columns:1fr 1fr}.nav .links a:not(.btn){display:none}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}.card{min-height:250px}.fields{grid-template-columns:1fr}.cta{border-radius:26px}footer{flex-direction:column;align-items:flex-start}}
+</style>
+<link rel="stylesheet" href="/css/kanpai.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Kanpai home"><img src="/brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="26"></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#sponsors">For sponsors</a>
+      <a href="/#hosts">For hosts</a>
+      <button class="btn primary" type="button" data-back="">Become a sponsor</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="head">
+  <div class="wrap">
+    <h1>Gatherings worth <em>backing.</em></h1>
+    <p>Real communities in San Francisco that have joined Kanpai and are open to sponsors. Cover a dinner, a venue, the food and drink, or a whole season.</p>
+    <p class="note">Hosts stay anonymous until they choose to be featured. Tell us what you'd like to back and we'll make the introduction.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Host communities">
+  <div class="filters" role="group" aria-label="Filter by type">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="dinner" aria-pressed="false">Dinners &amp; salons</button>
+    <button type="button" data-f="build" aria-pressed="false">Hack &amp; demo nights</button>
+    <button type="button" data-f="party" aria-pressed="false">Parties</button>
+    <button type="button" data-f="wellness" aria-pressed="false">Wellness &amp; craft</button>
+    <button type="button" data-f="conf" aria-pressed="false">Conferences</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <article class="card" data-tone="petal" data-type="dinner">
+      <div class="meta"><span class="chip">Small-group dinners</span><span class="chip">San Francisco</span></div>
+      <h2>A circle of women leading in deeptech</h2>
+      <p>Small dinners, nature outings and meetups at AI conferences for a group of senior women executives that has been meeting for nearly a decade.</p>
+      <button class="back" type="button" data-back="Deeptech women's dinners">Back this gathering →</button>
+    </article>
+
+    <article class="card" data-tone="sea" data-type="build">
+      <div class="meta"><span class="chip">Hack nights</span><span class="chip">San Francisco</span></div>
+      <h2>Builder hack nights across SF</h2>
+      <p>Hands-on hack nights for builders, hosted in rotating tech and community spaces around the city.</p>
+      <button class="back" type="button" data-back="Builder hack nights">Back this gathering →</button>
+    </article>
+
+    <article class="card" data-tone="opal" data-type="dinner">
+      <div class="meta"><span class="chip">Dinners</span><span class="chip">San Francisco</span></div>
+      <h2>Dinners built around a meaningful question</h2>
+      <p>Hosted dinners where the whole table shares one conversation, designed to help strangers actually connect.</p>
+      <button class="back" type="button" data-back="Meaningful conversation dinners">Back this gathering →</button>
+    </article>
+
+    <article class="card" data-tone="lime" data-type="party">
+      <div class="meta"><span class="chip">House gatherings</span><span class="chip">San Francisco</span></div>
+      <h2>From intimate dinners to 200-person house parties</h2>
+      <p>A host who opens private homes for everything from small dinners to big, memorable parties.</p>
+      <button class="back" type="button" data-back="House dinners and parties">Back this gathering →</button>
+    </article>
+
+    <article class="card" data-tone="sea" data-type="conf">
+      <div class="meta"><span class="chip">Conference</span><span class="chip">San Francisco</span></div>
+      <h2>Conference-scale community gatherings</h2>
+      <p>Multi-day gatherings that bring a large builder community together in person.</p>
+      <button class="back" type="button" data-back="Conference-scale gatherings">Back this gathering →</button>
+    </article>
+
+    <article class="card" data-tone="petal" data-type="wellness">
+      <div class="meta"><span class="chip">Craft circle</span><span class="chip">San Francisco</span></div>
+      <h2>A community mending circle</h2>
+      <p>People gather to repair, make and talk. Slow, hands-on time together.</p>
+      <button class="back" type="button" data-back="Community mending circle">Back this gathering →</button>
+    </article>
+
+    <article class="card" data-tone="opal" data-type="dinner">
+      <div class="meta"><span class="chip">Dinners &amp; happy hours</span><span class="chip">San Francisco</span></div>
+      <h2>Dinner parties and tech happy hours</h2>
+      <p>Regular dinner parties and casual happy hours that bring the city's tech crowd into the same room.</p>
+      <button class="back" type="button" data-back="Dinner parties and tech happy hours">Back this gathering →</button>
+    </article>
+
+    <article class="card" data-tone="lime" data-type="wellness">
+      <div class="meta"><span class="chip">Wellness</span><span class="chip">San Francisco</span></div>
+      <h2>Wellness events and pilates meetups</h2>
+      <p>Movement-first gatherings for people who'd rather meet on a mat than at a bar.</p>
+      <button class="back" type="button" data-back="Wellness and pilates meetups">Back this gathering →</button>
+    </article>
+
+    <article class="card" data-tone="sea" data-type="build">
+      <div class="meta"><span class="chip">Demo nights</span><span class="chip">San Francisco</span></div>
+      <h2>Hack and demo nights</h2>
+      <p>Evenings where people show what they've built and find others to build with.</p>
+      <button class="back" type="button" data-back="Hack and demo nights">Back this gathering →</button>
+    </article>
+
+    <article class="card" data-tone="petal" data-type="party">
+      <div class="meta"><span class="chip">Parties</span><span class="chip">San Francisco</span></div>
+      <h2>Parties for a creative crowd</h2>
+      <p>Hosted parties that mix scenes and bring new people into the fold.</p>
+      <button class="back" type="button" data-back="Parties">Back this gathering →</button>
+    </article>
+
+    <article class="card" data-tone="opal" data-type="dinner">
+      <div class="meta"><span class="chip">Salons &amp; supper clubs</span><span class="chip">Several hosts</span></div>
+      <h2>Salons and supper clubs across the city</h2>
+      <p>A growing group of salon hosts and supper clubs, from art-world dinners to idea salons.</p>
+      <button class="back" type="button" data-back="Salons and supper clubs">Back a salon →</button>
+    </article>
+
+    <article class="card" data-tone="lime" data-type="all-only">
+      <div class="meta"><span class="chip">Your idea</span></div>
+      <h2>Don't see the right room?</h2>
+      <p>Tell us the crowd you want to reach and we'll match you with hosts as they join.</p>
+      <button class="back" type="button" data-back="Custom match">Tell us what you're looking for →</button>
+    </article>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Fund the gathering.</h2>
+  <p>Sponsors cover costs, not access to people. Hosts approve every sponsor, attendees stay free, and no guest data is ever sold.</p>
+  <div class="row">
+    <button class="btn primary" type="button" data-back="">Become a founding sponsor</button>
+    <a class="btn outline" href="/">Host on Kanpai</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="/brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="24">
+  <nav aria-label="Kanpai elsewhere">
+    <a href="https://www.instagram.com/kanpaievents/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://x.com/kanpaievents" target="_blank" rel="noopener">@kanpaievents</a>
+    <a href="https://amina-io.com" target="_blank" rel="noopener">amina-io.com</a>
+  </nav>
+</footer>
+
+<dialog id="sponsor" aria-labelledby="sp-title">
+  <div class="sheet">
+    <div class="top"><img src="/brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="22"><button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1 1 13"/></svg></button></div>
+    <form id="sp-form" novalidate>
+      <h2 id="sp-title">Back a gathering</h2>
+      <p class="for" id="sp-for">Tell us a little about you and we'll make the introduction.</p>
+      <input type="hidden" name="interested_in" id="sp-interest">
+      <div class="fields">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Company or organization<input name="associated_org" autocomplete="organization" placeholder="Leave blank if you're an individual"></label>
+        <label>Budget per event<select name="budget"><option>Not sure yet</option><option>Under $500</option><option>$500–2,000</option><option>$2,000–5,000</option><option>$5,000+</option></select></label>
+        <label>One-time or recurring?<select name="cadence"><option>One gathering</option><option>Recurring</option><option>Not sure yet</option></select></label>
+        <label>How you'd support<select name="offering"><option>Money</option><option>Space</option><option>Food &amp; drink</option><option>Product or credits</option><option>Not sure yet</option></select></label>
+        <label class="full">Anything else? (optional)<textarea name="notes" placeholder="Who you want to reach, timing, ideas"></textarea></label>
+      </div>
+      <div class="foot"><span class="err" role="alert"></span><button class="btn primary" type="submit">Send</button></div>
+      <span class="fine">No commitment. Hosts approve every sponsor.</span>
+    </form>
+    <div class="done" id="sp-done" hidden>
+      <h2>Kanpai! We'll be in touch.</h2>
+      <p class="muted">We'll reach out within a few days with next steps.</p>
+      <button class="btn outline" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const FORM = "https://formspree.io/f/xppzqvgv";
+  const dlg = document.getElementById("sponsor"), form = document.getElementById("sp-form"), done = document.getElementById("sp-done");
+  const interest = document.getElementById("sp-interest"), forLine = document.getElementById("sp-for");
+
+  document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => {
+    const what = b.dataset.back;
+    interest.value = what || "General";
+    forLine.textContent = what && what !== "Custom match" ? "Interested in: " + what + ". We'll make the introduction." : "Tell us a little about you and we'll make the introduction.";
+    form.hidden = false; done.hidden = true; form.querySelector(".err").textContent = "";
+    dlg.showModal(); setTimeout(() => form.querySelector("input[name=name]").focus(), 30);
+  }));
+  dlg.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === dlg) dlg.close(); });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = form.querySelector(".err"), btn = form.querySelector("[type=submit]");
+    let bad = null;
+    form.querySelectorAll("input:not([type=hidden])").forEach(i => { const ok = i.checkValidity(); i.setAttribute("aria-invalid", ok ? "false" : "true"); if (!ok && !bad) bad = i; });
+    if (bad) { err.textContent = bad.type === "email" ? "That email doesn't look right." : "Please fill in the highlighted field."; bad.focus(); return; }
+    const payload = Object.assign(Object.fromEntries(new FormData(form)), { role: "Startup", city: "San Francisco", source: "Hosts page", _subject: "Kanpai sponsor interest — " + (interest.value || "General") });
+    if (!payload.associated_org) payload.associated_org = "(individual)";
+    btn.disabled = true; btn.textContent = "Sending…"; err.textContent = "";
+    try {
+      const r = await fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+      if (!r.ok) throw new Error(r.status);
+      form.reset(); form.hidden = true; done.hidden = false;
+    } catch (_) { err.textContent = "Something went wrong. Please try again in a moment."; }
+    finally { btn.disabled = false; btn.textContent = "Send"; }
+  });
+
+  const cards = [...document.querySelectorAll(".card")], fb = [...document.querySelectorAll("[data-f]")];
+  fb.forEach(b => b.addEventListener("click", () => {
+    const f = b.dataset.f;
+    fb.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    cards.forEach(c => c.hidden = !(f === "all" || c.dataset.type === f));
+  }));
+})();
+</script>
+</body>
+</html>
