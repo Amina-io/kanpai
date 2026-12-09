@@ -38,6 +38,7 @@
   --pad:clamp(20px,4vw,56px);--max:1240px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--porcelain);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
@@ -513,6 +514,8 @@ html.no-intro .intro{display:none}
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ovals" fill="url(#iri)"/><use href="#ovals" fill="url(#sheen)"/></svg>
         <h2>Kanpai! You’re on the list.</h2>
         <p class="muted">We’ll be in touch when the first San Francisco cohort opens.</p>
+        <a class="btn primary" href="/host/" data-host-only hidden>Set up your host page now →</a>
+        <p class="muted" data-host-only hidden style="font-size:14px">Want sponsors to see you sooner? It takes about 10 minutes.</p>
         <button class="btn outline" type="button" data-close>Close</button>
       </div>
     </div>
@@ -562,7 +565,7 @@ html.no-intro .intro{display:none}
     if (host && !payload.past_events_profile) payload.past_events_profile = "(none given)";
     if (!host && !payload.associated_org) payload.associated_org = "(individual)";
     btn.disabled = true; btn.textContent = "Sending…"; err.textContent = "";
-    try { await post(payload); form.reset(); show("done"); }
+    try { await post(payload); form.reset(); dlg.querySelectorAll("[data-host-only]").forEach(el => el.hidden = !host); show("done"); }
     catch (_) { err.textContent = "Something went wrong. Please try again in a moment."; }
     finally { btn.disabled = false; btn.textContent = label; }
   }));
