@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your host page — Kanpai</title>
+<meta name="description" content="Set up your private Kanpai host page so vetted sponsors can back your gatherings.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kanpai">
+<meta property="og:url" content="https://kanpai.events/host/">
+<meta property="og:title" content="Set up your Kanpai host page">
+<meta property="og:description" content="About 10 minutes. Your page is private and only vetted sponsors can see it.">
+<meta property="og:image" content="https://kanpai.events/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kanpaievents">
+<meta name="twitter:image" content="https://kanpai.events/og-image.png?v=2">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/kanpai.css">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/InstrumentSerif-Regular.woff2) format("woff2");font-style:normal;font-display:swap}
+:root{--porcelain:#FAF9F6;--ink:#232323;--lime:#E8F5BB;--muted:#5E5B58;--line:rgba(35,35,35,.12);
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Zen Old Mincho","Instrument Serif",Georgia,serif;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--porcelain);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+.nav{border-bottom:1px solid var(--line)}
+.nav .in{max-width:760px;margin:0 auto;padding:0 var(--pad);height:72px;display:flex;align-items:center}
+.nav img{height:30px;width:auto;display:block}
+main{max-width:760px;margin:0 auto;padding:clamp(40px,7vw,80px) var(--pad) 96px}
+.intro{display:flex;flex-direction:column;gap:16px;margin-bottom:44px}
+.intro h1{font-size:clamp(44px,7vw,72px)}
+.intro p{font-size:18px;color:var(--muted);max-width:58ch}
+.promise{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.promise span{font:500 13px/1 var(--sans);padding:9px 13px;border-radius:999px;background:var(--lime)}
+form{display:flex;flex-direction:column;gap:40px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:18px}
+legend{font:400 30px/1.1 var(--serif);padding:0;margin-bottom:18px}
+.f{display:flex;flex-direction:column;gap:7px;font:500 14px/1.35 var(--sans)}
+.f small,.hint{font:400 13px/1.4 var(--sans);color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+input,select,textarea{font:16px var(--sans);color:var(--ink);padding:13px 16px;border-radius:14px;border:1px solid rgba(35,35,35,.14);background:#fff;width:100%}
+textarea{min-height:104px;resize:vertical;line-height:1.5}
+input[aria-invalid=true],textarea[aria-invalid=true],.group[aria-invalid=true]{border-color:#b4566a}
+.group{display:flex;flex-direction:column;gap:10px;border:1px solid transparent;border-radius:14px}
+.group .lbl{font:500 14px/1.35 var(--sans)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;font:400 14px/1 var(--sans);cursor:pointer}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:inline-block;padding:11px 15px;border-radius:999px;border:1px solid rgba(35,35,35,.16);background:#fff;transition:background .15s,border-color .15s}
+.opts input:checked+span{background:var(--ink);color:var(--porcelain);border-color:var(--ink)}
+.opts input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.consent{display:flex;gap:12px;align-items:flex-start;font:400 15px/1.45 var(--sans);cursor:pointer}
+.consent input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:15px 28px;border-radius:999px;font:600 15px/1 var(--sans);cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--porcelain)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.err{color:#a3384f;font:14px var(--sans)}
+.done{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.done h1{font-size:clamp(40px,6vw,60px)}
+.done p{font-size:18px;color:var(--muted);max-width:52ch}
+[hidden]{display:none!important}
+.btn{text-decoration:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer{max-width:760px;margin:0 auto;padding:28px var(--pad) 48px;border-top:1px solid var(--line);font:14px var(--sans);color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in"><a href="/" aria-label="Kanpai home"><img src="/brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="30"></a></div></header>
+
+<main>
+  <div id="form-wrap">
+    <div class="intro">
+      <h1>Set up your host page.</h1>
+      <p>Kanpai is opening to its first sponsors this month. Your answers become a private page that only vetted Kanpai sponsors can see. It takes about 10 minutes.</p>
+      <div class="promise"><span>Private to vetted sponsors</span><span>You approve every sponsor</span><span>Guest data is never shared</span></div>
+    </div>
+
+    <form id="host" novalidate>
+      <fieldset>
+        <legend>You</legend>
+        <div class="two">
+          <label class="f">Your name<input name="name" autocomplete="name" required></label>
+          <label class="f">Email<input name="email" type="email" autocomplete="email" required><small>Sponsors only see this after you agree to a match.</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your gathering</legend>
+        <label class="f">Event or community name<input name="community" required></label>
+        <label class="f">What is it, in one or two sentences?<textarea name="description" required></textarea></label>
+        <div class="group" data-req="event_type"><span class="lbl">Event type</span><div class="opts">
+          <label><input type="checkbox" name="event_type" value="Salon"><span>Salon</span></label>
+          <label><input type="checkbox" name="event_type" value="Dinner"><span>Dinner</span></label>
+          <label><input type="checkbox" name="event_type" value="Hack night"><span>Hack night</span></label>
+          <label><input type="checkbox" name="event_type" value="Book club"><span>Book club</span></label>
+          <label><input type="checkbox" name="event_type" value="Run club"><span>Run club</span></label>
+          <label><input type="checkbox" name="event_type" value="Game night"><span>Game night</span></label>
+          <label><input type="checkbox" name="event_type" value="Party"><span>Party</span></label>
+          <label><input type="checkbox" name="event_type" value="Conference"><span>Conference</span></label>
+          <label><input type="checkbox" name="event_type" value="Other"><span>Other</span></label>
+        </div></div>
+        <div class="group" data-req="frequency"><span class="lbl">How often does it run?</span><div class="opts">
+          <label><input type="radio" name="frequency" value="One-off"><span>One-off</span></label>
+          <label><input type="radio" name="frequency" value="Weekly"><span>Weekly</span></label>
+          <label><input type="radio" name="frequency" value="Monthly"><span>Monthly</span></label>
+          <label><input type="radio" name="frequency" value="Other"><span>Other</span></label>
+        </div></div>
+        <div class="two">
+          <label class="f">Typical headcount<input name="headcount" type="number" min="1" inputmode="numeric" required></label>
+          <label class="f">Neighborhood or city<input name="location" value="San Francisco" required></label>
+        </div>
+        <label class="f">Who comes? Roles, industries, vibe<textarea name="audience" required></textarea></label>
+        <label class="f">Next event date, if set<input name="next_event" type="date"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>The ask</legend>
+        <div class="group" data-req="needs"><span class="lbl">What do you need?</span><div class="opts">
+          <label><input type="checkbox" name="needs" value="Cash"><span>Cash</span></label>
+          <label><input type="checkbox" name="needs" value="Space"><span>Space</span></label>
+          <label><input type="checkbox" name="needs" value="Food"><span>Food</span></label>
+          <label><input type="checkbox" name="needs" value="Non-alcoholic drinks"><span>Non-alcoholic drinks</span></label>
+          <label><input type="checkbox" name="needs" value="Product or credits"><span>Product or credits</span></label>
+          <label><input type="checkbox" name="needs" value="Other"><span>Other</span></label>
+        </div></div>
+        <label class="f">Rough cash amount you're looking for<select name="cash_amount">
+          <option>Not looking for cash</option><option>Under $250</option><option>$250–$500</option><option>$500–$1k</option><option>$1k–$5k</option><option>$5k+</option>
+        </select></label>
+        <div class="group"><span class="lbl">What can a sponsor get?</span><div class="opts">
+          <label><input type="checkbox" name="sponsor_gets" value="Logo on flyer"><span>Logo on flyer</span></label>
+          <label><input type="checkbox" name="sponsor_gets" value="Social shoutout"><span>Social shoutout</span></label>
+          <label><input type="checkbox" name="sponsor_gets" value="Mention at the event"><span>Mention at the event</span></label>
+          <label><input type="checkbox" name="sponsor_gets" value="Table or demo"><span>Table or demo</span></label>
+          <label><input type="checkbox" name="sponsor_gets" value="Speaking slot"><span>Speaking slot</span></label>
+          <label><input type="checkbox" name="sponsor_gets" value="Swag drop"><span>Swag drop</span></label>
+          <label><input type="checkbox" name="sponsor_gets" value="Other"><span>Other</span></label>
+        </div></div>
+        <label class="f">Anything you won't do or won't accept?<textarea name="wont_accept"></textarea><small>Only Kanpai sees this.</small></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Show it</legend>
+        <label class="f">Link to 2–3 photos from past events<input name="photos" type="url" placeholder="https://" required><small>A Google Drive or Dropbox folder, or an Instagram post.</small></label>
+        <label class="f">Links: Luma, Partiful, IG, X, site<input name="links"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Permission</legend>
+        <label class="consent"><input type="checkbox" name="sponsor_ok" value="Yes" required><span>Yes, Kanpai can show my host page to vetted sponsors. I'll approve any sponsor before anything is agreed.</span></label>
+        <label class="consent"><input type="checkbox" name="archive_ok" value="Yes"><span>Kanpai can feature my past flyers in the public flyer archive, with credit.</span></label>
+        <label class="f">Flyer link (optional)<input name="flyers" type="url" placeholder="https://"></label>
+      </fieldset>
+
+      <div class="foot">
+        <button class="btn" type="submit">Submit my host page</button>
+        <span class="err" role="alert"></span>
+      </div>
+      <p class="hint">We'll email you when your page is live and sponsors can see it.</p>
+    </form>
+  </div>
+
+  <div class="done" id="done" hidden tabindex="-1">
+    <h1>Kanpai! You're in.</h1>
+    <p>Thanks for setting up your page. We'll review it and email you as soon as it's live and sponsors can see it.</p>
+    <a class="btn" href="/">Back to kanpai.events</a>
+  </div>
+</main>
+
+<footer><span>Kanpai · San Francisco</span><a href="https://amina-io.com" target="_blank" rel="noopener">amina-io.com</a></footer>
+
+<script>
+(() => {
+  const FORM = "https://formspree.io/f/xppzqvgv";
+  const form = document.getElementById("host");
+  const err = form.querySelector(".err");
+  const btn = form.querySelector("[type=submit]");
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    err.textContent = "";
+    let bad = null;
+    form.querySelectorAll("input:not([type=checkbox]):not([type=radio]),textarea").forEach(i => {
+      const ok = i.checkValidity(); i.setAttribute("aria-invalid", ok ? "false" : "true"); if (!ok && !bad) bad = i;
+    });
+    form.querySelectorAll(".group[data-req]").forEach(g => {
+      const ok = !!g.querySelector("input:checked"); g.setAttribute("aria-invalid", ok ? "false" : "true"); if (!ok && !bad) bad = g.querySelector("input");
+    });
+    const consent = form.querySelector("[name=sponsor_ok]");
+    if (!bad && !consent.checked) bad = consent;
+    if (bad) {
+      err.textContent = bad === consent ? "Please tick the permission box so sponsors can see your page."
+        : bad.type === "email" ? "That email doesn't look right."
+        : bad.type === "url" ? "Please paste a full link, starting with https://"
+        : "Please fill in the highlighted field.";
+      bad.focus(); return;
+    }
+    const fd = new FormData(form);
+    const payload = {};
+    for (const k of new Set(fd.keys())) payload[k] = fd.getAll(k).filter(Boolean).join(", ");
+    if (!payload.archive_ok) payload.archive_ok = "No";
+    Object.assign(payload, { role: "Host", source: "Host page form", _subject: "Kanpai host page — " + payload.community });
+
+    btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const r = await fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+      if (!r.ok) throw new Error(r.status);
+      document.getElementById("form-wrap").hidden = true;
+      const done = document.getElementById("done"); done.hidden = false; done.focus(); scrollTo(0, 0);
+    } catch (_) {
+      err.textContent = "Something went wrong. Please try again in a moment.";
+    } finally { btn.disabled = false; btn.textContent = "Submit my host page"; }
+  });
+})();
+</script>
+</body>
+</html>
