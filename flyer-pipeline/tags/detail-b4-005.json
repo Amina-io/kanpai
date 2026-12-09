@@ -1,0 +1,195 @@
+{
+ "loc-58e3c54ab6": {
+  "event_category": "book club",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco",
+   "Typographic"
+  ],
+  "observed": {
+   "typography": [
+    "heavy black Deco display for 'Book Talks', set on a bouncing baseline",
+    "bold condensed blue caps for venue",
+    "orange script-like time"
+   ],
+   "composition": "A huge stylised sun face radiates in yellow and orange behind giant black title letters; schedule on top, venue at the bottom.",
+   "texture": [
+    "airbrushed sunburst",
+    "flat ink"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "sun face",
+    "rays"
+   ],
+   "hierarchy": "'Noon hour' and the schedule, giant title, time, venue and entrance.",
+   "mood": [
+    "sunny",
+    "cheerful",
+    "welcoming"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1940 library lunchtime talks",
+  "distinctive": "A lunch-break book club announced with a beaming sun and fat black type: friendly, legible and fun.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "Silkscreen poster with a huge yellow and orange sun face behind heavy black lettering 'Book Talks', announcing noon-hour talks every Thursday 12.15 to 12.45 at the Chicago Public Library.",
+  "brief_core": "For a lunchtime or morning book club: a beaming sun behind fat bouncing black letters, the recurring time slot up top, the room and entrance at the bottom"
+ },
+ "loc-5f67f1de89": {
+  "event_category": "dance",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "condensed Deco caps in cream with red inline stripes",
+    "script 'presents' and 'featuring'"
+   ],
+   "composition": "A black ground with a red wedge spotlight; a dancing couple in cream and black at left; stacked title at right.",
+   "texture": [
+    "flat inks",
+    "worn paper"
+   ],
+   "technique": [
+    "screen print",
+    "three-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "dancing couple",
+    "spotlight wedge",
+    "inline stripes"
+   ],
+   "hierarchy": "Presenter, title, featured piece.",
+   "mood": [
+    "dramatic",
+    "glamorous",
+    "nocturnal"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1938 dance festival",
+  "distinctive": "Black, cream and red with inline-striped letters: a ready-made swing or ballroom night look.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1938 silkscreen poster on black: a dancing couple in a red spotlight wedge beside stacked cream Deco capitals with red inline stripes reading 'Festival of American Dance'.",
+  "brief_core": "Black ground, a red spotlight wedge, a dancing couple in cream, and stacked Deco capitals with a thin red inline stripe: instant swing night"
+ },
+ "loc-716d57b433": {
+  "event_category": "concert",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco",
+   "Minimal"
+  ],
+  "observed": {
+   "typography": [
+    "condensed Deco caps with stencil breaks",
+    "price line with superscript cents"
+   ],
+   "composition": "A giant brown eighth-note runs from top left to bottom, splitting grey and yellow fields; a scalloped edge separates the info panel below.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "three-colour"
+   ],
+   "density": "sparse",
+   "motifs": [
+    "musical note",
+    "scalloped edge"
+   ],
+   "hierarchy": "Orchestra name, then prices, venue and presenter.",
+   "mood": [
+    "clean",
+    "musical",
+    "confident"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1937 orchestra concert",
+  "distinctive": "One oversized note splits the page into two colour fields: an incredibly simple, modern grid.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1937 silkscreen poster: a giant brown musical note splits grey and yellow fields, with 'Illinois Symphony Orchestra' in condensed Deco capitals and prices and venue in the grey panel below.",
+  "brief_core": "Let one giant symbol (a note, a glass stem, a microphone) split the page into two flat colour fields, with condensed Deco type in the empty half"
+ },
+ "loc-8b2002812a": {
+  "event_category": "book club",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco",
+   "Playful"
+  ],
+  "observed": {
+   "typography": [
+    "bouncy script 'The Vacation Reading Club' running around a curved shape",
+    "condensed caps 'Join now'",
+    "rounded caps on the book cover"
+   ],
+   "composition": "A yellow speech-bubble or cloud shape swirls out of an open book on a starry navy ground; a target-like dial sits in the cloud; type follows the curve.",
+   "texture": [
+    "flat inks",
+    "polka-dot stars"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "open book",
+    "target dial",
+    "stars"
+   ],
+   "hierarchy": "Club name around the curve, 'Join now', then 'At your public library' on the book.",
+   "mood": [
+    "dreamy",
+    "playful",
+    "inviting"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1936 summer reading club",
+  "distinctive": "The club name rides the outline of a dream cloud rising from an open book: the shape is the layout.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.8
+  },
+  "alt_text": "Silkscreen poster on starry navy: a yellow cloud swirls out of an open book, with 'The Vacation Reading Club' in script around its edge, a target dial inside, and 'Join now, at your public library'.",
+  "brief_core": "For a book club: a dream cloud swirling out of an open book on a starry navy ground, with your club name in script riding the cloud's edge and 'Join now' inside"
+ }
+}

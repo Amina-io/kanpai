@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Flyer curation</title>
+<style>
+:root{--porcelain:#FAF9F6;--ink:#232323;--muted:#5E5B58;--line:rgba(35,35,35,.12);--lime:#E8F5BB;--citron:#DDEB96;--petal:#EDD1D6;--sea:#C8E0D9;--opal:#D7D2EB;--sans:"Inter Tight",system-ui,-apple-system,sans-serif;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--porcelain);color:var(--ink);font:14px/1.45 var(--sans)}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+header h1{font-size:15px;margin:0 8px 0 0}
+select,input,textarea,button{font:inherit}
+select,input[type=search]{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.stats{font:12px var(--mono);color:var(--muted);margin-left:auto}
+.btn{border:1px solid var(--ink);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--porcelain)}
+.btn:disabled{opacity:.4;cursor:default}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,44%);height:calc(100vh - 58px)}
+#grid{overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start}
+.card{position:relative;border:2px solid transparent;border-radius:10px;background:#fff;cursor:pointer;overflow:hidden}
+.card.cur{border-color:var(--ink)}
+.card.sel{box-shadow:0 0 0 4px var(--citron)}
+.card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#eee}
+.card .ph{aspect-ratio:3/4;display:grid;place-items:center;text-align:center;padding:10px;font-size:12px;color:var(--muted);background:repeating-linear-gradient(45deg,#f1efe9 0 8px,#f7f5f0 8px 16px)}
+.card .meta{padding:6px 8px;font-size:11px;line-height:1.3}
+.card .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badges{position:absolute;top:6px;left:6px;display:flex;gap:4px;flex-wrap:wrap}
+.b{font:600 10px/1 var(--mono);padding:4px 6px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.b.approved{background:var(--lime)}.b.rejected{background:var(--petal)}.b.later{background:var(--opal)}
+.b.ok{background:var(--sea)}.b.pub{background:var(--ink);color:#fff}
+#detail{overflow:auto;border-left:1px solid var(--line);padding:16px 18px 60px;background:#fff}
+#detail img{max-width:100%;max-height:62vh;display:block;margin:0 auto 12px;border-radius:6px}
+#detail h2{font-size:18px;margin:0 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.gate{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.gate h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+dl{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin:6px 0}
+dt{color:var(--muted)}dd{margin:0;word-break:break-word}
+.sw{display:inline-flex;align-items:center;gap:4px;margin:0 8px 4px 0;font:11px var(--mono)}
+.sw i{width:18px;height:18px;border-radius:4px;border:1px solid var(--line);display:inline-block}
+.ai{font:600 10px var(--mono);background:var(--opal);padding:2px 5px;border-radius:4px;margin-left:6px}
+pre{white-space:pre-wrap;background:var(--porcelain);padding:10px;border-radius:8px;font:12px/1.5 var(--mono)}
+form.edit label{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+form.edit input,form.edit textarea,form.edit select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.keys{font:11px var(--mono);color:var(--muted)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (max-width:820px){main{grid-template-columns:1fr;height:auto}#detail{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Flyer curation</h1>
+  <select id="fView" aria-label="Queue">
+    <option value="queue">Queue: images, triage-passed, pending</option>
+    <option value="images">All with images</option>
+    <option value="approved">Approved (aesthetic)</option>
+    <option value="needs_rights">Approved, rights not verified</option>
+    <option value="publishable">Publishable (both gates)</option>
+    <option value="later">Review later</option>
+    <option value="rejected">Rejected</option>
+    <option value="triage_fail">Triage-failed (AI thinks not a flyer / weak)</option>
+    <option value="linkonly">Link-only (no permission to download)</option>
+    <option value="failed">Download failed</option>
+    <option value="dupes">Duplicates</option>
+    <option value="all">Everything</option>
+  </select>
+  <select id="fSource" aria-label="Source"><option value="">All sources</option></select>
+  <select id="fRights" aria-label="Rights"><option value="">All rights</option></select>
+  <input id="fq" type="search" placeholder="Search title, designer, tags" aria-label="Search">
+  <button class="btn" id="bApprove" disabled>Approve selected</button>
+  <button class="btn" id="bReject" disabled>Reject selected</button>
+  <button class="btn" id="bLater" disabled>Later selected</button>
+  <span class="stats" id="stats"></span>
+  <div class="keys" style="flex-basis:100%">j/k or ←/→ move · a approve · r reject · l later · u undo to pending · v verify rights · e edit · x select · shift+x select all shown · o open source</div>
+</header>
+<main>
+  <section id="grid" aria-label="Candidates"></section>
+  <section id="detail" aria-live="polite"><p>Select a flyer.</p></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+let ALL=[], VIEW=[], cur=0, sel=new Set(), LABELS={}, PUB=[];
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600)}
+async function load(){const d=await (await fetch("/api/records")).json();ALL=d.records;LABELS=d.rights_labels;PUB=d.publishable_rights;
+  const srcs=[...new Set(ALL.map(r=>r.source))].sort(), rts=[...new Set(ALL.map(r=>r.rights))].sort();
+  $("#fSource").innerHTML='<option value="">All sources</option>'+srcs.map(s=>`<option>${esc(s)}</option>`).join("");
+  $("#fRights").innerHTML='<option value="">All rights</option>'+rts.map(s=>`<option value="${s}">${esc(LABELS[s]||s)}</option>`).join("");
+  apply()}
+function hay(r){const v=r.visual||{};return [r.title,r.designer,r.source,r.suggested_category,r.category_hint,r.year,JSON.stringify(v)].join(" ").toLowerCase()}
+function apply(){const v=$("#fView").value,s=$("#fSource").value,rt=$("#fRights").value,q=$("#fq").value.toLowerCase().trim();
+  VIEW=ALL.filter(r=>{
+    const dup=!!r.duplicate_of, img=r.has_image&&!dup, tp=r.triage?r.triage.pass:true;
+    if(v==="queue"&&!(img&&tp&&r.curation==="pending"))return false;
+    if(v==="images"&&!img)return false;
+    if(v==="approved"&&r.curation!=="approved")return false;
+    if(v==="needs_rights"&&!(r.curation==="approved"&&!r.rights_verified))return false;
+    if(v==="publishable"&&!r.publishable)return false;
+    if(v==="later"&&r.curation!=="later")return false;
+    if(v==="rejected"&&r.curation!=="rejected")return false;
+    if(v==="triage_fail"&&!(img&&r.triage&&!r.triage.pass))return false;
+    if(v==="linkonly"&&(r.download_permitted||dup))return false;
+    if(v==="failed"&&!r.download_error)return false;
+    if(v==="dupes"&&!dup)return false;
+    if(s&&r.source!==s)return false; if(rt&&r.rights!==rt)return false;
+    if(q&&!hay(r).includes(q))return false; return true});
+  VIEW.sort((a,b)=>((b.triage||{}).quality||0)-((a.triage||{}).quality||0));
+  cur=Math.min(cur,Math.max(0,VIEW.length-1)); render()}
+function badges(r){let b=[];if(r.curation!=="pending")b.push(`<span class="b ${r.curation}">${r.curation}</span>`);
+  if(r.rights_verified)b.push('<span class="b ok">rights ✓</span>');if(r.publishable)b.push('<span class="b pub">publish</span>');return b.join("")}
+function card(r,i){const img=r.has_image&&!r.duplicate_of?`<img loading="lazy" src="/img/${r.id}-480.webp" alt="">`:`<div class="ph">${r.download_error?"download failed":r.duplicate_of?"duplicate":"link only<br>"+esc(LABELS[r.rights]||r.rights)}</div>`;
+  return `<div class="card ${i===cur?"cur":""} ${sel.has(r.id)?"sel":""}" data-i="${i}"><div class="badges">${badges(r)}</div>${img}<div class="meta"><div class="t">${esc(r.title||r.id)}</div><div class="muted">${esc(r.source)} · ${esc(LABELS[r.rights]||r.rights)}${r.triage?" · q"+r.triage.quality:""}</div></div></div>`}
+function render(){const c=ALL.length,img=ALL.filter(r=>r.has_image&&!r.duplicate_of).length,ap=ALL.filter(r=>r.curation==="approved").length,pb=ALL.filter(r=>r.publishable).length;
+  $("#stats").textContent=`${VIEW.length} shown · ${c} discovered · ${img} images · ${ap} approved · ${pb} publishable`;
+  $("#grid").innerHTML=VIEW.map(card).join("")||"<p>Nothing in this view.</p>";
+  ["#bApprove","#bReject","#bLater"].forEach(b=>$(b).disabled=!sel.size);detail()}
+function list(a){return Array.isArray(a)?a.join(", "):esc(a)}
+function detail(){const r=VIEW[cur];if(!r){$("#detail").innerHTML="<p>Nothing selected.</p>";return}
+  const v=r.visual||{},o=v.observed||{},inf=v.inferred||{},ev=r.rights_evidence||{};
+  const pubClass=PUB.includes(r.rights);
+  $("#detail").innerHTML=`
+  ${r.has_image&&!r.duplicate_of?`<img src="/img/${r.id}-1200.webp" alt="${esc(r.alt_text_human||r.alt_text||"")}">`:`<div class="card"><div class="ph" style="aspect-ratio:auto;padding:40px">No image collected: ${esc(r.download_error||(r.duplicate_of?"duplicate of "+r.duplicate_of+" ("+r.duplicate_kind+")":"source license does not permit download"))}</div></div>`}
+  <h2>${esc(r.title||"Untitled")}</h2>
+  <div class="row">${badges(r)} <a href="${esc(r.source_url)}" target="_blank" rel="noopener">Open source ↗</a></div>
+  <div class="gate"><h3>Gate 1 · Aesthetic</h3>
+    <div class="row"><button class="btn ${r.curation==="approved"?"dark":""}" data-c="approved">Approve (a)</button><button class="btn ${r.curation==="rejected"?"dark":""}" data-c="rejected">Reject (r)</button><button class="btn ${r.curation==="later"?"dark":""}" data-c="later">Later (l)</button><button class="btn" data-c="pending">Reset (u)</button></div>
+    ${r.triage?`<div class="muted">AI triage<span class="ai">AI</span>: ${r.triage.is_flyer?"flyer/poster":"not a flyer"} · quality ${r.triage.quality}/5 ${esc(r.triage.note||"")}</div>`:""}
+  </div>
+  <div class="gate"><h3>Gate 2 · Publication rights</h3>
+    <dl><dt>Rights class</dt><dd><b>${esc(LABELS[r.rights]||r.rights)}</b> ${pubClass?"":"(not publishable)"}</dd>
+    <dt>License</dt><dd>${r.license_url?`<a href="${esc(r.license_url)}" target="_blank" rel="noopener">${esc(r.license_name||r.license_url)}</a>`:esc(r.license_name||"none stated")}</dd>
+    <dt>Evidence</dt><dd>${esc(ev.statement||"none")}${ev.policy_url?` · <a href="${esc(ev.policy_url)}" target="_blank" rel="noopener">policy</a>`:""}</dd>
+    ${ev.caveat?`<dt>Check</dt><dd>${esc(ev.caveat)}</dd>`:""}
+    ${ev.usage_terms?`<dt>Usage terms</dt><dd>${esc(ev.usage_terms)}</dd>`:""}
+    <dt>Credit</dt><dd>${esc(r.credit_line||"—")}</dd>
+    ${r.permission_ref?`<dt>Permission ref</dt><dd>${esc(r.permission_ref)}</dd>`:""}</dl>
+    <div class="row"><button class="btn ${r.rights_verified?"dark":""}" id="bVerify" ${pubClass?"":"disabled"}>${r.rights_verified?"Rights verified ✓ (v to undo)":"I checked the source: verify rights (v)"}</button></div>
+  </div>
+  <div class="gate"><h3>Factual metadata (from source; null = unknown)</h3><dl>
+    <dt>Event</dt><dd>${esc(r.event_name)||"—"}</dd><dt>Designer</dt><dd>${esc(r.designer)||"—"}</dd>
+    <dt>Year</dt><dd>${esc(r.year)||"—"}</dd><dt>Place</dt><dd>${esc([r.city,r.country].filter(Boolean).join(", "))||"—"}</dd>
+    <dt>Category</dt><dd>${esc(r.event_category)||"—"} ${r.suggested_category?`<span class="muted">· suggested: ${esc(r.suggested_category)}</span><span class="ai">AI</span>`:""}</dd>
+    <dt>Source</dt><dd>${esc(r.source)}</dd><dt>Source text</dt><dd>${esc((r.description_source||"").slice(0,400))||"—"}</dd></dl></div>
+  ${r.visual?`<div class="gate"><h3>Visual DNA<span class="ai">AI · conf ${esc((v.confidence||{}).observed)}/${esc((v.confidence||{}).inferred)}</span></h3><dl>
+    <dt>Typography</dt><dd>${list(o.typography)}</dd><dt>Composition</dt><dd>${esc(o.composition)}</dd>
+    <dt>Texture</dt><dd>${list(o.texture)}</dd><dt>Technique</dt><dd>${list(o.technique)}</dd>
+    <dt>Density</dt><dd>${esc(o.density)}</dd><dt>Motifs</dt><dd>${list(o.motifs)}</dd>
+    <dt>Hierarchy</dt><dd>${esc(o.hierarchy)}</dd><dt>Mood</dt><dd>${list(o.mood)}</dd>
+    <dt>Influences <small>(inferred)</small></dt><dd>${list(inf.movements)}</dd><dt>Reads as</dt><dd>${esc(v.era_look)}</dd>
+    <dt>Distinctive</dt><dd>${esc(v.distinctive)}</dd></dl></div>`:""}
+  ${r.palette?`<div class="gate"><h3>Palette (extracted)</h3>${r.palette.map(p=>`<span class="sw"><i style="background:${p.hex}"></i>${p.hex} ${Math.round(p.share*100)}%</span>`).join("")}</div>`:""}
+  ${r.prompt?`<div class="gate"><h3>Creative prompt<span class="ai">generated</span></h3><pre>${esc(r.prompt)}</pre></div>`:""}
+  <details ${location.hash==="#edit"?"open":""} id="editbox"><summary>Edit metadata (e)</summary>
+  <form class="edit" id="ef">
+    ${["title","event_name","designer","year","city","country","credit_line","permission_ref"].map(k=>`<label>${k.replace("_"," ")}<input name="${k}" value="${esc(r[k]??"")}"></label>`).join("")}
+    <label>event category<select name="event_category"><option value=""></option>${["rave","club night","disco","party","dinner","salon","book club","exhibition","concert","experimental music","dance","cabaret","festival","performance","community"].map(c=>`<option ${r.event_category===c?"selected":""}>${c}</option>`).join("")}</select></label>
+    <label>rights class<select name="rights">${Object.keys(LABELS).map(k=>`<option value="${k}" ${r.rights===k?"selected":""}>${esc(LABELS[k])}</option>`).join("")}</select></label>
+    <label>alt text (human)<textarea name="alt_text_human" rows="2">${esc(r.alt_text_human||r.alt_text||"")}</textarea></label>
+    <label>creative direction (feeds the prompt)<textarea name="brief_core" rows="2">${esc(r.brief_core||"")}</textarea></label>
+    <label>notes<textarea name="review_notes" rows="2">${esc(r.review_notes||"")}</textarea></label>
+    <div class="row"><button class="btn dark" type="submit">Save</button></div>
+  </form></details>`;
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>setCur({curation:b.dataset.c}));
+  $("#bVerify").onclick=verify;
+  $("#ef").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),p={};for(const[k,v]of f)p[k]=v;setCur(p).then(()=>toast("Saved"))};
+  const el=document.querySelector(`.card[data-i="${cur}"]`);el&&el.scrollIntoView({block:"nearest"})}
+async function patch(id,p){const res=await fetch("/api/records/"+id,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});const d=await res.json();
+  if(!res.ok){toast(d.error);return null}const i=ALL.findIndex(r=>r.id===id);ALL[i]=d.record;const j=VIEW.findIndex(r=>r.id===id);VIEW[j]=d.record;return d.record}
+async function setCur(p,advance){const r=VIEW[cur];if(!r)return;await patch(r.id,p);if(advance&&cur<VIEW.length-1)cur++;render()}
+function verify(){const r=VIEW[cur];if(!r)return;if(!PUB.includes(r.rights)){toast("Rights class is not publishable");return}
+  setCur({rights_verified:!r.rights_verified}).then(()=>toast(r.rights_verified?"Verification removed":"Rights verified"))}
+async function batch(c){const ids=[...sel];const res=await fetch("/api/batch",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids,patch:{curation:c}})});const d=await res.json();
+  d.records.forEach(n=>{ALL[ALL.findIndex(r=>r.id===n.id)]=n});sel.clear();toast(`${ids.length} → ${c}`);apply()}
+$("#bApprove").onclick=()=>batch("approved");$("#bReject").onclick=()=>batch("rejected");$("#bLater").onclick=()=>batch("later");
+$("#grid").onclick=e=>{const c=e.target.closest(".card");if(!c)return;const i=+c.dataset.i;if(e.metaKey||e.shiftKey){const id=VIEW[i].id;sel.has(id)?sel.delete(id):sel.add(id)}cur=i;render()};
+["#fView","#fSource","#fRights"].forEach(s=>$(s).onchange=()=>{cur=0;apply()});$("#fq").oninput=()=>{cur=0;apply()};
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select")||e.metaKey||e.ctrlKey)return;const k=e.key;
+  if(k==="j"||k==="ArrowRight"){cur=Math.min(cur+1,VIEW.length-1);render()}
+  else if(k==="k"||k==="ArrowLeft"){cur=Math.max(cur-1,0);render()}
+  else if(k==="a")setCur({curation:"approved"},true);else if(k==="r")setCur({curation:"rejected"},true);
+  else if(k==="l")setCur({curation:"later"},true);else if(k==="u")setCur({curation:"pending"});
+  else if(k==="v")verify();else if(k==="e"){const d=$("#editbox");d.open=true;d.querySelector("input").focus();e.preventDefault()}
+  else if(k==="x"){const id=VIEW[cur]?.id;if(id){sel.has(id)?sel.delete(id):sel.add(id);render()}}
+  else if(k==="X"){VIEW.forEach(r=>sel.add(r.id));render()}
+  else if(k==="o"){const r=VIEW[cur];r&&window.open(r.source_url,"_blank","noopener")}
+  else return;e.preventDefault()});
+load();
+</script>
+</body>
+</html>

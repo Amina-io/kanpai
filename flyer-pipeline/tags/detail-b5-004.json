@@ -1,0 +1,193 @@
+{
+ "europeana-ef88a0242c": {
+  "event_category": "launch party",
+  "aesthetics": [
+   "2000s vector",
+   "Flat illustration"
+  ],
+  "observed": {
+   "typography": [
+    "cracked stencil-ish red caps for the project name",
+    "custom lowercase display logo in aubergine",
+    "small serif 'available now'"
+   ],
+   "composition": "White sheet; a flat-vector face with a bob haircut, green eyeshadow and a red flower in the hair at lower left; red dots and spirals float off to the right; a lace fan and swirling ornaments at top right.",
+   "texture": [
+    "smooth flat vector"
+   ],
+   "technique": [
+    "digital illustration",
+    "offset print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "bob haircut",
+    "flower",
+    "dots and spirals",
+    "lace fan",
+    "swirls"
+   ],
+   "hierarchy": "Project name, artist logo, 'out now', face, web addresses.",
+   "mood": [
+    "playful",
+    "flirty",
+    "feminine"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "2000s vector illustration"
+   ]
+  },
+  "era_look": "2000s album-release poster",
+  "distinctive": "A clean vector portrait with dots and spirals drifting off like bubbles: launch-party ready.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "White poster with a flat-vector illustration of a woman with a black bob, green eyeshadow and a red flower in her hair, red dots and spirals floating beside her, a lace fan at top right, and a custom aubergine logo announcing a new album.",
+  "brief_core": "A clean flat-vector portrait of your host, dots and spirals drifting off like bubbles, one ornamental flourish, and a custom hand-drawn logo for the name",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. Very recent (2000s): confirm rights scope."
+ },
+ "europeana-fd93102738": {
+  "event_category": "party",
+  "aesthetics": [
+   "1980s disco",
+   "Typographic",
+   "One-colour"
+  ],
+  "observed": {
+   "typography": [
+    "heavy condensed grotesk header with double underline",
+    "bold letter-spaced caps for the event",
+    "condensed caps for details",
+    "quoted slogan right-aligned"
+   ],
+   "composition": "Lilac sheet, black ink, all text: header, date, event, free-entry-if-in-costume rule, prizes, a short rule, slogan.",
+   "texture": [
+    "one-colour offset on coloured stock"
+   ],
+   "technique": [
+    "offset print",
+    "one-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "double rule"
+   ],
+   "hierarchy": "Club, date, event, entry rule, prizes, slogan.",
+   "mood": [
+    "straightforward",
+    "fun",
+    "inviting"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s Spanish club flyer"
+   ]
+  },
+  "era_look": "1988 disco costume ball",
+  "distinctive": "No image at all: coloured stock, one black ink, a clear entry rule and a cheeky sign-off.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.6
+  },
+  "alt_text": "Lilac one-colour 1988 disco poster in black condensed type: club name, Saturday 13 February 1988, 'Grand costume ball', free entry for anyone in costume, contests and prizes, and the slogan 'Dress up and have a great time'.",
+  "brief_core": "No image: coloured paper, one black ink, the club name double-underlined, the entry rule (free if in costume), prizes, and a cheeky quoted sign-off"
+ },
+ "europeana-0371db65f7": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Calligraphic",
+   "Expressive lettering"
+  ],
+  "observed": {
+   "typography": [
+    "huge gold brush calligraphy filling the sheet",
+    "small white pen calligraphy for details"
+   ],
+   "composition": "Black sheet framed by a rough white brushed border; the title tumbles in large gold brush letters across the page; small white handwriting fills the corners.",
+   "texture": [
+    "brush ink",
+    "gold ink on black"
+   ],
+   "technique": [
+    "calligraphy",
+    "screen print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "brushed border"
+   ],
+   "hierarchy": "Organisers, title, opening times.",
+   "mood": [
+    "elegant",
+    "energetic",
+    "artful"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Baltic calligraphy poster tradition"
+   ]
+  },
+  "era_look": "1974 art exhibition",
+  "distinctive": "Gold brush lettering on black inside a rough white frame: luxurious and handmade at once.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.55
+  },
+  "alt_text": "Black poster with a rough white brushed border and large gold brush calligraphy announcing a national art exhibition, with small white handwritten opening times.",
+  "brief_core": "Gold brush lettering tumbling across black, a rough hand-brushed white frame, and the details in small white handwriting: for a gala, opening or NYE",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-083fca54d2": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Painterly",
+   "Textile pattern"
+  ],
+  "observed": {
+   "typography": [
+    "thin outlined display for the artist's name",
+    "condensed light-blue caps for title"
+   ],
+   "composition": "Landscape: a woman in profile with a long red patterned scarf streaming behind her across a deep blue field speckled like snow; name top left, title bottom right.",
+   "texture": [
+    "watercolour",
+    "speckle"
+   ],
+   "technique": [
+    "painted illustration",
+    "offset print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "streaming scarf",
+    "folk pattern",
+    "snow speckle"
+   ],
+   "hierarchy": "Name, image, title, small info.",
+   "mood": [
+    "wintry",
+    "dynamic",
+    "warm"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s Baltic graphic art"
+   ]
+  },
+  "era_look": "1985 print exhibition",
+  "distinctive": "A patterned scarf streaming across deep blue snow: motion and warmth in one image.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "Landscape exhibition poster: a woman in profile with a long red folk-patterned scarf streaming behind her across a deep blue field speckled with snow, with the artist's name in outlined letters top left.",
+  "brief_core": "For a winter night: one figure with a long patterned scarf streaming across a deep blue, snow-speckled field",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ }
+}

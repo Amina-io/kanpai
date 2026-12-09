@@ -1,0 +1,46 @@
+{
+"europeana-121f456738": {
+ "event_category": "exhibition",
+ "aesthetics": ["Modernist", "Hand-lettered", "Minimal"],
+ "observed": {"typography": ["vertical sans-serif club name running up the left edge", "delicate monoline handwriting for title and venue"], "composition": "An abstract palette-and-brush emblem in yellow, black and blue sits in a framed square at top left; a thin handwritten title floats in the lower half; lots of grey space.", "texture": ["flat screen-print colour", "pale grey stock"], "technique": ["screen print or offset", "flat spot colour"], "density": "sparse", "motifs": ["artist's palette", "brush", "circle line"], "hierarchy": "Emblem first, then the handwritten exhibition title, then venue.", "mood": ["calm", "crafted", "quietly playful"]},
+ "inferred": {"movements": ["late-modernist Baltic graphic design"]},
+ "era_look": "1994 art-club exhibition",
+ "distinctive": "A bold three-colour emblem paired with fragile handwriting: strong mark, gentle voice.",
+ "confidence": {"observed": 0.85, "inferred": 0.55},
+ "alt_text": "Grey poster with an abstract yellow, black and blue palette-and-brush emblem at top left, the club name running vertically, and a thin handwritten title for an autumn exhibition at Kuressaare castle.",
+ "brief_core": "Pair one bold three-colour emblem with thin, fragile handwriting for the title, and leave most of the page empty"
+},
+"europeana-2618739857": {
+ "event_category": "exhibition",
+ "aesthetics": ["Illustrative", "Two-colour"],
+ "observed": {"typography": ["heavy condensed slab-ish capitals in boxed header and footer", "date set in a tight right-aligned stack"], "composition": "A seated skeleton hugging a giant bottle fills a boxed central panel between a header and footer band.", "texture": ["two-colour print on cream", "aged torn edges"], "technique": ["lithography", "two-colour print"], "density": "balanced", "motifs": ["skeleton", "bottle", "boxed panels"], "hierarchy": "Exhibition name in the header, dates beside the image, organiser in the footer.", "mood": ["dark humour", "stark", "moralising"]},
+ "inferred": {"movements": ["early 20th-century Dutch poster"]},
+ "era_look": "1911 Dutch exhibition poster",
+ "distinctive": "Two colours, a box-in-a-box layout, and one darkly funny central character.",
+ "confidence": {"observed": 0.9, "inferred": 0.6},
+ "alt_text": "Two-colour poster in maroon and black on cream: a seated skeleton hugs a large bottle labelled 'Alcoholisme', framed by a header reading 'Drankweer Tentoonstelling' with dates 11-16 Sept 1911, and a footer naming the Kunstkring in The Hague.",
+ "brief_core": "Two inks, a box-in-a-box layout, and one darkly funny mascot in the middle panel (for a hangover brunch, a sober-curious night, a Halloween party)"
+},
+"europeana-2790c84386": {
+ "event_category": "concert",
+ "aesthetics": ["Modernist", "Naive / child art"],
+ "observed": {"typography": ["bold grotesk headline across the top in pale yellow", "small flush-left and flush-right info blocks"], "composition": "A full-bleed orange-red sheet with a child's crayon drawing of two crowned figures holding hands in the middle; text kept to the top band and a line at the bottom.", "texture": ["crayon texture reproduced in one colour", "flat ink"], "technique": ["offset or screen print", "two-colour"], "density": "sparse", "motifs": ["child's drawing", "crowns", "holding hands"], "hierarchy": "Headline, then a three-column info strip (performers, venue and date, tickets), then a slogan at the bottom.", "mood": ["joyful", "innocent", "bold"]},
+ "inferred": {"movements": ["late-modernist Soviet-Baltic poster design", "Swiss-style grid"]},
+ "era_look": "1980 children's concert",
+ "distinctive": "A child's crayon drawing printed huge in one colour on a saturated field, kept honest by a strict grotesk grid.",
+ "confidence": {"observed": 0.9, "inferred": 0.6},
+ "alt_text": "Orange-red poster with a pale yellow bold headline 'Laste kontsert' and a large crayon-style drawing of two crowned children holding hands, with small information text along the top.",
+ "brief_core": "Print a doodle huge (a kid's drawing, a napkin sketch, a guest's scribble) in one colour on a saturated field, and keep the type in a strict, quiet grotesk grid"
+},
+"europeana-3b12292ee2": {
+ "event_category": "dance",
+ "aesthetics": ["Hand-lettered", "Blackletter", "Hand-painted"],
+ "observed": {"typography": ["ornate blackletter capitals in red outline", "small handwritten date and time"], "composition": "An unrolled parchment scroll fills the yellow sheet, with a clover sprig at top left and a red wax seal at the bottom right.", "texture": ["watercolour wash", "pen outline"], "technique": ["hand-painted original", "pen and watercolour"], "density": "sparse", "motifs": ["scroll", "four-leaf clover", "wax seal"], "hierarchy": "Organiser, then the event name in big blackletter, then day, date and time.", "mood": ["charming", "ceremonial", "lucky"]},
+ "inferred": {"movements": ["Swedish student-ball poster tradition", "blackletter revival"]},
+ "era_look": "1951 student spring ball",
+ "distinctive": "The poster pretends to be a sealed proclamation, complete with a lucky clover and a wax seal.",
+ "confidence": {"observed": 0.9, "inferred": 0.5},
+ "alt_text": "Hand-painted poster on yellow: a parchment scroll with a four-leaf clover and a red wax seal, with the event name in red blackletter and the day, date and time below.",
+ "brief_core": "Make the flyer an official proclamation: a scroll or certificate with a wax seal and one lucky charm, the event name in ornate blackletter"
+}
+}

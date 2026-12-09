@@ -1,0 +1,193 @@
+{
+ "europeana-6a2019d4e6": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Mid-century modern",
+   "Minimal",
+   "Organic shape"
+  ],
+  "observed": {
+   "typography": [
+    "heavy rounded lowercase sans in brown",
+    "small bilingual caps info columns"
+   ],
+   "composition": "A huge cream tulip or flame shape inside a brown outline fills a black field; a cream footer band carries the title and info columns.",
+   "texture": [
+    "flat screen colour"
+   ],
+   "technique": [
+    "screen print",
+    "three-colour"
+   ],
+   "density": "sparse",
+   "motifs": [
+    "tulip / flame",
+    "nested outline"
+   ],
+   "hierarchy": "Shape, title, info.",
+   "mood": [
+    "calm",
+    "warm",
+    "sophisticated"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1960s-70s Baltic modernism"
+   ]
+  },
+  "era_look": "1970s applied-art exhibition",
+  "distinctive": "One soft organic shape, three colours, and a heavy lowercase title: very current-looking.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.55
+  },
+  "alt_text": "Exhibition poster: a large cream tulip-like shape outlined in brown on a black field, with 'tarbekunsti näitus' in heavy rounded brown lowercase on a cream band and small bilingual info.",
+  "brief_core": "One huge soft organic shape (petal, flame, drop) in a nested outline on black, and a heavy rounded lowercase title on a cream footer band",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-6dd5e78875": {
+  "event_category": "party",
+  "aesthetics": [
+   "1980s disco",
+   "Memphis",
+   "Pool party"
+  ],
+  "observed": {
+   "typography": [
+    "hand-drawn title letters each a different object (palm tree, pineapple, moon, umbrella)",
+    "slanted grotesk dates",
+    "brush-drawn logo"
+   ],
+   "composition": "A diagonal yellow beach and blue sea; cartoon sunbathers with cocktails; Memphis-style confetti (triangles, squiggles, dots); title letters double as tropical objects.",
+   "texture": [
+    "marker colour",
+    "pen line"
+   ],
+   "technique": [
+    "offset print",
+    "hand illustration"
+   ],
+   "density": "dense",
+   "motifs": [
+    "pineapple",
+    "palm",
+    "cocktails",
+    "confetti shapes",
+    "bikini sunbather"
+   ],
+   "hierarchy": "Venue type, title, scene, dates, sponsor logo.",
+   "mood": [
+    "fun",
+    "summery",
+    "cheeky"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Memphis-era 1980s illustration"
+   ]
+  },
+  "era_look": "late-1980s pool-disco party",
+  "distinctive": "Each letter of the title is a tropical object, with Memphis confetti everywhere: a ready-made summer-party look.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.6
+  },
+  "alt_text": "Late-1980s poster for a 'Fiesta Tropical' at a disco with a pool and garden: title letters made of a palm tree, pineapple and moon, cartoon sunbathers with cocktails on a yellow and blue beach, Memphis-style confetti, and dates on a diagonal.",
+  "brief_core": "Turn each title letter into a theme object (pineapple, palm, moon), throw Memphis confetti everywhere, and run the dates on the diagonal of the beach",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-b0c9cba3c5": {
+  "event_category": "club night",
+  "aesthetics": [
+   "Contemporary club flyer",
+   "Monochrome",
+   "Typographic"
+  ],
+  "observed": {
+   "typography": [
+    "condensed display caps in white, several weights",
+    "Art Deco-ish thin condensed for the presenter",
+    "bold condensed serif for date, venue, prices and ticket URL"
+   ],
+   "composition": "A black and grey photographic background (turntable, crowd) under a centred white type stack: presenter, headliners, supports, date and venue, prices, ticket link; three logos at the bottom.",
+   "texture": [
+    "dark photo underlay"
+   ],
+   "technique": [
+    "digital layout"
+   ],
+   "density": "dense",
+   "motifs": [
+    "logos row"
+   ],
+   "hierarchy": "Presenter, headliner, acts with what they're presenting, guest artist, date, venue and time, advance and door prices, early-bird line, logos.",
+   "mood": [
+    "urban",
+    "no-nonsense",
+    "nocturnal"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "2010s hip-hop / club flyer"
+   ]
+  },
+  "era_look": "2010s rap and DJ night",
+  "distinctive": "The full modern line-up flyer template: centred acts, date and venue, advance and door prices, early-bird hook, ticket URL, logos row.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.55
+  },
+  "alt_text": "Black and white club-night flyer: centred white condensed type listing headliners and DJs, the date 26 October, venue and time, advance and door prices, an early-bird price for the first 50 tickets, a ticket website, and three logos.",
+  "brief_core": "Centred white condensed line-up on a dark photo, then date, venue and time, advance/door/early-bird prices, the ticket URL, and a row of logos at the bottom",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. Very recent design (2010s): rights scope must be confirmed with the holding institution before publishing."
+ },
+ "europeana-d0b0690a5c": {
+  "event_category": "concert",
+  "aesthetics": [
+   "Jazz poster",
+   "Two-colour"
+  ],
+  "observed": {
+   "typography": [
+    "condensed italic caps in white",
+    "small two-column line-up"
+   ],
+   "composition": "Black field with a red ring; inside it a stylised performer drawn only as white gloves, tie and red lips; line-up in two columns, town names at the bottom.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen or offset print",
+    "three-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "white gloves",
+    "red lips",
+    "ring"
+   ],
+   "hierarchy": "Edition, title, tribute line, image, line-up, towns.",
+   "mood": [
+    "jazzy",
+    "theatrical"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1990s-2000s Spanish festival poster"
+   ]
+  },
+  "era_look": "2000s jazz festival",
+  "distinctive": "Not recommended as a reference.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "Jazz festival poster on black with a red ring containing a figure shown only as white gloves, a bow tie and red lips, with the festival line-up in two columns.",
+  "brief_core": "Two inks on black, one ringed central emblem, and the line-up in two neat columns",
+  "note": "SENSITIVE: the central figure (featureless dark face, oversized red lips, white gloves) draws on blackface minstrel imagery. Recommend rejecting for the archive."
+ }
+}

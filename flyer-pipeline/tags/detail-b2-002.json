@@ -1,0 +1,46 @@
+{
+"europeana-9be346838b": {
+ "event_category": "party",
+ "aesthetics": ["Hand-lettered", "Calligraphic"],
+ "observed": {"typography": ["condensed italic calligraphy in red-orange ink", "every line hand-lettered, including prices and times"], "composition": "A single centred column of calligraphy runs top to bottom; faint pink and grey eye-mask shapes are stamped and scattered behind it.", "texture": ["sponged/stencilled masks", "ink calligraphy", "white paper"], "technique": ["hand lettering", "stencil or sponge print", "original artwork"], "density": "balanced", "motifs": ["eye masks", "ribbons"], "hierarchy": "Event name (Valentine masquerade ball) in the first three lines, then place and date, entry time, tiered ticket prices, dress code.", "mood": ["romantic", "playful", "light"]},
+ "inferred": {"movements": ["Scandinavian school-calligraphy tradition", "1980s hand-made poster"]},
+ "era_look": "1985 student party",
+ "distinctive": "All the information, even the ticket tiers, is set as one flowing calligraphic column, with soft stamped masks floating behind it like confetti.",
+ "confidence": {"observed": 0.9, "inferred": 0.55},
+ "alt_text": "Hand-lettered poster in red calligraphy for a Valentine masquerade ball, with date, entry times and ticket prices in a single centred column, over faint stencilled pink and grey eye masks.",
+ "brief_core": "Hand-letter everything in one flowing column, prices and dress code included, and scatter a soft stamped motif (masks, hearts, glasses) behind it like confetti"
+},
+"europeana-9e72d0b9ce": {
+ "event_category": "party",
+ "aesthetics": ["Art Deco", "Ornamental"],
+ "observed": {"typography": ["fat rounded sans display in cream with dark outline", "arched venue line", "tightly set condensed capitals for details"], "composition": "A dark cloud-shaped cartouche sits in the centre of a dense orange and cream geometric border; all text is centred inside it.", "texture": ["flat lithographic colour", "slight paper grain"], "technique": ["colour lithography", "three-colour print"], "density": "dense", "motifs": ["geometric key border", "crescent and star", "scalloped cartouche"], "hierarchy": "Venue arched on top, then date, giant event name, theme line, then entertainment list, prices and travel info.", "mood": ["exuberant", "theatrical", "festive"]},
+ "inferred": {"movements": ["German poster style (Plakatstil)", "early Art Deco", "period Orientalism (a theme-party trope of its time)"]},
+ "era_look": "1919 Berlin costume party",
+ "distinctive": "Everything you need for a costume party (bands, raffle, dress code, late transport) packed into one bold cartouche framed by a loud geometric border.",
+ "confidence": {"observed": 0.9, "inferred": 0.7},
+ "alt_text": "Orange, cream and dark green lithograph poster for a 1919 costume party at the Marmorsaal im Zoo, Berlin, with the event name in large fat letters inside a scalloped panel framed by a dense geometric border.",
+ "brief_core": "Pack every party detail into one bold central cartouche with a fat rounded display name, framed by a loud geometric border in three flat colours (keep the theme your own, not a costume of someone else's culture)"
+},
+"europeana-ad7cb3385a": {
+ "event_category": "dinner",
+ "aesthetics": ["Hand-lettered", "Calligraphic", "Floral"],
+ "observed": {"typography": ["large swash italic title", "running order set as two hand-lettered columns (item / time)"], "composition": "Painted flowers cluster in the top-right and bottom-left corners; a twisted-ribbon border frames a left-aligned calligraphic programme.", "texture": ["gouache on pink paper", "watercolour flowers"], "technique": ["hand lettering", "hand-painted original"], "density": "balanced", "motifs": ["yellow rose", "lilac sprigs", "ribbon border"], "hierarchy": "Event name, date and venue, then a timed programme: dances, welcome, dinner, dances, ball until 02.00, then prices with and without dinner, dress code, refreshments.", "mood": ["romantic", "gracious", "spring-like"]},
+ "inferred": {"movements": ["Swedish student-ball calligraphy tradition"]},
+ "era_look": "late-20th-century spring ball",
+ "distinctive": "A real running order for a dinner-and-dance (welcome, dinner, dancing till 2am, two price tiers, dress code) made beautiful by hand.",
+ "confidence": {"observed": 0.9, "inferred": 0.55},
+ "alt_text": "Pink hand-lettered poster titled 'Vårbal' (spring ball) with painted roses and lilac in the corners and a calligraphic timetable from 17.00 to 02.00 including dinner, prices and dress code.",
+ "brief_core": "Turn the run-of-show into the design: a hand-lettered timetable (arrival, dinner, dancing, last call) and price tiers framed by painted seasonal flowers on a soft coloured sheet"
+},
+"europeana-bbd97e1a8f": {
+ "event_category": "party",
+ "aesthetics": ["Hand-painted", "Trompe-l'oeil"],
+ "observed": {"typography": ["letters painted as if carved or branded into wooden planks", "stencil-like capitals"], "composition": "A wooden frame on black; separate painted planks hang on thin strings at staggered heights, one piece of information per plank.", "texture": ["painted wood grain", "flat black ground"], "technique": ["hand-painted original", "trompe-l'oeil illustration"], "density": "sparse", "motifs": ["hanging signboards", "wooden frame", "strings and nails"], "hierarchy": "Organiser, then 'BAL' on the biggest plank, then the band, the date and the time on smaller planks.", "mood": ["rustic", "playful", "crafty"]},
+ "inferred": {"movements": ["mid-century Swedish student-party poster tradition"]},
+ "era_look": "mid-century student ball",
+ "distinctive": "Each line of information hangs on its own painted signboard, so the poster reads like a little stage set.",
+ "confidence": {"observed": 0.9, "inferred": 0.5},
+ "alt_text": "Hand-painted poster on black: a wooden frame from which painted planks hang on strings, reading 'DGF', 'BAL', the band name, '10 Nov' and '18.30'.",
+ "brief_core": "Give every piece of information its own physical object (planks, tags, tickets, glasses) hanging or stacked on a dark ground, so the flyer reads like a tiny stage set"
+}
+}

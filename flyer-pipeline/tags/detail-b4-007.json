@@ -1,0 +1,194 @@
+{
+ "loc-a0dde22f83": {
+  "event_category": "concert",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "inline outlined Deco caps arched across the top",
+    "condensed caps for schedule and venue"
+   ],
+   "composition": "A geometric conductor in a split blue and brown suit stands on yellow staff lines with a giant treble clef behind; title arches over his baton.",
+   "texture": [
+    "flat inks on white"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "conductor",
+    "treble clef",
+    "staff lines"
+   ],
+   "hierarchy": "Title, figure, recurring times, venue.",
+   "mood": [
+    "upbeat",
+    "civic",
+    "musical"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 outdoor band concerts",
+  "distinctive": "The page is ruled like sheet music, with one split-colour figure standing on it.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1936 silkscreen poster: a geometric conductor in a split blue and brown suit stands before a yellow treble clef on staff lines, under arched outlined lettering 'Free Band Concerts', with Sunday and Thursday times and 'Brooklyn Museum'.",
+  "brief_core": "Rule the page like sheet music, stand one geometric split-colour figure on it, and arch the title over their raised hand: great for a recurring weekly session"
+ },
+ "loc-ace8614c63": {
+  "event_category": "concert",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco",
+   "Typographic"
+  ],
+  "observed": {
+   "typography": [
+    "heavy condensed black caps between thin orange rules",
+    "price line with stencil cents",
+    "small condensed caps"
+   ],
+   "composition": "A vertical black strip of repeated musical notes runs down the left like a film strip; a big orange field with a thin line-drawn hand and baton; title stacked at top.",
+   "texture": [
+    "flat inks on cream"
+   ],
+   "technique": [
+    "screen print",
+    "three-colour"
+   ],
+   "density": "sparse",
+   "motifs": [
+    "repeating notes border",
+    "conductor's hand"
+   ],
+   "hierarchy": "Name, empty orange field, venue, prices.",
+   "mood": [
+    "bold",
+    "clean",
+    "warm"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 orchestra concert",
+  "distinctive": "A big empty orange field with only a delicate line-drawn hand: the restraint is the statement.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "Silkscreen poster: a vertical black border of repeated musical notes, heavy black title 'Illinois Symphony Orchestra' at top, and a large orange field with a thin white line drawing of a conductor's hand, above venue and prices.",
+  "brief_core": "A repeating-motif border down one edge, a stacked heavy title, then a big empty colour field with a single delicate white line drawing"
+ },
+ "loc-b640ee2200": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco",
+   "Graphic"
+  ],
+  "observed": {
+   "typography": [
+    "wide stencil slab caps",
+    "spaced lilac caps on a tilted line"
+   ],
+   "composition": "A giant stylised eye with a lilac brow, crossed by a long pencil-like arrow, on a tilted cream card with a navy shadow.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "eye",
+    "arrow",
+    "tilted card"
+   ],
+   "hierarchy": "Title, eye, address, floor, dates.",
+   "mood": [
+    "striking",
+    "watchful",
+    "modern"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1938 poster exhibition",
+  "distinctive": "One huge eye and one arrow: an instantly readable 'come and look' image.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1938 silkscreen poster: a huge stylised eye with a lilac brow and a long arrow crossing it, on a tilted cream card with a navy shadow, under 'Poster Exhibition' in wide stencil slab capitals.",
+  "brief_core": "One giant eye (or ear, or mouth) and a single long arrow pointing to the address, on a tilted card with a hard shadow"
+ },
+ "loc-cb833c9ded": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Constructivist",
+   "Art Deco",
+   "WPA silkscreen"
+  ],
+  "observed": {
+   "typography": [
+    "heavy black slab caps on a steep diagonal",
+    "thin spaced caps on a counter-diagonal",
+    "widely tracked header word"
+   ],
+   "composition": "Overlapping planes of red, ochre, blue and black, with a rolled poster, a drafting triangle and converging lines; title crosses the planes diagonally.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "five-colour"
+   ],
+   "density": "dense",
+   "motifs": [
+    "drafting triangle",
+    "rolled paper",
+    "converging lines"
+   ],
+   "hierarchy": "Header, diagonal title, dates, organiser, gallery.",
+   "mood": [
+    "energetic",
+    "architectural",
+    "modern"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Constructivism",
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1936 poster exhibition",
+  "distinctive": "Diagonal type cutting across overlapping colour planes: it looks like a modern festival identity.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.8
+  },
+  "alt_text": "Silkscreen poster of overlapping red, ochre, blue and black planes with a drafting triangle and rolled paper; 'Poster' in heavy black slab letters runs diagonally, crossed by 'Exhibition' in spaced capitals.",
+  "brief_core": "Overlap four flat colour planes at hard angles and run a heavy title diagonally across them, crossed by a thin spaced subtitle: a festival identity in one frame"
+ }
+}

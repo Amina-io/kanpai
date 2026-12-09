@@ -1,0 +1,195 @@
+{
+ "europeana-148b07b966": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Swiss modernism",
+   "Op art",
+   "Minimal"
+  ],
+  "observed": {
+   "typography": [
+    "heavy black geometric caps",
+    "thin outlined handwritten-style name",
+    "Cyrillic in a matching thin face"
+   ],
+   "composition": "A fine-line spiral fills the top half; a heavy black rectangle overlaps it; text set flush left at the bottom.",
+   "texture": [
+    "fine pen line on white"
+   ],
+   "technique": [
+    "offset print",
+    "one-colour"
+   ],
+   "density": "sparse",
+   "motifs": [
+    "spiral",
+    "rectangle"
+   ],
+   "hierarchy": "Image, name, title, info.",
+   "mood": [
+    "hypnotic",
+    "calm",
+    "precise"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1960s op art",
+    "International Typographic Style"
+   ]
+  },
+  "era_look": "1966 painting exhibition",
+  "distinctive": "Just a spiral, a box and heavy type: one ink, very modern.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.6
+  },
+  "alt_text": "Black-and-white exhibition poster: a fine-line spiral overlapped by a heavy black rectangle, with the artist's name in thin letters and 'Maalide näitus' in heavy geometric capitals.",
+  "brief_core": "One ink only: a hypnotic fine-line spiral, one heavy black rectangle overlapping it, and a heavy geometric title flush left",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-23c28bdd1f": {
+  "event_category": "festival",
+  "aesthetics": [
+   "Contemporary illustration",
+   "Programme poster"
+  ],
+  "observed": {
+   "typography": [
+    "brush script title",
+    "condensed serif and sans for a multi-column programme"
+   ],
+   "composition": "A dark wood-texture panel holds the full four-day programme in columns; illustrated coastline with lighthouses, windmill, sheep and steaming cups frames the sides; logo top left, sponsors along the bottom.",
+   "texture": [
+    "wood grain",
+    "watercolour illustration"
+   ],
+   "technique": [
+    "digital layout",
+    "offset print"
+   ],
+   "density": "dense",
+   "motifs": [
+    "lighthouse",
+    "coffee cups",
+    "sheep",
+    "windmill"
+   ],
+   "hierarchy": "Dates, title, subtitle, day-by-day venue list, sponsors.",
+   "mood": [
+    "cosy",
+    "local",
+    "festive"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "2010s community festival design"
+   ]
+  },
+  "era_look": "2018 café-days festival",
+  "distinctive": "A dense day-by-day programme made friendly by an illustrated frame of local landmarks.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "2018 festival poster: a dark wood-textured panel with a brush-script title and a four-day programme of pop-up cafés in columns, framed by illustrations of lighthouses, a windmill, sheep and steaming coffee cups, with sponsor logos along the bottom.",
+  "brief_core": "For a multi-venue food or café crawl: a wood-textured programme panel in columns, framed by illustrated local landmarks and steaming cups",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. Very recent (2018): confirm rights scope. Photographed with a colour chart beside it, so crop before use."
+ },
+ "europeana-25db3c5010": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Mid-century",
+   "Typographic",
+   "Cartoon"
+  ],
+  "observed": {
+   "typography": [
+    "heavy condensed caps in black and white bands",
+    "slanted type blocks",
+    "script title inside the inner poster"
+   ],
+   "composition": "A poster within a poster: a cartoon of two smiling men in a hoop sits in the middle; bold bilingual type in tilted bands and black blocks frames it; striped lines top and bottom.",
+   "texture": [
+    "black-and-white print"
+   ],
+   "technique": [
+    "offset print",
+    "one-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "poster within poster",
+    "stripes",
+    "tilted blocks"
+   ],
+   "hierarchy": "Venue, show name, inner poster, Cyrillic version.",
+   "mood": [
+    "jaunty",
+    "graphic"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1960s Hungarian and Soviet-era poster design"
+   ]
+  },
+  "era_look": "1961 poster exhibition",
+  "distinctive": "Tilted heavy type blocks wrapping a smaller image, like posters layered on a wall.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.55
+  },
+  "alt_text": "Black-and-white 1961 poster for a Hungarian poster exhibition: a cartoon of two smiling men in a hoop at the centre, framed by heavy condensed bilingual type in tilted blocks and stripes.",
+  "brief_core": "Frame one small image with heavy condensed type in tilted black and white blocks, like posters layered on a wall"
+ },
+ "europeana-2ef2c4b7a5": {
+  "event_category": "party",
+  "aesthetics": [
+   "1980s disco",
+   "Fill-in template"
+  ],
+  "observed": {
+   "typography": [
+    "small serif 'DISCO'",
+    "script labels ('Fiesta', 'Día')",
+    "italic serif tagline",
+    "bold slab club name"
+   ],
+   "composition": "A pale lilac sheet with a framed logo (vinyl record pouring paint) top left and ruled blank lines to hand-write the party name and date; tagline and club name at the bottom.",
+   "texture": [
+    "one-colour offset"
+   ],
+   "technique": [
+    "offset print",
+    "template"
+   ],
+   "density": "sparse",
+   "motifs": [
+    "vinyl record",
+    "ruled lines"
+   ],
+   "hierarchy": "Logo, blanks to fill in, tagline, club name.",
+   "mood": [
+    "practical",
+    "friendly",
+    "cheeky"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s Spanish club flyer"
+   ]
+  },
+  "era_look": "early-1990s reusable disco poster",
+  "distinctive": "A reusable fill-in-the-blanks club poster: print once, hand-write each week's party.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.6
+  },
+  "alt_text": "Pale lilac template poster for a disco: a small framed logo of a vinyl record, ruled blank lines labelled 'Fiesta' and 'Día' to be filled in by hand, the tagline 'And if you want to have fun, you know where to come!' and the club name.",
+  "brief_core": "Design a reusable template: your logo, ruled blanks labelled 'party' and 'date' to hand-write each week, and a cheeky standing tagline",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ }
+}

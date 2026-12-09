@@ -1,0 +1,193 @@
+{
+ "loc-0443126278": {
+  "event_category": "dance",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "Deco display caps for 'Modern Dance'",
+    "script 'Festival of'",
+    "bold condensed date and price line"
+   ],
+   "composition": "A dancer in a sweeping orange dress swirls across a blue crescent at top; a centred stack of event info fills the lower half.",
+   "texture": [
+    "flat silkscreen colour"
+   ],
+   "technique": [
+    "screen print",
+    "three-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "dancer",
+    "sweeping skirt",
+    "wavy rule"
+   ],
+   "hierarchy": "Dancer, company, title, venue, date and time, where to buy tickets and price tiers.",
+   "mood": [
+    "joyful",
+    "energetic",
+    "stylish"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project poster style",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1938 modern dance concert",
+  "distinctive": "A complete ticketed-event flyer (sponsor, venue, date, ticket outlet, four price tiers) that still feels light because of one big gesture.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1938 silkscreen poster of a dancer in a swirling orange dress over a blue crescent, with Deco lettering for a festival of modern dance, venue, date and ticket prices.",
+  "brief_core": "One dancer mid-swirl taking the top half, then a tidy centred stack: who, what, where, when, where to buy, price tiers"
+ },
+ "loc-0b047c274c": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Constructivist",
+   "Bauhaus",
+   "Typographic"
+  ],
+  "observed": {
+   "typography": [
+    "stencil-like geometric caps set on a steep diagonal",
+    "letter O replaced by circles",
+    "small wide-tracked caps for details"
+   ],
+   "composition": "Landscape; a figure built from circles and rectangles is also the 'O' and 'P' of the title; type runs on parallel diagonals; a yellow wedge fills the right.",
+   "texture": [
+    "flat colour"
+   ],
+   "technique": [
+    "screen print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "circle",
+    "semicircle",
+    "rectangle"
+   ],
+   "hierarchy": "Diagonal title, emblem figure, then venue and dates along the lower diagonal.",
+   "mood": [
+    "modern",
+    "clever",
+    "dynamic"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Bauhaus",
+    "Constructivism",
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1937 design exhibition",
+  "distinctive": "The letters build a little figure: the type is the illustration, all on a strong diagonal.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.8
+  },
+  "alt_text": "Landscape 1937 poster in orange, yellow, blue and black: geometric shapes form both a figure and the letters 'P' and 'O' of 'Posters and art processes', with details running on parallel diagonals.",
+  "brief_core": "Build a tiny figure out of the letters of your title using circles and rectangles, set everything on one steep diagonal, and fill the leftover corner with a flat colour wedge"
+ },
+ "loc-0f044fcaf1": {
+  "event_category": "party",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Showcard"
+  ],
+  "observed": {
+   "typography": [
+    "fat rounded display in cream for the title",
+    "red script 'Positively'",
+    "heavy wide slab for venue"
+   ],
+   "composition": "Landscape: a dancing couple in black tux and red dress cuts through a green field; giant title right; venue name runs across the bottom, partly overlapped by the dancers.",
+   "texture": [
+    "flat silkscreen ink",
+    "slightly worn edges"
+   ],
+   "technique": [
+    "screen print"
+   ],
+   "density": "dense",
+   "motifs": [
+    "swing dancers",
+    "musical notes"
+   ],
+   "hierarchy": "'Last week!' urgency, title, year and tagline, then venue and transport line.",
+   "mood": [
+    "exuberant",
+    "urgent",
+    "fun"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "1930s showcard lettering"
+   ]
+  },
+  "era_look": "1937 musical revue",
+  "distinctive": "Dancers break through the venue lettering, and a 'Positively last week!' hook adds urgency.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.8
+  },
+  "alt_text": "Landscape 1937 silkscreen poster: a swing-dancing couple in black and red bursts over a green field beside the giant cream title 'Swing Parade', with 'Positively last week!' at left and the venue name across the bottom.",
+  "brief_core": "Big fat title, a dancing couple bursting through the venue name, and one cheeky urgency line ('last week!', 'final night!') in red script"
+ },
+ "loc-13da2fada8": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Mid-century",
+   "Cut-paper"
+  ],
+  "observed": {
+   "typography": [
+    "condensed sans caps in black and blue",
+    "dates set vertically",
+    "bottom line set on a slight curve"
+   ],
+   "composition": "Overlapping blue and pink rounded panels with a white text card; an ink roller and a paint tube cross the composition; venue at the bottom.",
+   "texture": [
+    "flat pastel inks on white"
+   ],
+   "technique": [
+    "screen print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "ink roller",
+    "paint tube",
+    "overlapping panels"
+   ],
+   "hierarchy": "Organiser, exhibition name, dates, then gallery and address.",
+   "mood": [
+    "fresh",
+    "friendly",
+    "crafty"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project poster style"
+   ]
+  },
+  "era_look": "1936 print exhibition",
+  "distinctive": "Soft pastel panels stacked like cut paper, with a printmaking tool as the hero object.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1936 silkscreen poster with overlapping soft blue and pink rounded panels, a pink ink roller and paint tube, and condensed black and blue type for a national print exhibition in Boston.",
+  "brief_core": "Stack two or three soft pastel panels like cut paper, lay one tool of your craft across them (a roller, a whisk, a mic), and set the text in condensed caps on the top card"
+ }
+}

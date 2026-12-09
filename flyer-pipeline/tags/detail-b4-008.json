@@ -1,0 +1,199 @@
+{
+ "loc-d4d6762bcb": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Typographic",
+   "Bauhaus"
+  ],
+  "observed": {
+   "typography": [
+    "giant blue letters set vertically and cropped",
+    "condensed black caps running vertically",
+    "fat red lowercase display",
+    "rounded blue caps for details"
+   ],
+   "composition": "Huge cropped blue letters run up the left; a yellow square with a hand-drawn grid and a blue spray patch sits top right; title and details stack in the gap.",
+   "texture": [
+    "flat inks",
+    "spray texture",
+    "drawn grid"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "grid",
+    "cropped letters"
+   ],
+   "hierarchy": "Organiser letters, 'Exhibition', title, address and dates.",
+   "mood": [
+    "modern",
+    "playful",
+    "confident"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Bauhaus"
+   ]
+  },
+  "era_look": "1936 exhibition",
+  "distinctive": "Cropped giant letters plus a grid swatch: it would pass for a 2020s design-studio poster.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.75
+  },
+  "alt_text": "Silkscreen poster: giant cropped blue letters 'WPA' run up the left edge beside a yellow square with a drawn grid and blue spray, with 'Exhibition' in black and 'mural studies' in fat red lowercase, plus address and dates.",
+  "brief_core": "Crop your initials or venue name huge up one edge, add one textured swatch (grid, spray, halftone), and set the title in fat lowercase in the gap"
+ },
+ "loc-dea85b76dc": {
+  "event_category": "festival",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "hand-drawn outlined caps in white on orange, diagonal",
+    "yellow condensed caps for date and activities",
+    "thin outlined header caps"
+   ],
+   "composition": "A blue ground with white wave stripes; an orange diagonal band carries a yellow lantern and the title; date and 'music, dancing, singing' float on the blue.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "waves",
+    "lantern",
+    "diagonal band"
+   ],
+   "hierarchy": "Organiser frame, title, date and place, activities.",
+   "mood": [
+    "festive",
+    "summery",
+    "lively"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 lakeside carnival",
+  "distinctive": "Blue waves, one orange diagonal and a lantern: a ready-made summer boat party or lakeside night.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1936 silkscreen poster: blue ground with white wavy stripes and an orange diagonal band carrying a yellow lantern and 'Water Carnival', with date, time, lake location and 'music, dancing, singing'.",
+  "brief_core": "For a boat party or lakeside night: wavy white stripes on deep blue, one orange diagonal band carrying the title, and a single lantern"
+ },
+ "loc-ea253c7d72": {
+  "event_category": "dance",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "thin condensed red caps arched around a circle",
+    "small centred credit block",
+    "wide-spaced header"
+   ],
+   "composition": "A group of dancers in maroon and black sweep diagonally with arms raised against a pale disc; the title arcs around them; credits below on grey.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "dancers",
+    "disc",
+    "arched type"
+   ],
+   "hierarchy": "Presenter, arched title, image, credits.",
+   "mood": [
+    "graceful",
+    "collective",
+    "solemn"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 dance theatre",
+  "distinctive": "A group of dancers moving as one wave, framed by an arc of thin red letters.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.8
+  },
+  "alt_text": "1936 silkscreen poster on grey: a group of dancers in maroon and black sweep diagonally with arms raised before a pale disc, with 'Salut au Monde' in thin red capitals arched around them and credits below.",
+  "brief_core": "A group moving as one wave, a pale disc behind them, and the title arched around in thin red capitals"
+ },
+ "loc-ea5adf7fa1": {
+  "event_category": "concert",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco",
+   "Architectural"
+  ],
+  "observed": {
+   "typography": [
+    "condensed grey caps on black, slanted",
+    "dates set as a slanted list",
+    "small header in outlined caps"
+   ],
+   "composition": "A steep perspective view of a rooftop with an awning and clouds; title on the black building face; dates run down the sky at an angle.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "rooftop",
+    "awning",
+    "cloud",
+    "building"
+   ],
+   "hierarchy": "Presenter, title and venue, dates, time, 'free to the public'.",
+   "mood": [
+    "airy",
+    "urban",
+    "summery"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 rooftop concert series",
+  "distinctive": "A dramatic worm's-eye view of a rooftop with the full summer series dates listed down the sky.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "Silkscreen poster: a steep perspective of a building with a striped awning against grey sky and clouds, with '8 Roof Garden Concerts' on the black building face and eight July and August dates slanted down the left.",
+  "brief_core": "For a rooftop series: a dramatic upward view of the building, the title on its face, and every date of the season slanted down the sky"
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "loc-1d6d1b71c7": {
+  "event_category": "concert",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco",
+   "Colour clash"
+  ],
+  "observed": {
+   "typography": [
+    "thin condensed Deco caps in blue on red",
+    "long info stack in the same face at small size"
+   ],
+   "composition": "An electric-blue grand piano, violin and pale music sheet form one emblem in the top half; the title and a centred info stack fill the bottom; everything on solid red.",
+   "texture": [
+    "flat silkscreen ink"
+   ],
+   "technique": [
+    "screen print",
+    "three-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "grand piano",
+    "violin",
+    "sheet music"
+   ],
+   "hierarchy": "Emblem, title, programme, dates, venue, prices.",
+   "mood": [
+    "vibrating",
+    "bold",
+    "dramatic"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 concert series",
+  "distinctive": "Blue on red at full saturation: the colours vibrate, so even thin type shouts.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1936 silkscreen poster in electric blue on bright red: an emblem of a grand piano, violin and sheet music above thin Deco capitals reading 'Russian Symphony Series' with dates, venue and prices.",
+  "brief_core": "Two fully saturated clashing colours (electric blue on red), one instrument emblem built from flat shapes, and thin Deco capitals that vibrate against the ground"
+ },
+ "loc-1ddbdac4fa": {
+  "event_category": "book club",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Illustrative"
+  ],
+  "observed": {
+   "typography": [
+    "huge spaced grotesk month name",
+    "bold rounded condensed caps for the call to action",
+    "small script 'In'"
+   ],
+   "composition": "A reader in a blue coat and red scarf strides through a swirl of flying books, each labelled with an author's surname; a dark band at the bottom carries the text.",
+   "texture": [
+    "flat inks",
+    "dry-brush white swirl"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "flying books",
+    "author names on spines",
+    "red scarf"
+   ],
+   "hierarchy": "Image of books, then month, then the call to action.",
+   "mood": [
+    "brisk",
+    "inviting",
+    "bookish"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1936 library reading campaign",
+  "distinctive": "The reading list is the illustration: author names on a whirlwind of books.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1936 silkscreen poster: a figure in a blue coat and red scarf walks through a whirl of flying books labelled Dickens, Austen, Tolstoi, Eliot and others, above 'In March read the books you've always meant to read'.",
+  "brief_core": "For a book club: a whirlwind of books with this season's authors on the spines, one figure walking through it, and the month in huge letters with a one-line invitation"
+ },
+ "loc-2e98e336b7": {
+  "event_category": "party",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "swash script for the host",
+    "thin Deco caps for 'Birthday Ball'",
+    "cause line arched around a circle",
+    "quote in serif",
+    "condensed caps for date, price and venue"
+   ],
+   "composition": "A dancing couple inside a pale circle; dark silhouettes of onlookers in the foreground; title at top, logistics in a navy band at the bottom.",
+   "texture": [
+    "flat inks on yellow"
+   ],
+   "technique": [
+    "screen print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "dancing couple",
+    "silhouetted crowd",
+    "circle"
+   ],
+   "hierarchy": "Title, cause, image and tagline, then date, time, admission and venue.",
+   "mood": [
+    "glamorous",
+    "hopeful",
+    "warm"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 benefit ball",
+  "distinctive": "A fundraiser that feels like a night out: foreground silhouettes put you in the crowd watching the dancers.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1936 silkscreen poster for a birthday ball benefit: a couple dancing in a pale circle watched by dark silhouettes, with the tagline 'So we may dance again' and date, time, $1 admission and hotel at the bottom.",
+  "brief_core": "Put the viewer in the crowd: dark foreground silhouettes watching a couple dance in a pool of light, with the cause or theme arched around them"
+ },
+ "loc-33a1f7a2bf": {
+  "event_category": "theatre",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Expressionist",
+   "Constructivist"
+  ],
+  "observed": {
+   "typography": [
+    "heavy condensed yellow display",
+    "small condensed credits set at an angle"
+   ],
+   "composition": "A jagged red and black robot head with saw-tooth jaws thrusts diagonally across a yellow ground; title block in the black lower right.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "three-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "robot",
+    "saw teeth",
+    "diagonal beams"
+   ],
+   "hierarchy": "Image first, then title and credits.",
+   "mood": [
+    "menacing",
+    "dramatic",
+    "electric"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Constructivism"
+   ]
+  },
+  "era_look": "1936 marionette theatre",
+  "distinctive": "Yellow, red and black only, with violent diagonals: it reads from across the street.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.75
+  },
+  "alt_text": "1936 silkscreen poster: a jagged red and black robot head with saw-tooth jaws on a bright yellow ground, with 'RUR' in heavy yellow letters on black at lower right.",
+  "brief_core": "Yellow, red and black only, one menacing character thrust along a hard diagonal, and a heavy condensed title on a black block: for techno nights or anything with teeth"
+ }
+}

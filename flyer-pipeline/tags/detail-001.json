@@ -1,0 +1,46 @@
+{
+"aic-14a16e44c2": {
+ "event_category": "cabaret",
+ "aesthetics": ["Belle Époque lithograph", "Japonisme"],
+ "observed": {"typography": ["tall condensed hand-drawn capitals", "mixed sizes stacked in a column", "single colour for all type"], "composition": "Figure seen from behind fills the left two-thirds; the text column runs down the right edge.", "texture": ["crayon-grained lithographic ink", "warm unprinted paper"], "technique": ["colour lithography", "flat spot colour"], "density": "sparse", "motifs": ["back-turned figure", "wide-brim hat", "boots on cobbles"], "hierarchy": "Performer name is the largest element, then venue, then the drink price as a punchline.", "mood": ["swaggering", "deadpan", "nocturnal"]},
+ "inferred": {"movements": ["Post-Impressionist poster art", "Japanese woodblock flatness"]},
+ "era_look": "1890s Paris cabaret",
+ "distinctive": "The star is shown from behind, so the attitude carries the poster and the lettering does the talking.",
+ "confidence": {"observed": 0.9, "inferred": 0.75},
+ "alt_text": "Lithograph poster: a man in a black wide-brimmed hat and coat seen from behind, with orange hand-lettered text down the right reading 'Tous les soirs Bruant au Mirliton, Bock 13 sous'.",
+ "brief_core": "Turn the host away from the viewer: a single bold silhouette with its back to us, and a tall column of hand-drawn capitals that ends with a cheeky detail like the price of a drink"
+},
+"aic-1b5c99c440": {
+ "event_category": "dance",
+ "aesthetics": ["Belle Époque lithograph", "Japonisme"],
+ "observed": {"typography": ["soft serif display in brick red", "smaller names set in two columns"], "composition": "A horizontal kick-line of four dancers sweeps diagonally across a flat yellow ground; the title sits low on the left.", "texture": ["spattered crayon tone", "loose outline drawing"], "technique": ["colour lithography", "spatter technique"], "density": "balanced", "motifs": ["kick line", "frilled skirts", "plumed hats", "repeated legs"], "hierarchy": "Movement first, then the troupe title, then individual performer names as a small cast list.", "mood": ["exuberant", "rhythmic", "cheeky"]},
+ "inferred": {"movements": ["Post-Impressionist poster art", "Japonisme"]},
+ "era_look": "1890s music hall",
+ "distinctive": "Rhythm made visible: four repeated kicking legs turn a cast list into choreography.",
+ "confidence": {"observed": 0.9, "inferred": 0.75},
+ "alt_text": "Landscape lithograph of four can-can dancers in white frilled skirts kicking in a line against a yellow background, titled 'Troupe de Mlle Églantine'.",
+ "brief_core": "Make the rhythm of the night the image: a repeating line of figures or objects moving across a flat bright ground, with the lineup set as a small cast list underneath"
+},
+"aic-2fd851b78a": {
+ "event_category": "performance",
+ "aesthetics": ["Belle Époque lithograph", "Hand-lettered"],
+ "observed": {"typography": ["hand-lettered words arcing around the figure", "loose wobbly serif-less script", "olive green type"], "composition": "A single performer in a cone-shaped red dress stands centre; the venue name curves around her like a stage set.", "texture": ["unprinted buff paper", "spatter tone", "sketchy linework"], "technique": ["colour lithography", "limited colour"], "density": "sparse", "motifs": ["red triangle dress", "black cat", "bonnet", "brick wall lines"], "hierarchy": "The red figure grabs attention, curved venue name second, performer name along the bottom.", "mood": ["playful", "coy", "theatrical"]},
+ "inferred": {"movements": ["Post-Impressionist poster art"]},
+ "era_look": "1890s Paris music hall",
+ "distinctive": "Lettering bends around the figure, so the type behaves like part of the stage set.",
+ "confidence": {"observed": 0.85, "inferred": 0.7},
+ "alt_text": "Poster of a woman in a bonnet and long red dress holding a black cat, with 'Petit Casino' lettered in a curve around her and 'May Belfort' along the bottom.",
+ "brief_core": "One figure in a single saturated colour on bare paper, with the venue name drawn by hand so it wraps around them"
+},
+"aic-4fa9765f8b": {
+ "event_category": "cabaret",
+ "aesthetics": ["Belle Époque lithograph", "Japonisme"],
+ "observed": {"typography": ["wide spaced capitals for the venue", "rounded lowercase display", "mix of upper and lower case at different weights"], "composition": "Large cropped bust of a performer pushes in from the right; colour fields split the background into blue and yellow blocks.", "texture": ["flat ink areas", "crayon shading on the face"], "technique": ["colour lithography", "flat spot colour", "bold outline"], "density": "balanced", "motifs": ["red scarf", "wide-brim hat", "walking stick", "shadow figure"], "hierarchy": "Venue across the top, performer's name stacked large at lower left, finishing with 'dans son cabaret' as a tagline.", "mood": ["confident", "stern", "graphic"]},
+ "inferred": {"movements": ["Post-Impressionist poster art", "Japanese woodblock flatness"]},
+ "era_look": "1890s Paris cabaret",
+ "distinctive": "One flash of orange (the scarf) against flat blue and yellow does all the work at a distance.",
+ "confidence": {"observed": 0.9, "inferred": 0.75},
+ "alt_text": "Lithograph poster of a man in a black hat with a bright orange scarf and walking stick, over blue and yellow colour blocks, reading 'Eldorado, Aristide Bruant dans son cabaret'.",
+ "brief_core": "A tightly cropped portrait of the host in flat colour blocks, with one accessory in a shocking accent colour that becomes the event's signature"
+}
+}

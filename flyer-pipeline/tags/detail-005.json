@@ -1,0 +1,46 @@
+{
+"aic-5baeeacd17": {
+ "event_category": "cabaret",
+ "aesthetics": ["Belle Époque lithograph", "Japonisme"],
+ "observed": {"typography": ["no lettering (proof before text)"], "composition": "A single black cape silhouette curves from top right to bottom left with a red scarf at the neck; large empty paper around it.", "texture": ["flat ink with olive outline", "warm paper"], "technique": ["colour lithography", "flat spot colour"], "density": "sparse", "motifs": ["cape silhouette", "red scarf", "wide-brim hat"], "hierarchy": "Image only; the silhouette is the message.", "mood": ["imposing", "graphic", "quiet"]},
+ "inferred": {"movements": ["Japonisme", "Post-Impressionist poster art"]},
+ "era_look": "1890s Paris cabaret",
+ "distinctive": "Even without words, one silhouette and one red accent identify the performer instantly.",
+ "confidence": {"observed": 0.9, "inferred": 0.8},
+ "alt_text": "Unlettered poster proof of a man in profile wearing a black wide-brimmed hat and an enormous black cape with a red scarf, on warm beige paper.",
+ "brief_core": "Design a version with no words at all: if one silhouette and one accent colour can identify your host, you have a brand"
+},
+"aic-73a002de64": {
+ "event_category": null,
+ "aesthetics": ["Art Nouveau"],
+ "observed": {"typography": ["decorative display capitals in a red cartouche", "small text curving along the halo"], "composition": "A woman's profile sits inside a circular halo of zodiac medallions, framed by foliage; a calendar grid fills the base.", "texture": ["metallic ochres", "fine engraved-looking line"], "technique": ["colour lithography", "ornamental border"], "density": "dense", "motifs": ["zodiac signs", "halo", "flowing hair", "jewelled headdress", "leaf border"], "hierarchy": "Portrait and halo dominate; title in a small cartouche at top; calendar as a decorative band.", "mood": ["mystical", "ornate", "serene"]},
+ "inferred": {"movements": ["Art Nouveau", "Byzantine revival ornament"]},
+ "era_look": "1896 Paris decorative arts",
+ "distinctive": "A circular halo of astrological medallions turns a portrait into an icon; every inch is ornamented.",
+ "confidence": {"observed": 0.9, "inferred": 0.85},
+ "alt_text": "Ornate Art Nouveau poster of a woman in profile with flowing golden hair and a jewelled headdress, framed by a halo of zodiac signs and leafy borders, with 'La Plume' at top and a calendar at the bottom.",
+ "brief_core": "Frame the night like an icon: a central profile or object inside a circular halo of small symbols (one for each act, course or zodiac sign), with an ornamental border"
+},
+"aic-8367457a1e": {
+ "event_category": null,
+ "aesthetics": ["Belle Époque lithograph", "Japonisme"],
+ "observed": {"typography": ["dark teal script-like display climbing diagonally", "bold condensed author name", "small caps tagline"], "composition": "A procession of cavalry and onlookers recedes upward; a striped sentry box cuts the left edge; the title climbs up the lower left.", "texture": ["loose line drawing", "spatter grey"], "technique": ["colour lithography"], "density": "balanced", "motifs": ["parade", "uniforms", "striped sentry box", "spectators"], "hierarchy": "Diagonal title is the hook, then author, then where to buy.", "mood": ["satirical", "busy", "ceremonial"]},
+ "inferred": {"movements": ["Post-Impressionist poster art"]},
+ "era_look": "1890s Paris",
+ "distinctive": "The title climbs the page on a diagonal, pulling the eye up through a crowded parade.",
+ "confidence": {"observed": 0.8, "inferred": 0.65},
+ "alt_text": "Poster of a military parade with mounted officers in white and red uniforms and onlookers, a striped sentry box at left, and dark teal lettering climbing diagonally: 'Babylone d'Allemagne par Victor Joze'.",
+ "brief_core": "Set the title on a steep upward diagonal so it climbs through a crowded scene of arriving guests"
+},
+"aic-c2a8db75fc": {
+ "event_category": null,
+ "aesthetics": ["Belle Époque lithograph", "Art Nouveau"],
+ "observed": {"typography": ["soft serif shop name across the base", "small listing of addresses in three columns"], "composition": "An interior: a woman lounging on a bed, a maid and a craftsman with a box at the doorway, a small dog in the foreground.", "texture": ["spattered green and yellow", "loose contour line"], "technique": ["colour lithography", "spatter"], "density": "balanced", "motifs": ["bedroom scene", "small dog", "delivery box", "curtain"], "hierarchy": "Scene first; name and list of locations form a tidy footer.", "mood": ["humorous", "domestic", "light"]},
+ "inferred": {"movements": ["Post-Impressionist poster art"]},
+ "era_look": "1890s Paris",
+ "distinctive": "A comic domestic scene with a tidy three-column address footer: story above, logistics below.",
+ "confidence": {"observed": 0.8, "inferred": 0.6},
+ "alt_text": "Poster showing a woman reclining on a bed, a maid and a man carrying a box at the door and a small dog, in green and yellow; 'L'Artisan Moderne, objets d'art, meubles' with addresses along the bottom.",
+ "brief_core": "Tell a tiny comic story of the night in one scene, then put all the logistics in a neat multi-column footer"
+}
+}

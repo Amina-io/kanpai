@@ -1,0 +1,142 @@
+{
+ "europeana-7e861462b4": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Woodcut",
+   "Expressive print"
+  ],
+  "observed": {
+   "typography": [
+    "condensed caps in black on cream",
+    "the title reversed out of a green band",
+    "Cyrillic repeat"
+   ],
+   "composition": "A woodcut image of two women's faces in pink and black with a patterned headwrap fills the top two-thirds; stacked type below with a green band.",
+   "texture": [
+    "woodcut grain"
+   ],
+   "technique": [
+    "woodcut",
+    "print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "faces",
+    "patterned headwrap"
+   ],
+   "hierarchy": "Image, artist, title band, Cyrillic.",
+   "mood": [
+    "intense",
+    "artful"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Soviet-era Baltic printmaking"
+   ]
+  },
+  "era_look": "mid-20th-century print exhibition",
+  "distinctive": "A bold woodcut image over a single green title band.",
+  "confidence": {
+   "observed": 0.8,
+   "inferred": 0.5
+  },
+  "alt_text": "Exhibition poster with a pink and black woodcut of two women's faces, one wearing a patterned headwrap, above the artist's name and a green band reading 'Graafika näitus'.",
+  "brief_core": "A bold two-colour woodcut image over one bright title band",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. Check the depiction of the second figure before publishing."
+ },
+ "europeana-9930558f8f": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Mid-century",
+   "Pattern",
+   "Hand-printed"
+  ],
+  "observed": {
+   "typography": [
+    "thin condensed caps reversed in white on olive",
+    "small text"
+   ],
+   "composition": "A repeating hexagon pattern in teal with ochre centres fills two-thirds; an olive band carries the title.",
+   "texture": [
+    "hand-cut stencil edges"
+   ],
+   "technique": [
+    "screen print",
+    "three-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "hexagons",
+    "repeat pattern"
+   ],
+   "hierarchy": "Pattern, title band, info.",
+   "mood": [
+    "fresh",
+    "crafted",
+    "calm"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1960s Baltic modernism"
+   ]
+  },
+  "era_look": "1960s applied-art exhibition",
+  "distinctive": "A hand-cut hexagon pattern with a calm olive title band: a textile look.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "Exhibition poster with a hand-printed repeating hexagon pattern in teal with ochre centres, above an olive band with thin white condensed capitals.",
+  "brief_core": "A hand-cut repeat pattern (hexagons, leaves, glasses) filling the top, a calm solid band with thin white condensed caps below",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-a583b6a864": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Mid-century",
+   "Typographic"
+  ],
+  "observed": {
+   "typography": [
+    "red condensed caps with one word reversed in white on red",
+    "huge warm-grey geometric caps",
+    "red Cyrillic caps"
+   ],
+   "composition": "Overlapping book covers (red, embossed grey, striped spines) at top; heavy stacked type in red and grey below.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "offset print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "books",
+    "spines",
+    "emblem"
+   ],
+   "hierarchy": "Books, title, Cyrillic, info.",
+   "mood": [
+    "bookish",
+    "solid",
+    "warm"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1960s-70s Baltic modernism"
+   ]
+  },
+  "era_look": "bookbinding exhibition",
+  "distinctive": "Stacked book covers as the image: a ready visual for a book club or zine fair.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "Exhibition poster with overlapping red and grey book covers and striped spines at the top, and heavy red and grey stacked capitals reading 'Köitekunsti näitus' with Cyrillic text below.",
+  "brief_core": "For a book club or zine fair: overlapping flat book covers and spines up top, heavy stacked type in two colours below",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "europeana-33b4f80613": {
+  "event_category": "party",
+  "aesthetics": [
+   "1990s club flyer",
+   "One-colour",
+   "Pen illustration"
+  ],
+  "observed": {
+   "typography": [
+    "jagged hand-cut logo letters",
+    "heavy grotesk title",
+    "condensed caps on a diagonal band",
+    "condensed venue line"
+   ],
+   "composition": "Pale blue sheet in one dark ink: jagged club logo and a record-and-guitar emblem top; a pen-drawn jester with a lute in a dotted arc; heavy title; date and hours on a diagonal band.",
+   "texture": [
+    "one-colour offset"
+   ],
+   "technique": [
+    "offset print",
+    "pen illustration"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "jester",
+    "dotted arc",
+    "vinyl record",
+    "diagonal band"
+   ],
+   "hierarchy": "Club, illustration, title and year, contests and prizes, date and 'from 19.30 till late', address.",
+   "mood": [
+    "festive",
+    "mischievous",
+    "local"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1990s Spanish club flyer"
+   ]
+  },
+  "era_look": "1992 disco-pub carnival",
+  "distinctive": "A jester in a dotted arc plus a diagonal date band reading 'till the small hours of the night'.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.6
+  },
+  "alt_text": "Pale blue one-colour 1992 disco-pub poster: a jagged logo, a pen-drawn jester playing a lute inside a dotted arc, 'Gran Fiesta Carnavales '92' in heavy type, and the date and 'from 19.30 until the small hours' on a diagonal band.",
+  "brief_core": "One dark ink on pale stock, a pen-drawn mascot in a dotted arc, a heavy title, and the date and 'till late' on a diagonal band",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-45733045ba": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Op art",
+   "Geometric pattern",
+   "Mid-century"
+  ],
+  "observed": {
+   "typography": [
+    "tiny white condensed caps, bilingual"
+   ],
+   "composition": "Rows of blue and white triangles cascade down an arched window cut into an olive-brown field; the pattern breaks up at the top; tiny text sits below.",
+   "texture": [
+    "flat screen colour"
+   ],
+   "technique": [
+    "screen print"
+   ],
+   "density": "sparse",
+   "motifs": [
+    "triangles",
+    "arch"
+   ],
+   "hierarchy": "Pattern first, then the small text.",
+   "mood": [
+    "cool",
+    "rhythmic",
+    "calm"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1960s-70s op art"
+   ]
+  },
+  "era_look": "1970s applied-art exhibition",
+  "distinctive": "A tiled triangle pattern seen through an arch: the pattern is the whole poster, with text as a whisper.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.55
+  },
+  "alt_text": "Exhibition poster: rows of blue and white triangles cascading down an arched window cut into an olive-brown field, the pattern breaking apart at the top, with tiny white bilingual text below.",
+  "brief_core": "Let one geometric tile pattern fill an arched window on a dark field, breaking apart at the top, with the text tiny and white underneath",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-4d5817aecf": {
+  "event_category": "festival",
+  "aesthetics": [
+   "1980s community flyer",
+   "Typographic"
+  ],
+  "observed": {
+   "typography": [
+    "heavy condensed slab title",
+    "script and blackletter mixed",
+    "radio-logo lozenge type",
+    "italic and bold grotesk for the programme"
+   ],
+   "composition": "Dense one-colour sheet: a framed header with pen-drawn bulls and a microphone, the radio station logo twice, the day's programme, presenters and sponsors in two columns.",
+   "texture": [
+    "one-colour offset"
+   ],
+   "technique": [
+    "offset print",
+    "one-colour"
+   ],
+   "density": "dense",
+   "motifs": [
+    "microphone",
+    "logo lozenge",
+    "sponsor columns"
+   ],
+   "hierarchy": "Fiesta name, radio station, date, programme, presenters, sponsors, printer.",
+   "mood": [
+    "busy",
+    "local",
+    "celebratory"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s Spanish local-event flyer"
+   ]
+  },
+  "era_look": "1980s town fiesta radio broadcast",
+  "distinctive": "A typographic jumble that works: every typeface does one job (logo, date, programme, sponsors).",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.55
+  },
+  "alt_text": "One-colour local fiesta poster: a framed header with drawn bulls and a microphone, a lozenge radio logo repeated twice, a Sunday programme of live broadcast, music and interviews, presenters, and sponsors in two columns.",
+  "brief_core": "Give each kind of information its own typeface (logo, date, programme, sponsors) in one ink, and repeat your logo lozenge twice",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. Includes bullfighting imagery."
+ },
+ "europeana-4ef03d9d8f": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Mid-century",
+   "Hand-painted",
+   "Two-colour"
+  ],
+  "observed": {
+   "typography": [
+    "classical incised caps in cream",
+    "condensed title in a cream band",
+    "small dates in blue"
+   ],
+   "composition": "A green field with a cream zigzag band crossing it; a black bird with a flower on the band; name at top, title in a cream band, Cyrillic below.",
+   "texture": [
+    "gouache on paper"
+   ],
+   "technique": [
+    "hand-painted original design"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "bird",
+    "flower",
+    "zigzag"
+   ],
+   "hierarchy": "Name, image and dates, title, bilingual name.",
+   "mood": [
+    "fresh",
+    "lively",
+    "folk-modern"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Baltic mid-century modernism"
+   ]
+  },
+  "era_look": "1960s retrospective exhibition",
+  "distinctive": "Green and cream with one black bird on a zigzag: a fresh, simple colour pairing.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "Hand-painted green and cream exhibition poster: the artist's name in cream capitals, a black bird holding a flower on a cream zigzag band with the years 1901-1960, and the title on a cream band.",
+  "brief_core": "Fresh green and cream only, one black bird or emblem perched on a zigzag band, classical capitals top and bottom",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. Photographed with a grey scale; crop before use."
+ }
+}

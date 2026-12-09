@@ -1,0 +1,46 @@
+{
+"aic-5c66c36da6": {
+ "event_category": "performance",
+ "aesthetics": ["Belle Époque lithograph", "Art Nouveau"],
+ "observed": {"typography": ["small classical serif capitals and lowercase", "name set quietly in negative space"], "composition": "A tall dancer twists in an S-curve from top to bottom; a long ribbon of colour snakes down her black dress.", "texture": ["flat matte ink", "unprinted pink-beige paper"], "technique": ["colour lithography", "flat spot colour"], "density": "sparse", "motifs": ["serpentine ribbon", "flame-red hair and hat", "black silhouette"], "hierarchy": "The body's curve is the headline; the name is small and calm beside it.", "mood": ["kinetic", "elegant", "electric"]},
+ "inferred": {"movements": ["Art Nouveau whiplash line", "Post-Impressionist poster art"]},
+ "era_look": "1890s Paris dance",
+ "distinctive": "A single serpentine line runs through a black silhouette, so the dancer's movement becomes the composition.",
+ "confidence": {"observed": 0.9, "inferred": 0.75},
+ "alt_text": "Vertical poster of a dancer in a long black dress twisting dramatically, red feathered hat and hair, a blue and yellow ribbon snaking down her dress; small lettering reads 'Jane Avril'.",
+ "brief_core": "Let one sweeping curve carry the whole poster: a tall black shape with a single ribbon of colour running through it, and the name kept small and confident in the empty space"
+},
+"aic-7698c979bf": {
+ "event_category": "cabaret",
+ "aesthetics": ["Belle Époque lithograph", "Japonisme"],
+ "observed": {"typography": ["hand-drawn condensed display at top", "small italic address line", "outlined lettering lower left"], "composition": "Seated spectators in black dominate the foreground while the stage performer is cropped off the top edge.", "texture": ["spatter-tone greys", "crayon grain"], "technique": ["colour lithography", "spatter", "flat black masses"], "density": "balanced", "motifs": ["audience silhouettes", "cropped stage", "top hats", "double bass scrolls"], "hierarchy": "Venue name across the top, then the crowd, director's credit at lower left.", "mood": ["sophisticated", "voyeuristic", "nocturnal"]},
+ "inferred": {"movements": ["Japonisme (cropping, flat masses)", "Post-Impressionist poster art"]},
+ "era_look": "1890s cafe-concert",
+ "distinctive": "It advertises a show by picturing the audience and cropping the performer out, which sells the scene rather than the act.",
+ "confidence": {"observed": 0.9, "inferred": 0.8},
+ "alt_text": "Poster of an elegant woman in a black dress and hat seated beside a man in a top hat at a cafe-concert, the stage performer cropped at the top; text reads 'Divan Japonais, 75 rue des Martyrs'.",
+ "brief_core": "Sell the room, not the act: show the guests in big black silhouettes and crop the performer off the edge, with the venue name lettered across the top"
+},
+"aic-a60b700b11": {
+ "event_category": "performance",
+ "aesthetics": ["Belle Époque lithograph", "Hand-lettered"],
+ "observed": {"typography": ["large rounded display letters arcing across the top", "pale type on deep blue"], "composition": "A pale figure in a billowing dress fills the lower half against a solid ultramarine field; the name arcs above her head.", "texture": ["flat saturated ink", "fine contour lines"], "technique": ["colour lithography", "flat spot colour"], "density": "sparse", "motifs": ["billowing dress", "stage floor diagonal", "arched name"], "hierarchy": "Name and figure share the top billing; nothing else competes.", "mood": ["bold", "theatrical", "cool"]},
+ "inferred": {"movements": ["Post-Impressionist poster art", "Japanese woodblock flatness"]},
+ "era_look": "1890s music hall",
+ "distinctive": "A near-white figure set on deep ultramarine makes the strongest possible light-dark contrast with only two or three inks.",
+ "confidence": {"observed": 0.9, "inferred": 0.7},
+ "alt_text": "Poster of a blonde performer in a voluminous white dress dancing on a stage, set against a deep blue background with 'May Milton' arching above her in pale letters.",
+ "brief_core": "A single pale figure on one deep, saturated colour field, with the name drawn in a big arc above: maximum contrast from just two or three inks"
+},
+"aic-d26d2df0ec": {
+ "event_category": "dance",
+ "aesthetics": ["Belle Époque lithograph", "Japonisme"],
+ "observed": {"typography": ["venue name repeated three times in condensed capitals", "mixed headline sizes", "bold condensed red capitals at the base"], "composition": "A frieze of black silhouetted crowd crosses the middle; a dancer in the centre and a grey silhouetted partner in the foreground.", "texture": ["flat colour fields", "crayon grain", "slightly weathered paper"], "technique": ["colour lithography", "flat black silhouettes"], "density": "dense", "motifs": ["repeated header", "crowd silhouette frieze", "polka-dot blouse", "stage lights"], "hierarchy": "Repeated venue name dominates, then the programme (concert, ball, nights), then the main attraction's name.", "mood": ["raucous", "festive", "nocturnal"]},
+ "inferred": {"movements": ["Post-Impressionist poster art", "Japonisme"]},
+ "era_look": "1890s Paris dance hall",
+ "distinctive": "The venue name is stamped three times like a chant, and a black crowd frieze turns the middle of the poster into a party.",
+ "confidence": {"observed": 0.9, "inferred": 0.75},
+ "alt_text": "Poster with 'Moulin Rouge' repeated three times at the top, a dancer kicking in the centre surrounded by a black silhouetted crowd and a grey silhouetted man in the foreground; text lists concert, ball and masked balls on Wednesdays and Saturdays.",
+ "brief_core": "Chant the name: repeat your event's name in a stack like a crowd shouting it, run a frieze of guest silhouettes across the middle, and let one dancer break out in colour"
+}
+}

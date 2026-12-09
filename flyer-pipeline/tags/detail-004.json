@@ -1,0 +1,46 @@
+{
+"europeana-00a418e569": {
+ "event_category": "dinner",
+ "aesthetics": ["Hand-lettered", "Expressionist"],
+ "observed": {"typography": ["scrawled handwritten title", "handwritten schedule in two columns with pink underlines"], "composition": "Explosive ink splatters fill the upper two-thirds; a hand-written running order (dances, greeting, dinner, ball, prices) sits beneath.", "texture": ["ink blots and spatter", "pen line", "aged paper with stains"], "technique": ["ink spatter", "hand lettering", "original artwork / mock-up"], "density": "balanced", "motifs": ["ink bursts", "pink underlines", "dots"], "hierarchy": "Energy first (splatter), then the title, then a clear timetable from afternoon dances through dinner to the late ball.", "mood": ["wild", "festive", "spontaneous"]},
+ "inferred": {"movements": ["Abstract expressionist gesture", "Scandinavian student-ball poster tradition"]},
+ "era_look": "mid-to-late 20th century hand-made poster",
+ "distinctive": "Pure gesture on top, practical timetable below: chaos announces the party, handwriting tells you when dinner is.",
+ "confidence": {"observed": 0.85, "inferred": 0.5},
+ "alt_text": "Hand-made poster with large black ink splatters across cream paper, a scrawled title, and a handwritten schedule listing dances, a greeting, dinner, and a ball running until 02.00, with prices.",
+ "brief_core": "Let the top half be pure gesture (ink thrown, spilled, splattered) and the bottom half a neat handwritten running order from welcome drinks to dinner to dancing"
+},
+"aic-12a45d847d": {
+ "event_category": null,
+ "aesthetics": ["Art Nouveau", "Belle Époque lithograph"],
+ "observed": {"typography": ["inflated outlined geometric capitals", "letters interlock and overlap"], "composition": "A muscular figure reaches up to turn a giant clock over a black locomotive silhouette; a cream cloud bank carries the huge two-line title.", "texture": ["flat lithographic colour", "fine wiry linework"], "technique": ["colour lithography"], "density": "balanced", "motifs": ["clock face", "steam train", "orange-lit figure", "tangled wires"], "hierarchy": "Giant two-line title dominates the lower half; the allegorical image fills the top.", "mood": ["urgent", "industrial", "heroic"]},
+ "inferred": {"movements": ["Italian Liberty (Art Nouveau)", "Symbolism"]},
+ "era_look": "1899 Italian commercial poster",
+ "distinctive": "Fat outlined letters that lock together like machine parts, under a dramatic orange-and-black industrial scene.",
+ "confidence": {"observed": 0.85, "inferred": 0.75},
+ "alt_text": "Poster of a muscular figure in orange light reaching up to a giant clock above a black steam train, with large outlined lettering reading 'Orario Cooperativo' on a cream band.",
+ "brief_core": "Fat outlined letters that interlock like machine parts, under one dramatic image lit in a single hot colour against black"
+},
+"aic-223eb2749a": {
+ "event_category": null,
+ "aesthetics": ["Belle Époque lithograph", "Art Nouveau"],
+ "observed": {"typography": ["light serif lowercase title in coral", "small centred details stacked beneath"], "composition": "A woman in a fur stole and polka-dot dress strides diagonally from upper left to lower right; type sits top right.", "texture": ["spattered grey fur", "flat teal and coral"], "technique": ["colour lithography", "spatter"], "density": "balanced", "motifs": ["polka dots", "feathered hat", "fur stole"], "hierarchy": "Masthead title, then frequency, price and address as a neat centred list.", "mood": ["chic", "brisk", "urbane"]},
+ "inferred": {"movements": ["Post-Impressionist poster art", "Nabis"]},
+ "era_look": "1890s Paris",
+ "distinctive": "Polka dots and a fuzzy spattered stole turn a fashionable walk into pattern-on-pattern.",
+ "confidence": {"observed": 0.85, "inferred": 0.6},
+ "alt_text": "Poster of a fashionable woman in a feathered hat, grey fur stole and teal polka-dot dress, with 'La revue blanche, bi-mensuelle' and price and address in coral lettering at top right.",
+ "brief_core": "Pattern on pattern: a confident figure in polka dots and fuzzy texture, with the details set as a calm, centred list in one warm colour"
+},
+"aic-4c990d5edc": {
+ "event_category": null,
+ "aesthetics": ["Belle Époque lithograph", "Japonisme"],
+ "observed": {"typography": ["irregular hand-drawn sage-green display", "letters bounce at different heights"], "composition": "A dining scene crops diagonally across a tablecloth; the kissing couple and a third diner fill the top half; title sprawls across the bottom.", "texture": ["flat colour", "sketchy table-setting lines"], "technique": ["colour lithography", "flat spot colour"], "density": "balanced", "motifs": ["dinner table", "glasses and carafe", "kiss", "red dress"], "hierarchy": "Scene first, large wobbly title second, small seller note last.", "mood": ["indulgent", "cheeky", "intimate"]},
+ "inferred": {"movements": ["Post-Impressionist poster art", "Japonisme"]},
+ "era_look": "1890s Paris",
+ "distinctive": "A tablecloth diagonal splits the poster in two: the dinner party above, the bouncing title on the 'cloth' below.",
+ "confidence": {"observed": 0.85, "inferred": 0.7},
+ "alt_text": "Poster of a dinner scene: a woman in a red dress kisses an older bald man while another diner looks on, a white tablecloth with glasses runs diagonally, and green hand-lettering reads 'Reine de Joie par Victor Joze'.",
+ "brief_core": "Use the dinner table itself as the layout: a diagonal tablecloth divides the guests above from bouncing hand-drawn type set on the cloth below"
+}
+}

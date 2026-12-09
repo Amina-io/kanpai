@@ -1,0 +1,19 @@
+{
+  "_note": "Editable copy for the prompt builder. Placeholders in {braces} are filled client-side (flyers.js) and at build time (build.py). Keep the guardrail line.",
+  "formats": {
+    "ig_post": {"label": "Instagram post", "spec": "4:5 portrait social post (1080×1350 px)"},
+    "ig_story": {"label": "Story / reel cover", "spec": "9:16 vertical story (1080×1920 px), key text inside the central safe zone"},
+    "a3_poster": {"label": "A3 poster", "spec": "A3 portrait poster (297×420 mm), print-ready with 3 mm bleed"},
+    "a5_flyer": {"label": "A5 handbill", "spec": "A5 handbill (148×210 mm), reads at arm's length"},
+    "square": {"label": "Square", "spec": "1:1 square (1080×1080 px)"},
+    "invite": {"label": "Invitation card", "spec": "5×7 in invitation card, generous margins"}
+  },
+  "event_types": ["party", "rave", "club night", "disco", "dinner", "supper club", "salon", "book club", "exhibition opening", "concert", "experimental music", "dance", "festival", "community gathering", "performance"],
+  "moods": ["euphoric", "intimate", "mysterious", "playful", "elegant", "rebellious", "warm", "cerebral", "nostalgic", "futurist", "raw", "dreamy"],
+  "typography": ["condensed grotesk, very large", "hand-lettered display", "elegant serif with italics", "geometric sans, wide tracking", "stencil or slab display", "mixed type specimens, collage-like", "monospace and small caps, archival", "bubbly or inflated display"],
+  "textures": ["flat silkscreen colour", "risograph grain and misregistration", "photocopy toner and halftone", "lithographic crayon texture", "clean digital vector", "paper fibre and fold marks", "glossy chrome and gradients", "cut-paper collage"],
+  "image_prompt": "Design an original {format} for {event}. Creative direction: {direction}. Typography: {typography}. Colour palette: {palette}. Texture and technique: {texture}. Mood: {mood}. Layout principle: {layout}. Set this text legibly: {text}. Make it feel human-made and specific to this event. {guardrail}",
+  "designer_brief": "BRIEF · {event}\nFormat: {format}\nDirection: {direction}\nType: {typography}\nPalette: {palette}\nTexture / process: {texture}\nMood: {mood}\nLayout: {layout}\nCopy to set: {text}\nReferences: {references} (for broad principles only)\n{guardrail}",
+  "guardrail": "Use the references only as broad stylistic principles: do not reproduce any existing poster's composition, logos, illustrations, photographs or lettering.",
+  "default_text": "[EVENT NAME] · [DATE] · [TIME] · [VENUE / NEIGHBOURHOOD] · [RSVP or tickets]"
+}

@@ -1,0 +1,188 @@
+{
+ "europeana-a6427ed2b8": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Painterly",
+   "Watercolour"
+  ],
+  "observed": {
+   "typography": [
+    "wide spaced sans caps in pale grey over the painting",
+    "red title"
+   ],
+   "composition": "A full-bleed earthy watercolour of a pale mask-like face and a figure seen from behind; type centred over the painting.",
+   "texture": [
+    "watercolour wash"
+   ],
+   "technique": [
+    "painting reproduced",
+    "offset print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "mask face",
+    "figure"
+   ],
+   "hierarchy": "Name and age, places, title, venue and dates.",
+   "mood": [
+    "earthy",
+    "quiet",
+    "mysterious"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "2000s exhibition poster"
+   ]
+  },
+  "era_look": "2003 watercolour exhibition",
+  "distinctive": "Pale spaced type floating straight over a warm, earthy painting.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "2003 exhibition poster: a full-bleed earthy orange watercolour of a pale mask-like face and a figure seen from behind, with the artist's name in widely spaced pale capitals and a red title.",
+  "brief_core": "A full-bleed earthy painting with pale, widely spaced caps floating directly over it",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. Photographed with a colour chart; crop before use."
+ },
+ "europeana-aceeca3455": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Hand-printed",
+   "Wave pattern",
+   "Mid-century"
+  ],
+  "observed": {
+   "typography": [
+    "heavy rounded condensed lowercase at top",
+    "tiny caps footer"
+   ],
+   "composition": "Thick wavy blue brush lines flow around a central olive disc with a stylised '50' and emblem; heavy title across the top.",
+   "texture": [
+    "dry brush",
+    "screen print"
+   ],
+   "technique": [
+    "screen print",
+    "two-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "waves",
+    "disc"
+   ],
+   "hierarchy": "Title, waves and disc, small info.",
+   "mood": [
+    "flowing",
+    "calm",
+    "celebratory"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Baltic mid-century modernism"
+   ]
+  },
+  "era_look": "1960s anniversary art exhibition",
+  "distinctive": "Brushy waves bending around a single disc: perfect for anniversaries and birthdays.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "Exhibition poster: thick wavy blue brush lines flow around a central olive disc with a stylised '50', under a heavy rounded lowercase title.",
+  "brief_core": "For an anniversary: thick brushy waves bending around one disc carrying the number, heavy rounded lowercase title on top",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. The emblem includes Soviet symbols."
+ },
+ "europeana-b1ca2d19fc": {
+  "event_category": "festival",
+  "aesthetics": [
+   "1980s festival badge",
+   "Typographic"
+  ],
+  "observed": {
+   "typography": [
+    "classical caps in white on black squares, one letter per square",
+    "handwritten name around a circle"
+   ],
+   "composition": "A laminated pass: letters in black squares top and bottom, a ring with a photo window, a teal brush splash, the year '88 in a black tab.",
+   "texture": [
+    "laminate",
+    "brush splash"
+   ],
+   "technique": [
+    "print",
+    "lamination"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "letter tiles",
+    "ring",
+    "brush splash"
+   ],
+   "hierarchy": "Town, name and photo, year, 'Jazz'.",
+   "mood": [
+    "crafted",
+    "festive"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s festival ephemera"
+   ]
+  },
+  "era_look": "1988 jazz festival pass",
+  "distinctive": "One letter per black tile plus a teal brush splash: an easy lanyard or wristband design.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "1988 jazz festival pass: the town name and 'JAZZ' in white classical capitals on black square tiles, a ring with a photo window, a teal brush splash and the year '88.",
+  "brief_core": "For passes, lanyards or tickets: one letter per black tile, a ring frame, one brush splash of colour",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. Includes a handwritten personal name; ephemera, not a poster."
+ },
+ "europeana-b2b2d6202a": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "1970s supergraphics",
+   "Typographic"
+  ],
+  "observed": {
+   "typography": [
+    "white sans caps on red discs, one letter per disc",
+    "small bilingual grotesk"
+   ],
+   "composition": "Letters sit on the tops of stacked orange-red cylinders forming a block on deep blue, with thin lines radiating to the corners; a white info panel below with a cross of rules.",
+   "texture": [
+    "flat colour"
+   ],
+   "technique": [
+    "offset or screen print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "cylinders",
+    "radiating lines"
+   ],
+   "hierarchy": "Title block, then bilingual info.",
+   "mood": [
+    "playful",
+    "pop",
+    "structured"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1970s supergraphics"
+   ]
+  },
+  "era_look": "1970s national art exhibition",
+  "distinctive": "Each letter sits on the top of a cylinder, like a pop-art organ or stacked tins.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.55
+  },
+  "alt_text": "Exhibition poster: the title spelled one white letter per red disc on top of stacked orange cylinders on deep blue, with thin lines radiating to the corners and a white bilingual info panel below.",
+  "brief_core": "Spell the title one letter per disc on top of stacked cylinders (tins, glasses, drums) on a deep blue, with fine lines radiating to the corners",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ }
+}

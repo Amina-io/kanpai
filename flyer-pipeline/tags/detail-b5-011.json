@@ -1,0 +1,145 @@
+{
+ "europeana-d627e4d120": {
+  "event_category": "club night",
+  "aesthetics": [
+   "1980s disco",
+   "Logo-led"
+  ],
+  "observed": {
+   "typography": [
+    "italic serif caps for the headline",
+    "blue italic 'DISCO'",
+    "rounded lowercase tagline on lilac highlight",
+    "bold geometric date line"
+   ],
+   "composition": "Pale mint sheet; a blue and lilac lightning-bolt 'S' logo dominates the middle; headline above, opening date and guest act below.",
+   "texture": [
+    "flat offset"
+   ],
+   "technique": [
+    "offset print",
+    "three-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "lightning-bolt logo",
+    "highlight bars"
+   ],
+   "hierarchy": "Slogan, logo, tagline, opening date, guest.",
+   "mood": [
+    "upbeat",
+    "proud",
+    "local"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s Spanish club flyer"
+   ]
+  },
+  "era_look": "1980s disco opening night",
+  "distinctive": "A big zig-zag logo and highlighted tagline: an opening-night flyer that sells the brand first.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.55
+  },
+  "alt_text": "Pale mint disco opening poster: a large blue and lilac lightning-bolt 'S' logo, the headline 'Monta tu show en Mora', a tagline on lilac highlight bars, 'Inauguración 15 Octubre' and a guest comedian.",
+  "brief_core": "For an opening night: make the new logo huge in the middle, put the tagline on highlighter bars, and the opening date in bold geometric type",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-d6447d6b9c": {
+  "event_category": "workshop",
+  "aesthetics": [
+   "Comic strip",
+   "Hand-lettered"
+  ],
+  "observed": {
+   "typography": [
+    "hand-drawn caps throughout, with arrows",
+    "one red word"
+   ],
+   "composition": "Top half is a six-panel comic of a figure throwing and chasing a rock under the sun; bottom half is a hand-drawn grid of names, title, dates and venue linked by arrows.",
+   "texture": [
+    "flat print",
+    "marker lines"
+   ],
+   "technique": [
+    "hand illustration",
+    "offset print"
+   ],
+   "density": "dense",
+   "motifs": [
+    "comic panels",
+    "arrows",
+    "sun"
+   ],
+   "hierarchy": "Comic, then grid of participants, event and dates.",
+   "mood": [
+    "witty",
+    "playful",
+    "crafty"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1990s Baltic exhibition poster"
+   ]
+  },
+  "era_look": "1990s sculpture workshop",
+  "distinctive": "A comic strip explaining the event, then hand-lettered info joined by arrows.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "Poster with a six-panel comic strip of a figure tossing a stone under the sun, above a hand-lettered grid of artists' names, workshop dates and venues linked by arrows.",
+  "brief_core": "Explain your event in a six-panel comic strip, then hand-letter the who, when and where in a grid joined by arrows",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-e97cc84fb0": {
+  "event_category": "party",
+  "aesthetics": [
+   "1980s disco",
+   "Typographic"
+  ],
+  "observed": {
+   "typography": [
+    "tall condensed caps headline",
+    "brown brush script logo",
+    "bold serif for offers",
+    "condensed caps for date"
+   ],
+   "composition": "Mint sheet, brown ink, centred stack: event, club logo, entry price, what it includes, prize draw, beer offer, day and time.",
+   "texture": [
+    "one-colour offset"
+   ],
+   "technique": [
+    "offset print",
+    "one-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "none"
+   ],
+   "hierarchy": "Event, club, price, deal, prize, drink, when.",
+   "mood": [
+    "fun",
+    "practical",
+    "local"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s Spanish club flyer"
+   ]
+  },
+  "era_look": "1980s disco moped rally",
+  "distinctive": "Sells the night with the deal: entry includes two drinks, a raffle for a motorbike, beer a-go-go.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.6
+  },
+  "alt_text": "Mint one-colour disco poster in brown: 'Gran concentración de ciclomotores', the club's script logo, entry 300 pesetas including two drinks and raffle numbers for a motorbike, 'Cerveza a go-go', Saturday 11 at 7.30pm.",
+  "brief_core": "Lead with the deal: entry price, what's included, the raffle prize and the drinks offer, centred in one ink on tinted paper",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ }
+}
