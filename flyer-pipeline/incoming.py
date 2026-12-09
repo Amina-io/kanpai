@@ -32,7 +32,7 @@ def main() -> None:
             f'<img loading="lazy" src="img/{r["id"]}-480.webp" alt="">'
             f'<span>{badge}{html.escape(ch)}</span></a>')
     page = f"""<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">
-<title>Incoming · {len(recs)} unscreened · Flyer Archive</title>
+<title>Incoming · {len(recs)} Are.na references · Flyer Archive</title>
 <style>
 body{{margin:0;background:#111;color:#eee;font:13px/1.4 ui-monospace,Menlo,monospace}}
 header{{position:sticky;top:0;background:#111e;padding:14px 20px;border-bottom:1px solid #333;z-index:2}}
@@ -43,8 +43,8 @@ img{{width:100%;display:block;border-radius:4px;background:#222}}
 span{{display:block;padding:3px 2px;font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
 .q{{color:#ff0;margin-right:6px}}
 </style>
-<header><h1>Incoming: {len(recs)} images, not yet screened</h1>
-<p>Private reference · rights unknown · local only. Click an image to open its Are.na source. Screened picks move into the main archive.</p></header>
+<header><h1>Incoming: all {len(recs)} Are.na images</h1>
+<p>Private reference · rights unknown · local only. Click an image to open its Are.na source. Yellow stars are my screening score; 4★+ flyers appear in the main gallery.</p></header>
 <main>{''.join(cards)}</main>"""
     (OUT / "index.html").write_text(page)
     print(f"incoming: {len(recs)} -> {OUT / 'index.html'}")

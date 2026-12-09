@@ -492,7 +492,7 @@ def detail_page(r, recs, preview):
     <section><h2>Record</h2>{fact}</section>
     <section><h2>Palette</h2><div class="fa-swatches">{swatches}</div><p class="fa-note">Colours extracted from the scan; click to copy.</p></section>
     <section><h2>Visual DNA</h2><h3>Observed</h3>{dna}<h3>Inferred influences</h3>{infl}
-      <p class="fa-note">Visual notes are AI-assisted and curator-approved. Influences are interpretation, not provenance.</p></section>
+      <p class="fa-note">{"Visual notes are AI-assisted and awaiting curator review." if r.get("curation")!="approved" else "Visual notes are AI-assisted and curator-approved."} Influences are interpretation, not provenance.</p></section>
     <section class="fa-prompt-box"><h2>Creative prompt</h2>
       <p>An original direction inspired by this flyer's broad principles. Swap in your own event details.</p>
       <textarea readonly rows="8" id="fa-one-prompt" aria-label="Creative prompt">{e(r['_prompt'])}</textarea>
