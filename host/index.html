@@ -22,78 +22,105 @@
 <link rel="stylesheet" href="/css/kanpai.css">
 <style>
 @font-face{font-family:"Instrument Serif";src:url(/assets/fonts/InstrumentSerif-Regular.woff2) format("woff2");font-style:normal;font-display:swap}
-:root{--porcelain:#FAF9F6;--ink:#232323;--lime:#E8F5BB;--muted:#5E5B58;--line:rgba(35,35,35,.12);
-  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Zen Old Mincho","Instrument Serif",Georgia,serif;--pad:clamp(20px,4vw,56px)}
+:root{--porcelain:#FAF9F6;--ink:#232323;--lime:#E8F5BB;--citron:#DDEB96;--sea:#C8E0D9;--opal:#D7D2EB;--petal:#EDD1D6;--muted:#55524F;--line:rgba(35,35,35,.1);
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Zen Old Mincho","Instrument Serif",Georgia,serif;--pad:clamp(16px,4vw,48px);
+  --glass:rgba(255,255,255,.52);--glass-edge:rgba(255,255,255,.85);--blur:saturate(1.6) blur(22px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--porcelain);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
-h1,h2{font-family:var(--serif);font-weight:400;margin:0;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+html{background:var(--porcelain)}
+body{margin:0;min-height:100vh;background:transparent;color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+/* iridescent field behind the glass */
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--porcelain)}
+.aura i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.85;animation:drift 22s ease-in-out infinite alternate}
+.aura i:nth-child(1){width:52vw;height:52vw;left:-12vw;top:-14vw;background:var(--opal)}
+.aura i:nth-child(2){width:46vw;height:46vw;right:-14vw;top:8vh;background:var(--lime);animation-delay:-6s}
+.aura i:nth-child(3){width:44vw;height:44vw;left:4vw;bottom:-18vw;background:var(--sea);animation-delay:-11s}
+.aura i:nth-child(4){width:34vw;height:34vw;right:6vw;bottom:-8vw;background:var(--petal);animation-delay:-3s}
+.aura::after{content:"";position:absolute;inset:0;background:url(/assets/grain.png);opacity:.18;mix-blend-mode:multiply}
+@keyframes drift{to{transform:translate3d(4vw,3vh,0) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.aura i{animation:none}}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 a{color:inherit}
-.nav{border-bottom:1px solid var(--line)}
-.nav .in{max-width:760px;margin:0 auto;padding:0 var(--pad);height:72px;display:flex;align-items:center}
-.nav img{height:30px;width:auto;display:block}
-main{max-width:760px;margin:0 auto;padding:clamp(40px,7vw,80px) var(--pad) 96px}
-.intro{display:flex;flex-direction:column;gap:16px;margin-bottom:44px}
-.intro h1{font-size:clamp(44px,7vw,72px)}
-.intro p{font-size:18px;color:var(--muted);max-width:58ch}
+.glass{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(35,35,35,.03),0 24px 60px -28px rgba(35,35,35,.28),0 2px 6px rgba(35,35,35,.04)}
+.nav{position:sticky;top:12px;z-index:5;max-width:820px;margin:12px auto 0;padding:0 var(--pad)}
+.nav .in{height:60px;padding:0 22px;border-radius:999px;display:flex;align-items:center;justify-content:space-between}
+.nav img{height:26px;width:auto;display:block}
+.nav .tag{font:500 13px/1 var(--sans);color:var(--muted)}
+main{max-width:820px;margin:0 auto;padding:clamp(36px,6vw,72px) var(--pad) 80px}
+.intro{display:flex;flex-direction:column;gap:18px;margin:0 6px 36px}
+.intro h1{font-size:clamp(48px,8vw,84px)}
+.intro p{font-size:18px;color:var(--muted);max-width:56ch}
 .promise{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.promise span{font:500 13px/1 var(--sans);padding:9px 13px;border-radius:999px;background:var(--lime)}
-form{display:flex;flex-direction:column;gap:40px}
-fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:18px}
-legend{font:400 30px/1.1 var(--serif);padding:0;margin-bottom:18px}
-.f{display:flex;flex-direction:column;gap:7px;font:500 14px/1.35 var(--sans)}
-.f small,.hint{font:400 13px/1.4 var(--sans);color:var(--muted)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-input,select,textarea{font:16px var(--sans);color:var(--ink);padding:13px 16px;border-radius:14px;border:1px solid rgba(35,35,35,.14);background:#fff;width:100%}
+.promise span{font:500 13px/1 var(--sans);padding:10px 14px;border-radius:999px;background:rgba(232,245,187,.7);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+form{display:flex;flex-direction:column;gap:18px}
+fieldset{margin:0;min-width:0;padding:clamp(22px,4vw,36px);border-radius:28px;display:flex;flex-direction:column;gap:20px}
+legend{float:left;width:100%;font:400 32px/1 var(--serif);padding:0;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+legend::before{content:attr(data-n);font:600 11px/1 var(--sans);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ink);color:var(--porcelain)}
+legend+*{clear:both}
+.f{display:flex;flex-direction:column;gap:8px;font:500 14px/1.35 var(--sans)}
+.f small,.group small,.hint{font:400 13px/1.45 var(--sans);color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+input,select,textarea{font:16px var(--sans);color:var(--ink);padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.66);
+  box-shadow:inset 0 1px 2px rgba(35,35,35,.06);width:100%;transition:background .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+input:focus,select:focus,textarea:focus{background:rgba(255,255,255,.92);box-shadow:inset 0 1px 2px rgba(35,35,35,.04),0 0 0 4px rgba(221,235,150,.7);outline:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23232323' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;padding-right:44px}
 textarea{min-height:104px;resize:vertical;line-height:1.5}
-input[aria-invalid=true],textarea[aria-invalid=true],.group[aria-invalid=true]{border-color:#b4566a}
-.group{display:flex;flex-direction:column;gap:10px;border:1px solid transparent;border-radius:14px}
+::placeholder{color:#8f8b86}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#c77d8c;box-shadow:0 0 0 4px rgba(237,209,214,.8)}
+.group{display:flex;flex-direction:column;gap:10px;border-radius:18px}
+.group[aria-invalid=true] .lbl{color:#a3384f}
 .group .lbl{font:500 14px/1.35 var(--sans)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{position:relative;font:400 14px/1 var(--sans);cursor:pointer}
+.opts label{position:relative;font:500 14px/1 var(--sans);cursor:pointer}
 .opts input{position:absolute;opacity:0;width:1px;height:1px}
-.opts span{display:inline-block;padding:11px 15px;border-radius:999px;border:1px solid rgba(35,35,35,.16);background:#fff;transition:background .15s,border-color .15s}
-.opts input:checked+span{background:var(--ink);color:var(--porcelain);border-color:var(--ink)}
+.opts span{display:inline-block;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.6);
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(35,35,35,.06);transition:background .15s,color .15s,transform .15s}
+.opts span:hover{background:rgba(255,255,255,.9)}
+.opts input:checked+span{background:linear-gradient(180deg,#3a3a3a,#1c1c1c);color:var(--porcelain);border-color:#1c1c1c;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px -6px rgba(35,35,35,.5)}
 .opts input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
-.consent{display:flex;gap:12px;align-items:flex-start;font:400 15px/1.45 var(--sans);cursor:pointer}
-.consent input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:15px 28px;border-radius:999px;font:600 15px/1 var(--sans);cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--porcelain)}
-.btn:disabled{opacity:.6;cursor:default}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.consent{display:flex;gap:12px;align-items:flex-start;font:400 15px/1.45 var(--sans);cursor:pointer;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.9)}
+.consent input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ink);padding:0;box-shadow:none;-webkit-appearance:auto;appearance:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:16px 30px;border-radius:999px;font:600 15px/1 var(--sans);cursor:pointer;text-decoration:none;
+  border:1px solid #1c1c1c;background:linear-gradient(180deg,#3b3b3b,#191919);color:var(--porcelain);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 30px -12px rgba(35,35,35,.55);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 18px 34px -12px rgba(35,35,35,.6)}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.submit{padding:22px clamp(22px,4vw,36px);border-radius:28px;display:flex;flex-direction:column;gap:12px}
 .foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .err{color:#a3384f;font:14px var(--sans)}
-.done{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
-.done h1{font-size:clamp(40px,6vw,60px)}
+.done{display:flex;flex-direction:column;gap:18px;align-items:flex-start;padding:clamp(28px,5vw,52px);border-radius:32px;margin-top:8vh}
+.done h1{font-size:clamp(44px,7vw,68px)}
 .done p{font-size:18px;color:var(--muted);max-width:52ch}
 [hidden]{display:none!important}
-.btn{text-decoration:none}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-footer{max-width:760px;margin:0 auto;padding:28px var(--pad) 48px;border-top:1px solid var(--line);font:14px var(--sans);color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
-@media (max-width:620px){.two{grid-template-columns:1fr}}
+footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--sans);color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+@media (max-width:620px){.two{grid-template-columns:1fr}legend{font-size:28px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.88)}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="in"><a href="/" aria-label="Kanpai home"><img src="/brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="30"></a></div></header>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="nav"><div class="in glass"><a href="/" aria-label="Kanpai home"><img src="/brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="26"></a><span class="tag">Host page</span></div></header>
 
 <main>
   <div id="form-wrap">
     <div class="intro">
       <h1>Set up your host page.</h1>
-      <p>Kanpai is opening to its first sponsors this month. Your answers become a private page that only vetted Kanpai sponsors can see. It takes about 10 minutes.</p>
+      <p>Kanpai is opening to its first cohort of sponsors. Your answers become a private page that only vetted Kanpai sponsors can see. It takes about 10 minutes.</p>
       <div class="promise"><span>Private to vetted sponsors</span><span>You approve every sponsor</span><span>Guest data is never shared</span></div>
     </div>
 
     <form id="host" novalidate>
-      <fieldset>
-        <legend>You</legend>
+      <fieldset class="glass">
+        <legend data-n="1">You</legend>
         <div class="two">
           <label class="f">Your name<input name="name" autocomplete="name" required></label>
           <label class="f">Email<input name="email" type="email" autocomplete="email" required><small>Sponsors only see this after you agree to a match.</small></label>
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend>Your gathering</legend>
+      <fieldset class="glass">
+        <legend data-n="2">Your gathering</legend>
         <label class="f">Event or community name<input name="community" required></label>
         <label class="f">What is it, in one or two sentences?<textarea name="description" required></textarea></label>
         <div class="group" data-req="event_type"><span class="lbl">Event type</span><div class="opts">
@@ -110,7 +137,10 @@ footer{max-width:760px;margin:0 auto;padding:28px var(--pad) 48px;border-top:1px
         <div class="group" data-req="frequency"><span class="lbl">How often does it run?</span><div class="opts">
           <label><input type="radio" name="frequency" value="One-off"><span>One-off</span></label>
           <label><input type="radio" name="frequency" value="Weekly"><span>Weekly</span></label>
+          <label><input type="radio" name="frequency" value="Every 2 weeks"><span>Every 2 weeks</span></label>
           <label><input type="radio" name="frequency" value="Monthly"><span>Monthly</span></label>
+          <label><input type="radio" name="frequency" value="Every 2 months"><span>Every 2 months</span></label>
+          <label><input type="radio" name="frequency" value="Quarterly"><span>Quarterly</span></label>
           <label><input type="radio" name="frequency" value="Other"><span>Other</span></label>
         </div></div>
         <div class="two">
@@ -121,17 +151,25 @@ footer{max-width:760px;margin:0 auto;padding:28px var(--pad) 48px;border-top:1px
         <label class="f">Next event date, if set<input name="next_event" type="date"></label>
       </fieldset>
 
-      <fieldset>
-        <legend>The ask</legend>
+      <fieldset class="glass">
+        <legend data-n="3">The ask</legend>
         <div class="group" data-req="needs"><span class="lbl">What do you need?</span><div class="opts">
           <label><input type="checkbox" name="needs" value="Cash"><span>Cash</span></label>
           <label><input type="checkbox" name="needs" value="Space"><span>Space</span></label>
           <label><input type="checkbox" name="needs" value="Food"><span>Food</span></label>
           <label><input type="checkbox" name="needs" value="Non-alcoholic drinks"><span>Non-alcoholic drinks</span></label>
-          <label><input type="checkbox" name="needs" value="Product or credits"><span>Product or credits</span></label>
+          <label><input type="checkbox" name="needs" value="Alcoholic drinks"><span>Alcoholic drinks</span></label>
+          <label><input type="checkbox" name="needs" value="AI credits or tokens"><span>AI credits or tokens</span></label>
+          <label><input type="checkbox" name="needs" value="AI tools or software"><span>AI tools or software</span></label>
+          <label><input type="checkbox" name="needs" value="Product or merch"><span>Product or merch</span></label>
           <label><input type="checkbox" name="needs" value="Other"><span>Other</span></label>
         </div></div>
-        <label class="f">Rough cash amount you're looking for<select name="cash_amount">
+        <div class="group" data-req="sponsorship_type"><span class="lbl">What kind of sponsorship are you after?</span><div class="opts">
+          <label><input type="radio" name="sponsorship_type" value="One event"><span>One event</span></label>
+          <label><input type="radio" name="sponsorship_type" value="Recurring (every event)"><span>Recurring, every event</span></label>
+          <label><input type="radio" name="sponsorship_type" value="Open to either"><span>Open to either</span></label>
+        </div><small>Recurring sponsors back a series, for example every monthly dinner for six months.</small></div>
+        <label class="f">Rough cash amount you're looking for, per event<select name="cash_amount">
           <option>Not looking for cash</option><option>Under $250</option><option>$250–$500</option><option>$500–$1k</option><option>$1k–$5k</option><option>$5k+</option>
         </select></label>
         <div class="group"><span class="lbl">What can a sponsor get?</span><div class="opts">
@@ -146,28 +184,31 @@ footer{max-width:760px;margin:0 auto;padding:28px var(--pad) 48px;border-top:1px
         <label class="f">Anything you won't do or won't accept?<textarea name="wont_accept"></textarea><small>Only Kanpai sees this.</small></label>
       </fieldset>
 
-      <fieldset>
-        <legend>Show it</legend>
-        <label class="f">Link to 2–3 photos from past events<input name="photos" type="url" placeholder="https://" required><small>A Google Drive or Dropbox folder, or an Instagram post.</small></label>
+      <fieldset class="glass">
+        <legend data-n="4">Show it</legend>
+        <label class="f">Link to 2–3 photos from past events<input name="photos" type="url" placeholder="https://"><small>A Google Drive or Dropbox folder, or an Instagram post.</small></label>
+        <label class="f">No photos yet? Tell sponsors what the night will look like<textarea name="no_photos_note" placeholder="First event, a mood board, the venue, a flyer, who's co-hosting…"></textarea><small>New gatherings are welcome. A flyer, the venue's page or a few lines about the plan is plenty.</small></label>
         <label class="f">Links: Luma, Partiful, IG, X, site<input name="links"></label>
       </fieldset>
 
-      <fieldset>
-        <legend>Permission</legend>
+      <fieldset class="glass">
+        <legend data-n="5">Permission</legend>
         <label class="consent"><input type="checkbox" name="sponsor_ok" value="Yes" required><span>Yes, Kanpai can show my host page to vetted sponsors. I'll approve any sponsor before anything is agreed.</span></label>
         <label class="consent"><input type="checkbox" name="archive_ok" value="Yes"><span>Kanpai can feature my past flyers in the public flyer archive, with credit.</span></label>
         <label class="f">Flyer link (optional)<input name="flyers" type="url" placeholder="https://"></label>
       </fieldset>
 
+      <div class="submit glass">
       <div class="foot">
         <button class="btn" type="submit">Submit my host page</button>
         <span class="err" role="alert"></span>
       </div>
       <p class="hint">We'll email you when your page is live and sponsors can see it.</p>
+      </div>
     </form>
   </div>
 
-  <div class="done" id="done" hidden tabindex="-1">
+  <div class="done glass" id="done" hidden tabindex="-1">
     <h1>Kanpai! You're in.</h1>
     <p>Thanks for setting up your page. We'll review it and email you as soon as it's live and sponsors can see it.</p>
     <a class="btn" href="/">Back to kanpai.events</a>
@@ -193,10 +234,14 @@ footer{max-width:760px;margin:0 auto;padding:28px var(--pad) 48px;border-top:1px
     form.querySelectorAll(".group[data-req]").forEach(g => {
       const ok = !!g.querySelector("input:checked"); g.setAttribute("aria-invalid", ok ? "false" : "true"); if (!ok && !bad) bad = g.querySelector("input");
     });
+    const photos = form.querySelector("[name=photos]"), note = form.querySelector("[name=no_photos_note]");
+    if (!bad && !photos.value.trim() && !note.value.trim()) { note.setAttribute("aria-invalid","true"); bad = note; }
+    else note.setAttribute("aria-invalid","false");
     const consent = form.querySelector("[name=sponsor_ok]");
     if (!bad && !consent.checked) bad = consent;
     if (bad) {
-      err.textContent = bad === consent ? "Please tick the permission box so sponsors can see your page."
+      err.textContent = bad === note ? "Add a photo link, or a few lines about what the night will look like."
+        : bad === consent ? "Please tick the permission box so sponsors can see your page."
         : bad.type === "email" ? "That email doesn't look right."
         : bad.type === "url" ? "Please paste a full link, starting with https://"
         : "Please fill in the highlighted field.";
