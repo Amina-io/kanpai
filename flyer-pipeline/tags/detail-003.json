@@ -1,0 +1,46 @@
+{
+"aic-ec0142b882": {
+ "event_category": "cabaret",
+ "aesthetics": ["Belle Époque lithograph", "Japonisme"],
+ "observed": {"typography": ["outlined spaced capitals across the top", "rounded lowercase and tall condensed capitals stacked lower right", "yellow and cream type on dark blue"], "composition": "Cropped bust of a performer turned left, the coat mass becoming a dark blue field that carries the text.", "texture": ["flat inks", "visible fold line", "crayon shading"], "technique": ["colour lithography", "flat spot colour"], "density": "balanced", "motifs": ["red scarf", "wide-brim hat", "walking stick", "lit windows"], "hierarchy": "Venue across the top, performer's name stacked in the coat's dark field, tagline at the bottom.", "mood": ["defiant", "graphic", "nocturnal"]},
+ "inferred": {"movements": ["Post-Impressionist poster art", "Japanese woodblock flatness"]},
+ "era_look": "1890s Paris cabaret",
+ "distinctive": "The coat's dark mass doubles as the text panel, so figure and information share one shape.",
+ "confidence": {"observed": 0.9, "inferred": 0.75},
+ "alt_text": "Poster of a man in a black hat and red scarf holding a walking stick, against orange and blue blocks; 'Ambassadeurs' across the top and 'Aristide Bruant dans son cabaret' set in the dark coat.",
+ "brief_core": "Make a garment or object the text panel: one big dark shape that is both part of the image and the place where the event details sit"
+},
+"aic-2f4e10d9ac": {
+ "event_category": "performance",
+ "aesthetics": ["Belle Époque lithograph", "Hand-lettered"],
+ "observed": {"typography": ["soft hand-lettered name along the base in sage green"], "composition": "A performer in a red cone of a dress stands against a sketched brick wall; lots of empty paper around her.", "texture": ["bare paper", "sketchy line", "flat red"], "technique": ["colour lithography", "limited colour"], "density": "sparse", "motifs": ["red triangle dress", "black cat", "bonnet", "brick grid"], "hierarchy": "Figure first, then the name set quietly along the bottom.", "mood": ["coy", "playful", "airy"]},
+ "inferred": {"movements": ["Post-Impressionist poster art"]},
+ "era_look": "1890s music hall",
+ "distinctive": "A single red triangle on almost-empty paper: proof that restraint reads from across a street.",
+ "confidence": {"observed": 0.85, "inferred": 0.7},
+ "alt_text": "Poster of a woman in a bonnet and long red dress holding a black cat in front of a lightly sketched brick wall, with 'May Belfort' lettered in green along the bottom.",
+ "brief_core": "Almost nothing on the page: one red shape, one small black detail, and the name in a quiet green line along the bottom"
+},
+"aic-6452d5b5e3": {
+ "event_category": "cabaret",
+ "aesthetics": ["Belle Époque lithograph", "Japonisme"],
+ "observed": {"typography": ["cream lowercase and capitals inside the black cape", "letters slightly irregular, hand-drawn"], "composition": "A huge black cape forms a single curved mass from top right to bottom left; the name is set inside it.", "texture": ["flat ink with green outline", "warm paper"], "technique": ["colour lithography", "flat spot colour", "outline"], "density": "sparse", "motifs": ["cape silhouette", "red scarf", "wide-brim hat"], "hierarchy": "Silhouette first, then the name reversed out of the cape, then the tagline.", "mood": ["imposing", "theatrical", "witty"]},
+ "inferred": {"movements": ["Japonisme", "Post-Impressionist poster art"]},
+ "era_look": "1890s Paris cabaret",
+ "distinctive": "One enormous black curve does the work of a whole composition; the text is reversed out of the silhouette.",
+ "confidence": {"observed": 0.9, "inferred": 0.8},
+ "alt_text": "Poster of a figure in profile wrapped in a huge black cape with a red scarf and black hat; 'Aristide Bruant dans son cabaret' lettered in cream inside the cape.",
+ "brief_core": "Build the poster from one giant silhouette and reverse the event name out of it, with a single accent colour at the neck or edge"
+},
+"aic-f0ae520d00": {
+ "event_category": "performance",
+ "aesthetics": ["Belle Époque lithograph", "Art Nouveau"],
+ "observed": {"typography": ["warm brown condensed serif display", "mixed sizes centred on the right"], "composition": "A pale standing woman on the left; a dark figure leaps diagonally across the top right; type stacked lower right.", "texture": ["olive spatter ground", "loose line drawing"], "technique": ["colour lithography", "spatter"], "density": "balanced", "motifs": ["diagonal leaping figure", "mountain slope", "white dress"], "hierarchy": "Theatre name, then the play title in largest type, then the author.", "mood": ["dramatic", "moody", "cinematic"]},
+ "inferred": {"movements": ["Post-Impressionist poster art"]},
+ "era_look": "1890s theatre bill",
+ "distinctive": "A muted olive-and-brown palette with one strong diagonal gives it a cinematic, almost film-still tension.",
+ "confidence": {"observed": 0.85, "inferred": 0.7},
+ "alt_text": "Theatre poster in olive and brown tones: a woman in a white dress stands at left while a dark caped figure leaps diagonally behind her; text reads 'Théâtre Antoine, La Gitane de Richepin'.",
+ "brief_core": "A muted, earthy palette with one dramatic diagonal action and a calm figure in the foreground, like a still from a film"
+}
+}

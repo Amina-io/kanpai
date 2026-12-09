@@ -1,0 +1,194 @@
+{
+ "loc-ea98124048": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco",
+   "Cubist"
+  ],
+  "observed": {
+   "typography": [
+    "italic outlined caps for title on a placard",
+    "outlined Deco caps for the organiser"
+   ],
+   "composition": "A geometric figure built from black blocks and striped legs carries a placard with the title; blue sky top, stripes below; organiser band across the bottom.",
+   "texture": [
+    "flat inks",
+    "dry-brush accents"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "sandwich-board figure",
+    "stripes"
+   ],
+   "hierarchy": "Figure and placard title, organiser band.",
+   "mood": [
+    "witty",
+    "jaunty",
+    "graphic"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Cubism-influenced Deco"
+   ]
+  },
+  "era_look": "1936 poster exhibition",
+  "distinctive": "A blocky striding figure literally carrying the event name: a flyer that advertises itself.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.8
+  },
+  "alt_text": "Silkscreen poster: a blocky geometric figure in black with striped legs strides across, carrying a placard reading 'Exhibition of Posters', against blue sky, above an outlined-letter organiser band.",
+  "brief_core": "A blocky geometric figure striding across the page carrying your event name on a placard"
+ },
+ "loc-ebb0aee4bd": {
+  "event_category": "festival",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "thin Deco caps stacked on a tilted white panel",
+    "curved caps for activities along a boat shape"
+   ],
+   "composition": "A guitarist in an orange coat sits in a curving gondola-like boat on blue water; a tilted white sheet carries the details; Venetian arches top right.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "gondola curve",
+    "guitarist",
+    "arches",
+    "waves"
+   ],
+   "hierarchy": "Title, location, date and time, activities curving along the boat.",
+   "mood": [
+    "romantic",
+    "summery",
+    "musical"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 lakeside carnival",
+  "distinctive": "The words 'music, dancing, singing' curve along the boat's hull: type and image move together.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1936 silkscreen poster: a guitarist in an orange coat in a curving gondola on blue water, Venetian arches top right, details on a tilted white panel, and 'music, dancing, singing' curving along the boat.",
+  "brief_core": "Run your activity words along the curve of the main shape (boat, bar, record) and stack the details on a tilted white panel"
+ },
+ "europeana-c26c4f60f8": {
+  "event_category": "party",
+  "aesthetics": [
+   "Hand-painted",
+   "Naive",
+   "Folk border"
+  ],
+  "observed": {
+   "typography": [
+    "condensed hand-lettered header",
+    "tiny handwritten text following the curves of the hoops"
+   ],
+   "composition": "A big curvy figure in a green dress twirls hula hoops while a small man hangs inside one; a border of oak leaves and acorns frames it; red and white stripes at top.",
+   "texture": [
+    "gouache",
+    "ink"
+   ],
+   "technique": [
+    "hand-painted original"
+   ],
+   "density": "dense",
+   "motifs": [
+    "hula hoops",
+    "acorn border",
+    "stripes"
+   ],
+   "hierarchy": "Header, image, text winding along hoops.",
+   "mood": [
+    "cheeky",
+    "carnivalesque",
+    "absurd"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Swiss carnival (Fasnacht) badge art"
+   ]
+  },
+  "era_look": "mid-century carnival design",
+  "distinctive": "The small print literally follows the hoops round the figure: playful, hand-made, carnival-ready.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.55
+  },
+  "alt_text": "Hand-painted carnival design: a curvy figure in a green dress twirling red and blue hula hoops with a small man inside one, framed by an oak-leaf border and red and white stripes, with tiny handwritten text winding along the hoops.",
+  "brief_core": "One big cheeky character spinning hoops (or streamers, or lassos), with all the small print hand-written along the curves, inside a folk border"
+ },
+ "europeana-c58aad1a10": {
+  "event_category": "festival",
+  "aesthetics": [
+   "Mid-century",
+   "Nocturne",
+   "Two-colour"
+  ],
+  "observed": {
+   "typography": [
+    "wide geometric caps in pale teal",
+    "Greek lettering"
+   ],
+   "composition": "A moonlit ancient theatre and ruins in deep blue and teal, with stars and a small cloud; title bands at the bottom.",
+   "texture": [
+    "flat screen colour",
+    "dry-brush highlights"
+   ],
+   "technique": [
+    "screen print or lithography",
+    "two-colour plus white"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "ruins",
+    "amphitheatre",
+    "stars"
+   ],
+   "hierarchy": "Night scene, then title, programme and dates.",
+   "mood": [
+    "nocturnal",
+    "calm",
+    "grand"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1950s Greek poster design"
+   ]
+  },
+  "era_look": "1955 summer festival",
+  "distinctive": "A whole poster in two blues and white: moonlight, stars and a venue silhouette.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.6
+  },
+  "alt_text": "1955 festival poster in deep blue and teal: a moonlit ancient theatre and ruins under stars, with Greek lettering for the Athens Festival, music and drama, 24 August to 2 October 1955.",
+  "brief_core": "Paint your venue at night in two blues and white (moonlight, stars, silhouettes) and set the title in wide pale geometric capitals underneath",
+  "note": "Scan carries a provider watermark (elia.org.gr); post-1950 artwork, so check rights scope."
+ }
+}

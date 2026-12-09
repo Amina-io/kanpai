@@ -1,0 +1,194 @@
+{
+ "loc-9300e816f6": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco",
+   "Typographic"
+  ],
+  "observed": {
+   "typography": [
+    "tall condensed Deco caps tilted at an angle",
+    "venue lines stacked on a slant"
+   ],
+   "composition": "A tilted white card on pale blue is encircled by a single thick hand-drawn line that loops round and drops down into the lecture schedule, ending with a black dot.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "two-colour plus white"
+   ],
+   "density": "sparse",
+   "motifs": [
+    "looping line",
+    "tilted card",
+    "dot"
+   ],
+   "hierarchy": "Venue, title, dates, then lectures.",
+   "mood": [
+    "airy",
+    "graceful",
+    "witty"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 library art exhibition",
+  "distinctive": "One continuous line draws you from title to schedule: pure flow on a tilted card.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.8
+  },
+  "alt_text": "1936 silkscreen poster on pale blue: a tilted white card with condensed Deco lettering 'Art Exhibition', encircled by a single thick looping line that runs down to the lecture dates and ends in a dot.",
+  "brief_core": "A tilted white card on a pale colour, and one continuous hand-drawn line that loops round the title and leads the eye down to the schedule"
+ },
+ "loc-959a48a91e": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Typographic",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "stencil slab caps with notched ends",
+    "thin-thick Deco display reversed out of black",
+    "small wide caps in coloured bars"
+   ],
+   "composition": "A black block in the centre with stacked type lines and cyan and ochre bars; heavy slab words above and below; white margins.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "stacked bars",
+    "notched slab type"
+   ],
+   "hierarchy": "'Exhibition', venue, dates and hours, project, 'Oil paintings'.",
+   "mood": [
+    "orderly",
+    "strong",
+    "architectural"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 gallery exhibition",
+  "distinctive": "No image, just a block of typography that looks like an Art Deco building facade.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.8
+  },
+  "alt_text": "Typographic silkscreen poster: a central black block holding stacked Deco lettering and cyan and ochre bars for gallery, dates and hours, framed by heavy notched slab words 'Exhibition' and 'Oil paintings'.",
+  "brief_core": "No image: stack your info as a black typographic facade with thin coloured bars between lines, capped top and bottom by one heavy notched slab word"
+ },
+ "loc-99b55037f1": {
+  "event_category": "dance",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Showcard"
+  ],
+  "observed": {
+   "typography": [
+    "bouncy rounded display with swashes for the company name",
+    "geometric caps for 'Modern dance'",
+    "brushy red 'NOW!'",
+    "price and venue in a reversed blue box"
+   ],
+   "composition": "A dancer in a red dress with a blue skirt lining swirls top left; company name stacked to the right; title and 'NOW!' centred; price and venue box at the bottom.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "three-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "dancer",
+    "wavy rule"
+   ],
+   "hierarchy": "Dancer and company, show, urgency, price and venue.",
+   "mood": [
+    "lively",
+    "urgent",
+    "friendly"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1937 dance concert",
+  "distinctive": "Red, white and blue with a big brushy 'NOW!': simple flyer hierarchy that converts.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.8
+  },
+  "alt_text": "Silkscreen poster: a dancer in a swirling red dress at top left, a company name in bouncy blue lettering, 'Concert of Modern Dance' and a brushy red 'NOW!', with price and venue in a blue box.",
+  "brief_core": "Red, white and blue, one swirling dancer, and a big brushy 'NOW!' or 'TONIGHT!' between the title and a reversed price-and-venue box"
+ },
+ "loc-a0d00fdba5": {
+  "event_category": "theatre",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco",
+   "Machine age"
+  ],
+  "observed": {
+   "typography": [
+    "condensed caps set on a curve, stacking diagonally",
+    "script 'A new'",
+    "condensed caps for the venue"
+   ],
+   "composition": "A giant pink cog sits half off the left; three repeated chorus figures stand at right; title curves around the cog's edge; navy ground.",
+   "texture": [
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "cog",
+    "repeated chorus figures"
+   ],
+   "hierarchy": "Presenter, title, tagline, credits, venue.",
+   "mood": [
+    "mechanical",
+    "rhythmic",
+    "showy"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Machine Age Art Deco"
+   ]
+  },
+  "era_look": "1936 musical revue",
+  "distinctive": "A giant cog and three identical chorus figures: repetition as rhythm.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.8
+  },
+  "alt_text": "1936 silkscreen poster on navy: a large pink cog at left, curved condensed lettering 'Machine Age', and three identical chorus figures in pale blue at right above the theatre name.",
+  "brief_core": "One giant machine part (cog, record, speaker cone) half off the page, a row of identical repeated figures for rhythm, and the title curving round its edge",
+  "note": "Check the chorus figures' depiction before publishing; they may be period caricatures."
+ }
+}

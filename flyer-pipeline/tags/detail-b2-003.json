@@ -1,0 +1,46 @@
+{
+"europeana-0ab60e084d": {
+ "event_category": "dinner",
+ "aesthetics": ["Photographic", "Y2K print", "Duotone"],
+ "observed": {"typography": ["oversized italic serif title bleeding off both edges", "large italic year", "small serif body copy with underlined labels (when, where, dress, doors, price, menu)"], "composition": "A blurred, red-tinted photo of a dancing couple fills the sheet; the title is cropped by the edges; practical info sits in two small blocks at the bottom.", "texture": ["red duotone photograph", "motion blur", "horizontal banding"], "technique": ["duotone photo", "desktop layout", "offset or laser print"], "density": "balanced", "motifs": ["dancing couple", "motion blur", "cropped headline"], "hierarchy": "Mood photo and cropped title, then the year, then a friendly paragraph and a labelled info block with a three-course menu and price tiers.", "mood": ["romantic", "warm", "elegant"]},
+ "inferred": {"movements": ["early-2000s photographic event posters"]},
+ "era_look": "2002 school spring ball",
+ "distinctive": "A modern dinner-and-dance flyer: one moody duotone photo, a title cropped off the edges, and a labelled info block that even lists the three-course menu.",
+ "confidence": {"observed": 0.9, "inferred": 0.6},
+ "alt_text": "Red duotone poster of a blurred couple dancing, with a large italic serif title cropped at the edges, the year 2002, and small text giving date, venue, dress code, door times, prices and a three-course menu.",
+ "brief_core": "One moody duotone photo of people dancing, an oversized italic serif title cropped off both edges, and a crisp labelled block (when, where, dress, menu, price) set small at the bottom"
+},
+"europeana-0b36992c31": {
+ "event_category": "concert",
+ "aesthetics": ["Hand-lettered", "Brush script"],
+ "observed": {"typography": ["fast brush script in white", "event title picked out in copper/orange", "date and time highlighted in orange"], "composition": "Lines of brushed lettering fill the upper two-thirds of a navy sheet; a row of painted candles runs across the bottom.", "texture": ["paint on navy paper", "dry-brush edges"], "technique": ["hand lettering", "hand-painted original"], "density": "balanced", "motifs": ["row of candles", "flames"], "hierarchy": "Day, date and time first, then venue, then the event name in orange, then performers and conductor.", "mood": ["cosy", "candlelit", "intimate"]},
+ "inferred": {"movements": ["1990s hand-made community poster"]},
+ "era_look": "1995 community concert",
+ "distinctive": "Quick, confident white brush lettering on navy, and one row of painted candles that sets the mood instantly.",
+ "confidence": {"observed": 0.9, "inferred": 0.55},
+ "alt_text": "Navy poster with white hand-brushed lettering announcing a candle-day concert at Kuressaare castle on 2 February at 19.30, with the title in orange and a row of painted candles along the bottom.",
+ "brief_core": "Fast white brush lettering on a deep navy sheet, the key words picked out in one warm metallic colour, and a single row of candles (or glasses, or lanterns) along the bottom"
+},
+"europeana-0b5f05e3e3": {
+ "event_category": "exhibition",
+ "aesthetics": ["Art Nouveau", "Ornamental"],
+ "observed": {"typography": ["outlined geometric capitals in ochre and green", "tight centred stacked lines of varying sizes"], "composition": "A meadow illustration in a framed window at the top; a long block of centred type below; a border of plants and small animals around everything.", "texture": ["lithographic stipple", "muted naturals"], "technique": ["colour lithography"], "density": "dense", "motifs": ["butterflies", "flowers", "frogs", "snails", "border frieze"], "hierarchy": "Exhibition title, place and dates, then the theme in largest letters at the bottom, then organisers.", "mood": ["curious", "earthy", "orderly"]},
+ "inferred": {"movements": ["Dutch Nieuwe Kunst (Art Nouveau)"]},
+ "era_look": "1910 Dutch exhibition poster",
+ "distinctive": "A border full of tiny creatures makes the frame itself part of the content.",
+ "confidence": {"observed": 0.9, "inferred": 0.75},
+ "alt_text": "1910 poster for a biological exhibition in The Hague: a meadow scene with butterflies at top, stacked ochre and green capitals below, framed by a border of plants, frogs and snails.",
+ "brief_core": "Build a border out of tiny drawn things from your theme (herbs, records, books, critters) and stack outlined capitals inside it like a museum label"
+},
+"europeana-0ed8c0edad": {
+ "event_category": "festival",
+ "aesthetics": ["Mid-century", "Painterly portrait"],
+ "observed": {"typography": ["condensed serif title in pale tone", "widely spaced small capitals below"], "composition": "A smiling face with a flower crown and windblown hair emerges from a soft blue field; the title sits low.", "texture": ["painted gradients", "soft airbrush"], "technique": ["painted illustration", "offset print"], "density": "sparse", "motifs": ["flower crown", "windblown hair", "badge"], "hierarchy": "Portrait first; title and years as a quiet footer.", "mood": ["joyful", "youthful", "sunny"]},
+ "inferred": {"movements": ["Soviet-era socialist realist poster painting"]},
+ "era_look": "1950s youth festival",
+ "distinctive": "One radiant face fading into sky blue, with the text kept small and calm.",
+ "confidence": {"observed": 0.85, "inferred": 0.75},
+ "alt_text": "Poster of a smiling young woman with a flower crown and windblown blonde hair fading into a soft blue background, with Cyrillic text for the first youth festival of the Estonian SSR, 1956-1957.",
+ "brief_core": "One joyful painted face fading into an open colour field, with the event name small and spaced at the bottom: warmth over information"
+}
+}

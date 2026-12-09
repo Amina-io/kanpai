@@ -1,0 +1,189 @@
+{
+ "europeana-bcf61eb425": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Op art",
+   "Geometric"
+  ],
+  "observed": {
+   "typography": [
+    "huge grey geometric caps overlapping the image",
+    "small blue caps"
+   ],
+   "composition": "A solid blue diamond and a concentric grey-white diamond with a magenta rectangle at its centre sit on a field of scratchy white lines on blue; title letters overlap at top and bottom.",
+   "texture": [
+    "scratched lines",
+    "flat colour"
+   ],
+   "technique": [
+    "screen print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "diamonds",
+    "concentric shapes"
+   ],
+   "hierarchy": "Title, shapes, info.",
+   "mood": [
+    "bold",
+    "electric",
+    "modern"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1960s op art"
+   ]
+  },
+  "era_look": "1965 applied-art exhibition",
+  "distinctive": "Two diamonds, one solid and one concentric, with a single magenta accent: very current.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.55
+  },
+  "alt_text": "Exhibition poster: a solid blue diamond and a concentric grey and white diamond with a magenta rectangle at its centre, over scratchy white lines on blue, with large grey geometric title letters.",
+  "brief_core": "Two big diamonds (one solid, one concentric) on a scratchy blue field, a single hot-magenta accent, and the title in huge grey geometric caps overlapping the edges",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-c6781870ab": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Typographic",
+   "Heraldic",
+   "Tour poster"
+  ],
+  "observed": {
+   "typography": [
+    "condensed serif with tildes between words",
+    "bold grotesk tour table with ruled leaders"
+   ],
+   "composition": "Navy panel with three gold crowns and trilingual titles; below it a grey panel with a table of cities and dates joined by leader lines.",
+   "texture": [
+    "flat colour"
+   ],
+   "technique": [
+    "offset print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "crowns",
+    "tour table"
+   ],
+   "hierarchy": "Titles, emblem, cities and dates.",
+   "mood": [
+    "formal",
+    "clear",
+    "proud"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1990s exhibition poster"
+   ]
+  },
+  "era_look": "1990s touring exhibition",
+  "distinctive": "A clean tour-date table: city, leader line, dates, the format of every band tour poster.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.5
+  },
+  "alt_text": "Touring exhibition poster: three gold crowns on navy between trilingual titles, and a grey panel listing five cities with date ranges joined by ruled leader lines.",
+  "brief_core": "For a tour or series: one emblem on a dark panel, then a city / leader line / dates table in bold grotesk",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-d12dd12483": {
+  "event_category": "festival",
+  "aesthetics": [
+   "2000s festival poster",
+   "Photographic"
+  ],
+  "observed": {
+   "typography": [
+    "condensed bold caps for title",
+    "wide-spaced thin caps for presenter",
+    "bold rounded sans for headliners"
+   ],
+   "composition": "Landscape; a cut-out black and white saxophonist on a red-orange field at left; headliners for two nights centred; the full programme and sponsors on a black footer band.",
+   "texture": [
+    "photo cut-out",
+    "flat colour"
+   ],
+   "technique": [
+    "digital layout",
+    "offset print"
+   ],
+   "density": "dense",
+   "motifs": [
+    "saxophone",
+    "logo row"
+   ],
+   "hierarchy": "Festival title, presenter and dates, nightly headliners with times and prices, full programme, sponsors.",
+   "mood": [
+    "energetic",
+    "professional"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "2000s festival design"
+   ]
+  },
+  "era_look": "2006 jazz festival",
+  "distinctive": "Headliner nights given big type, everything else on a black footer band: a clear festival hierarchy.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "Landscape 2006 jazz festival poster: a black and white cut-out of a saxophonist on a red-orange field, headliners for 19 and 20 April with times and prices, and the full programme and sponsors on a black band.",
+  "brief_core": "Two headline nights in big type, one cut-out performer photo on a hot colour, everything else on a black footer band with sponsors",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. Very recent (2006): confirm rights scope."
+ },
+ "europeana-d219f277cf": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Mid-century",
+   "Folk-modern"
+  ],
+  "observed": {
+   "typography": [
+    "spaced navy caps header",
+    "tall condensed white display",
+    "navy Cyrillic display"
+   ],
+   "composition": "Mint field; a central olive panel with black half-circles and a white stylised plant column topped and footed by birds; type stacked above and below.",
+   "texture": [
+    "flat colour"
+   ],
+   "technique": [
+    "screen print",
+    "four-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "plant column",
+    "birds",
+    "half-circles"
+   ],
+   "hierarchy": "Header, title, emblem, Cyrillic, info.",
+   "mood": [
+    "calm",
+    "fresh",
+    "crafted"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Baltic mid-century modernism"
+   ]
+  },
+  "era_look": "1960s applied-art exhibition",
+  "distinctive": "Mint, olive and black with a white folk plant: a soft, modern palette.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "Mint exhibition poster: a central olive panel with black half-circles and a white stylised plant topped and footed by birds, with spaced navy and white capitals above and Cyrillic below.",
+  "brief_core": "Mint, olive and black with one white folk-style plant column between half-circles, and tall condensed caps above and below",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ }
+}

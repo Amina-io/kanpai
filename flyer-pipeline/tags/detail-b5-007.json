@@ -1,0 +1,194 @@
+{
+ "europeana-64a8dadf18": {
+  "event_category": "party",
+  "aesthetics": [
+   "1980s disco",
+   "Typographic"
+  ],
+  "observed": {
+   "typography": [
+    "condensed caps headline with double exclamation",
+    "brush script logo in red",
+    "mixed serif and condensed lines"
+   ],
+   "composition": "Ochre sheet; small cartoon characters in beret in all four corners; centred stack of a two-night programme.",
+   "texture": [
+    "two-colour offset"
+   ],
+   "technique": [
+    "offset print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "corner mascots",
+    "exclamation marks"
+   ],
+   "hierarchy": "Theme slogan, club, Friday's event, Saturday's event, closing feast.",
+   "mood": [
+    "rowdy",
+    "jokey",
+    "local"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s Spanish club flyer"
+   ]
+  },
+  "era_look": "late-1980s disco theme weekend",
+  "distinctive": "A two-night weekend programme in one stack, with a corner mascot repeated four times.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.55
+  },
+  "alt_text": "Ochre disco poster with a cartoon character in a beret in each corner: 'Ponte la boina, fiesta del paleto!' at top, a red script club logo, and a Friday and Saturday programme including a sausage feast and a stew.",
+  "brief_core": "A two-night weekend in one centred stack, a little mascot in each corner, and double exclamation marks for the food",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. The theme pokes fun at country people."
+ },
+ "europeana-6ca374ac77": {
+  "event_category": "party",
+  "aesthetics": [
+   "Typographic",
+   "Letterpress-style",
+   "Wood type"
+  ],
+  "observed": {
+   "typography": [
+    "tall condensed wood-type caps with flared serifs",
+    "bold grotesk caps",
+    "heavy condensed closing line"
+   ],
+   "composition": "White sheet, black type only, centred: big name at top, day and time, 'presents its first fashion show' huge, venue in quotes.",
+   "texture": [
+    "one-colour offset"
+   ],
+   "technique": [
+    "offset print",
+    "one-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "none"
+   ],
+   "hierarchy": "Host, when, what, where, prizes.",
+   "mood": [
+    "bold",
+    "straightforward",
+    "exciting"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Spanish poster-printer tradition"
+   ]
+  },
+  "era_look": "1983 fashion show at a disco-pub",
+  "distinctive": "Pure wood-type-style shouting in black on white: the printer's-shop look people now pay for.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.6
+  },
+  "alt_text": "Black-on-white type-only poster: 'Selecciones Silvia' in tall condensed letters, 'Saturday 19 March at twelve noon presents its first fashion show' and the disco-pub venue name, ending 'Big prizes, we're expecting you'.",
+  "brief_core": "Black on white only, tall condensed wood-type caps for the big lines, bold grotesk for the rest, centred: the printer's-shop poster",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-75db3ddbf5": {
+  "event_category": "club night",
+  "aesthetics": [
+   "1980s disco",
+   "Pen-and-ink",
+   "Surreal"
+  ],
+  "observed": {
+   "typography": [
+    "hand-drawn slanted display for venue",
+    "script 'Disco-Pub'",
+    "geometric collage letters for the club name"
+   ],
+   "composition": "A hatched pen drawing: a long tube passes through two cubes and melts into a drip, holding a cartoon dog with a heart; the club name in geometric letters at the bottom; opening date in italic.",
+   "texture": [
+    "pen hatching",
+    "engraving-like lines"
+   ],
+   "technique": [
+    "pen illustration",
+    "offset print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "cubes",
+    "melting tube",
+    "cartoon dog",
+    "heart"
+   ],
+   "hierarchy": "Town, 'Disco-Pub', drawing, club name, opening date and time.",
+   "mood": [
+    "surreal",
+    "playful"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s Spanish club flyer"
+   ]
+  },
+  "era_look": "1984 disco-pub opening",
+  "distinctive": "A surreal hatched drawing for an opening night.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.55
+  },
+  "alt_text": "Black-and-white disco-pub opening poster with a hatched pen drawing of a tube passing through two cubes and melting into a drip, a cartoon dog holding a heart, and the club name in geometric letters, with the opening date 23 March at 8pm.",
+  "brief_core": "A surreal hatched pen drawing (melting shapes, floating cubes) and the club name built from geometric letter pieces",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. The drawing includes a well-known cartoon dog character owned by a third party (trademark and copyright): do not publish or reuse that element."
+ },
+ "europeana-7750fa8521": {
+  "event_category": "launch party",
+  "aesthetics": [
+   "Photographic",
+   "Monochrome",
+   "Calligraphic"
+  ],
+  "observed": {
+   "typography": [
+    "small serif and script for the album title",
+    "hand-brushed caps for the artist name",
+    "grotesk caps for date and venue"
+   ],
+   "composition": "Black sheet; a framed black-and-white photo of draped fabric forming bird-like shapes; artist name in brushed white caps below; details centred.",
+   "texture": [
+    "soft photo greys",
+    "matte black"
+   ],
+   "technique": [
+    "photography",
+    "offset print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "draped fabric",
+    "frame"
+   ],
+   "hierarchy": "Album launch, image, composer, date and time, venue.",
+   "mood": [
+    "elegant",
+    "quiet",
+    "poetic"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s concert poster"
+   ]
+  },
+  "era_look": "1988 album launch concert",
+  "distinctive": "One soft monochrome photo in a white keyline on black, and a hand-brushed name: a quiet, classy launch.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.5
+  },
+  "alt_text": "Black 1988 poster for an album launch: a framed black-and-white photograph of draped fabric shaped like birds, the composer's name in hand-brushed white capitals, and the date, time and auditorium.",
+  "brief_core": "For a launch or listening party: one soft monochrome photo in a thin white keyline on black, the artist's name hand-brushed, details centred below",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "europeana-044abdc96c": {
+  "event_category": "party",
+  "aesthetics": [
+   "1980s disco",
+   "Pen illustration",
+   "Triptych"
+  ],
+  "observed": {
+   "typography": [
+    "brush script club logo with exclamation mark",
+    "huge bold sans band name in orange",
+    "serif 'FIESTA' and the word 'DIAS' stacked vertically",
+    "italic orange dates"
+   ],
+   "composition": "Landscape triptych: two framed pen-drawn desert panels (pink hills, a Joshua tree, scribbled sky) flank a central white column of type.",
+   "texture": [
+    "pen line",
+    "flat pink fill",
+    "white paper"
+   ],
+   "technique": [
+    "offset print",
+    "pen illustration"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "desert",
+    "Joshua tree",
+    "framed panels"
+   ],
+   "hierarchy": "Club logo, the act being celebrated, 'Fiesta', vertical 'días', dates.",
+   "mood": [
+    "dreamy",
+    "fan-made",
+    "sunny"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s Spanish club flyer"
+   ]
+  },
+  "era_look": "1989 disco theme night",
+  "distinctive": "A theme night built around a band, laid out as a triptych: scene, title column, scene.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.6
+  },
+  "alt_text": "Landscape 1989 disco poster: two pen-drawn desert panels with pink hills and a Joshua tree flank a central column reading 'U2 Fiesta' with 'días' stacked vertically and '23 y 24', with a brush-script club logo at top left.",
+  "brief_core": "Lay a themed night out as a triptych: two drawn scene panels either side of a central column with the act's name huge, then the dates",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan. The poster references a band's name and imagery associated with its album: trademark caution."
+ },
+ "europeana-06ea1d0aa8": {
+  "event_category": "party",
+  "aesthetics": [
+   "1980s disco",
+   "Acid colour",
+   "Showcard"
+  ],
+  "observed": {
+   "typography": [
+    "condensed green display set on a rising diagonal",
+    "red brush script club logo repeated",
+    "bold grotesk for the night's activities"
+   ],
+   "composition": "Acid-yellow sheet: diagonal title across the top, a framed pen illustration of a flamenco couple at lower left, a blue date bar, and logistics stacked right; logo repeated three times along the bottom.",
+   "texture": [
+    "flat offset colour",
+    "pen illustration"
+   ],
+   "technique": [
+    "offset print",
+    "four-colour"
+   ],
+   "density": "dense",
+   "motifs": [
+    "flamenco dancers",
+    "castanets",
+    "repeated logo"
+   ],
+   "hierarchy": "Event name, venue, dates in a blue bar, what you'll do (dance sevillanas from midnight, eat fried fish), repeated logo.",
+   "mood": [
+    "loud",
+    "festive",
+    "local"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s Spanish club flyer"
+   ]
+  },
+  "era_look": "1989 disco feria night",
+  "distinctive": "Acid yellow, a diagonal headline and a repeated script logo footer: tells you exactly what the night is (dance, eat, from midnight).",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.6
+  },
+  "alt_text": "Acid-yellow 1989 disco poster: green diagonal title 'Feria de Abril Sevilla', red script club logo, a pen drawing of a flamenco couple, a blue date bar, 'from 12 midnight dance sevillanas and eat pescaditos', and the logo repeated along the bottom.",
+  "brief_core": "Acid-yellow sheet, diagonal headline, one drawn dance couple in a frame, a coloured date bar, a plain-language 'what happens' list, and your logo repeated three times along the bottom",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-1723051292": {
+  "event_category": "club night",
+  "aesthetics": [
+   "1980s disco",
+   "Pastel",
+   "Pen illustration"
+  ],
+  "observed": {
+   "typography": [
+    "big lowercase script club name on a wavy music-staff ribbon",
+    "bold sans 'SÁBADOS Y FESTIVOS' stacked vertically down the right"
+   ],
+   "composition": "A pink music-staff ribbon carries the club name across the top; below, pastel pink tower blocks, two cartoon dancers on a giant record, spotlight beams, speakers and cocktail glasses.",
+   "texture": [
+    "pen line",
+    "flat pastel pink and grey-green"
+   ],
+   "technique": [
+    "offset print",
+    "two-colour plus black"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "vinyl record",
+    "spotlights",
+    "speaker",
+    "cocktail glasses",
+    "city blocks"
+   ],
+   "hierarchy": "Club name, location, opening days running vertically.",
+   "mood": [
+    "playful",
+    "retro",
+    "nightlife"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "1980s Spanish club flyer",
+    "Memphis-era pastel"
+   ]
+  },
+  "era_look": "1988 disco opening-nights poster",
+  "distinctive": "A permanent 'we're open Saturdays and holidays' club poster: the record-as-dancefloor drawing plus vertical opening days.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.55
+  },
+  "alt_text": "Pastel 1988 disco poster: the club name in script on a pink music-staff ribbon, pink tower blocks, cartoon dancers on a giant vinyl record under spotlight beams with a speaker and cocktail glasses, and 'Sábados y festivos' running vertically down the right.",
+  "brief_core": "For a residency: dancers on a giant vinyl record under spotlight beams, pastel city blocks behind, the club name on a music-staff ribbon, and the regular nights running vertically down one side",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ },
+ "europeana-191e63e34d": {
+  "event_category": "concert",
+  "aesthetics": [
+   "Contemporary vector",
+   "Shadow play"
+  ],
+  "observed": {
+   "typography": [
+    "oversized lowercase serif-ish 'jazz' in white with drop shadow",
+    "small italic 'festival' and city"
+   ],
+   "composition": "Saturated red field; a grand piano bottom right holds a whisky glass and a fedora, a vintage microphone stands left, and the shadow of a trumpeter is cast on the red wall; venues and dates in a darker band at the bottom.",
+   "texture": [
+    "smooth vector gradients",
+    "cast shadow"
+   ],
+   "technique": [
+    "digital illustration",
+    "offset print"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "grand piano",
+    "microphone",
+    "fedora",
+    "whisky glass",
+    "cast shadow"
+   ],
+   "hierarchy": "Festival name, still-life scene, venues and dates.",
+   "mood": [
+    "smoky",
+    "late-night",
+    "classy"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "2000s festival illustration"
+   ]
+  },
+  "era_look": "2002 jazz festival",
+  "distinctive": "The musician is only a shadow on the wall, while the props (hat, glass, mic) tell the story.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.55
+  },
+  "alt_text": "Red 2002 jazz festival poster: a black grand piano with a whisky glass and a fedora on it, a vintage microphone, and the cast shadow of a trumpet player on the red wall, with 'jazz' in large white lowercase and venues and dates along the bottom.",
+  "brief_core": "Show the performer only as a shadow on a saturated wall, and let three props (instrument, glass, hat) tell the story; big lowercase title, venues and dates in a dark footer band",
+  "note": "Post-1950 design marked CC0 by the holding institution: confirm the licence covers the designer's artwork, not just the scan."
+ }
+}

@@ -1,0 +1,7 @@
+.venv/
+.cache/
+originals/
+work/
+logs/
+__pycache__/
+manifest.tmp

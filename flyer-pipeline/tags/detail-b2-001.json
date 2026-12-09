@@ -1,0 +1,46 @@
+{
+"europeana-14a37ffd71": {
+ "event_category": "disco",
+ "aesthetics": ["Photocopy / DIY", "Typographic", "1990s rave"],
+ "observed": {"typography": ["huge condensed slab-serif title", "patterned micro-text fill behind the title", "mixed novelty display faces in one line", "cursive script for the subtitle"], "composition": "Two stacked framed panels: a heavy title block on top, a band and act listing in the lower panel, joined by a dashed line.", "texture": ["photocopier grey", "repeated micro-text pattern", "flat black and grey"], "technique": ["photocopy", "desktop publishing", "clip-art icons"], "density": "dense", "motifs": ["row of clock faces", "cartoon bomb", "dashed cut line", "diagonal corner flash"], "hierarchy": "Date and event name dominate, then the year, then the lineup and the start time.", "mood": ["cheeky", "DIY", "loud"]},
+ "inferred": {"movements": ["1990s school-disco DIY", "early desktop-publishing collage"]},
+ "era_look": "mid-1990s photocopied disco flyer",
+ "distinctive": "It mixes every font on the computer on purpose: a repeating micro-text pattern behind a giant title, clocks counting down to start time.",
+ "confidence": {"observed": 0.85, "inferred": 0.6},
+ "alt_text": "Grey photocopied poster with a huge black condensed title 'DiscoMats 1995' over a micro-text pattern, a row of clock faces, mixed-font band names, and a start time of 18:00.",
+ "brief_core": "Go full photocopier: a giant condensed title over a repeating micro-text pattern, a row of little clocks counting down to doors, and the lineup set in deliberately mismatched fonts"
+},
+"europeana-23ff0de9a4": {
+ "event_category": "party",
+ "aesthetics": ["Hand-painted", "Mid-century"],
+ "observed": {"typography": ["blocky outlined capitals for initials and 'BAL'", "loose orange brush script across them", "hand-painted date numerals"], "composition": "A sweeping white staircase curves from lower left to upper right; a small couple descends it; type stacks on the left.", "texture": ["gouache on grey board", "visible brushstrokes", "worn corners"], "technique": ["hand-painted original", "gouache"], "density": "balanced", "motifs": ["grand staircase", "couple in evening dress", "script over block letters"], "hierarchy": "Ball name in heavy capitals with a script overlay, then date at the bottom.", "mood": ["glamorous", "celebratory", "nostalgic"]},
+ "inferred": {"movements": ["1940s student-ball posters", "Hollywood glamour illustration"]},
+ "era_look": "late 1940s Swedish student ball",
+ "distinctive": "Heavy block capitals with a looping script laid right over them, plus a staircase that literally leads you into the party.",
+ "confidence": {"observed": 0.85, "inferred": 0.6},
+ "alt_text": "Hand-painted poster on grey board: a sweeping white staircase with a couple in evening wear descending, black block letters 'D.G.F. Bal' overlaid with orange script 'Abiturient', and the date '24-4-48'.",
+ "brief_core": "Stack heavy block capitals and throw a looping hand-painted script straight across them, with one dramatic architectural sweep (a staircase, an arch) leading guests into the night"
+},
+"europeana-3370400524": {
+ "event_category": "party",
+ "aesthetics": ["Hand-painted", "Art Deco"],
+ "observed": {"typography": ["angular hand-drawn display letters scattered and tilted", "stencil-like condensed date line"], "composition": "A red lattice with streamers fills the top; paper lanterns hang down both sides; a dancing couple sits lower left beside the date.", "texture": ["watercolour washes", "ink line", "cream paper"], "technique": ["hand-painted original", "watercolour and ink"], "density": "balanced", "motifs": ["paper lanterns", "lattice bunting", "dancing couple", "balloon", "yellow moon"], "hierarchy": "Big tilted 'BAL', then the day and time in stencil type.", "mood": ["festive", "whimsical", "warm"]},
+ "inferred": {"movements": ["1930s Art Deco illustration", "Swedish student-party poster tradition"]},
+ "era_look": "1930s student party",
+ "distinctive": "Lanterns and lattice turn the whole sheet into the party's decorations; the letters themselves dance.",
+ "confidence": {"observed": 0.85, "inferred": 0.55},
+ "alt_text": "Hand-painted party poster with red lattice and streamers along the top, hanging paper lanterns, a large tilted black 'BAL', a couple dancing with a balloon, and the date in stencil lettering.",
+ "brief_core": "Paint the decorations as the layout: lanterns, string lights or bunting framing the page, tilted dancing letters for the event name, and the time in tidy stencil type"
+},
+"europeana-419e1cab30": {
+ "event_category": "performance",
+ "aesthetics": ["Chromolithograph", "Chinese opera print"],
+ "observed": {"typography": ["single line of red Chinese characters across the top"], "composition": "Two costumed opera performers in the foreground of a misty landscape, with two attendants behind; the title runs across the top margin.", "texture": ["soft airbrushed gradients", "detailed embroidery patterns"], "technique": ["offset or chromolithographic print", "painted illustration"], "density": "balanced", "motifs": ["opera costumes", "folding fan", "embroidered robes", "willow and mountains"], "hierarchy": "Image dominates; the title line is small and centred at the top.", "mood": ["romantic", "serene", "ornate"]},
+ "inferred": {"movements": ["Chinese opera and New Year print tradition", "mid-century Shanghai poster painting"]},
+ "era_look": "mid-20th-century Chinese print",
+ "distinctive": "Lavish costume detail against a soft painted landscape, with a single quiet line of title type.",
+ "confidence": {"observed": 0.8, "inferred": 0.5},
+ "alt_text": "Colour print of two Chinese opera performers in embroidered pink and blue robes and ornate headdresses in a landscape, one holding a fan, with a line of red Chinese characters at the top.",
+ "brief_core": "Let costume do the talking: richly patterned outfits rendered in soft painted colour against a misty backdrop, with one short, centred line of title text"
+}
+}

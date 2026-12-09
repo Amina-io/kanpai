@@ -1,0 +1,191 @@
+{
+ "europeana-3e80d11439": {
+  "event_category": "dance",
+  "aesthetics": [
+   "Hand-painted",
+   "Calligraphic",
+   "Minimal"
+  ],
+  "observed": {
+   "typography": [
+    "ornate script monogram at top",
+    "lowercase brush script for the event word",
+    "small handwritten venue, date and time line"
+   ],
+   "composition": "A single painted dancing couple centred on a flat vermilion sheet; monogram above, one word and one info line below; thin white rules top and bottom.",
+   "texture": [
+    "gouache on red paper",
+    "white highlights"
+   ],
+   "technique": [
+    "hand-painted original"
+   ],
+   "density": "sparse",
+   "motifs": [
+    "dancing couple",
+    "swirling white gown"
+   ],
+   "hierarchy": "Couple first, then the single word 'bal', then place, date and time.",
+   "mood": [
+    "romantic",
+    "elegant",
+    "warm"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Swedish student-ball poster tradition"
+   ]
+  },
+  "era_look": "1939 student ball",
+  "distinctive": "Almost nothing on it: one painted couple, one word, one line of logistics on a saturated red. Pure confidence.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.5
+  },
+  "alt_text": "Hand-painted poster on vermilion red: a couple waltzing, the woman in a swirling white gown, with an ornate monogram above and the word 'bal' and a handwritten venue, date and time below.",
+  "brief_core": "One painted couple mid-spin on a single saturated colour, one word for the event, one handwritten line of logistics: nothing else"
+ },
+ "europeana-bfcc15730d": {
+  "event_category": "dance",
+  "aesthetics": [
+   "Blackletter",
+   "Hand-lettered",
+   "Line illustration"
+  ],
+  "observed": {
+   "typography": [
+    "condensed hand-drawn blackletter for every line",
+    "numerals set as stacked fractions"
+   ],
+   "composition": "Left-aligned stack of blackletter lines on white; a line-drawn dancing couple in black and red outline overlaps the right edge of the text.",
+   "texture": [
+    "ink on white paper"
+   ],
+   "technique": [
+    "hand lettering",
+    "pen illustration"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "dancing couple",
+    "red outline accent"
+   ],
+   "hierarchy": "Event name and date, welcome drinks time, dance hours, ticket info and member/non-member prices, sign-off.",
+   "mood": [
+    "festive",
+    "graphic",
+    "slightly gothic"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Swedish student-ball poster tradition",
+    "blackletter revival"
+   ]
+  },
+  "era_look": "1989 autumn ball",
+  "distinctive": "Gothic blackletter used for a fun party, with a light-touch line drawing and one red outline doing all the colour work.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.5
+  },
+  "alt_text": "Black-and-white poster for an autumn ball, 1989, hand-lettered in condensed blackletter listing welcome time, dancing 21.00 to 01.00, ticket sales and member prices, beside a line drawing of a dancing couple with the woman outlined in red.",
+  "brief_core": "Hand-letter the whole run-of-show in condensed blackletter on white, and let one line-drawn couple with a single red outline dance across the text"
+ },
+ "europeana-d75fde0260": {
+  "event_category": "concert",
+  "aesthetics": [
+   "Polish poster school",
+   "Photographic surrealism"
+  ],
+  "observed": {
+   "typography": [
+    "loose hand-lettered gold capitals and script, top left",
+    "bilingual info lines"
+   ],
+   "composition": "Landscape: a photographed brass trumpet merges with a gold heart cut-out on a deep black field; text tucked into the top-left corner.",
+   "texture": [
+    "metallic gold photo-collage",
+    "flat black"
+   ],
+   "technique": [
+    "photomontage",
+    "offset print"
+   ],
+   "density": "sparse",
+   "motifs": [
+    "trumpet",
+    "heart"
+   ],
+   "hierarchy": "Image first; title and festival details small in the corner.",
+   "mood": [
+    "soulful",
+    "luxurious",
+    "witty"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Polish School of Posters"
+   ]
+  },
+  "era_look": "1975 jazz festival",
+  "distinctive": "Two objects fused into one symbol (instrument plus heart) in metallic gold on black: a whole festival in one image.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.8
+  },
+  "alt_text": "Landscape jazz festival poster: a golden trumpet fused with a golden heart on a black background, with hand-lettered 'Jazz Jamboree '75' and festival dates in the top-left corner.",
+  "brief_core": "Fuse two objects into one symbol (your instrument plus a heart, a glass plus a moon) in metallic gold on pure black, and tuck the hand-lettered details into one corner",
+  "note": "Post-1950 design: check whether the provider's open licence covers the artwork itself or only the scan."
+ },
+ "loc-043f515176": {
+  "event_category": "theatre",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "condensed slab title arched over the image",
+    "outlined slab capitals for venue",
+    "small typewriter-like credit line"
+   ],
+   "composition": "A stylised horse head built from flat maroon and black arcs, with a flower-trimmed hat in its mouth, fills the right; title arcs across the top; venue stacked bottom left.",
+   "texture": [
+    "flat silkscreen ink on cream"
+   ],
+   "technique": [
+    "screen print",
+    "three-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "horse head",
+    "hat with flowers",
+    "arcs"
+   ],
+   "hierarchy": "Arched title, image, venue and address.",
+   "mood": [
+    "absurd",
+    "playful",
+    "graphic"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project poster style",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 New York theatre",
+  "distinctive": "A ridiculous title illustrated literally with confident flat geometry: funny and stylish at once.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1936 silkscreen poster: a geometric maroon and black horse head holding a flowered hat, under the arched title 'Horse Eats Hat', with the theatre name in outlined slab capitals.",
+  "brief_core": "Illustrate your event name literally (however absurd) with flat geometric shapes in three inks, and arc the title over the top"
+ }
+}

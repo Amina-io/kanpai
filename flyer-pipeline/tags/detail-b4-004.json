@@ -1,0 +1,199 @@
+{
+ "loc-3b9866474b": {
+  "event_category": "concert",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Typographic",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "rounded geometric caps in cream reversed out of black bars",
+    "widely spaced 'FREE'"
+   ],
+   "composition": "A stepped black block with piano keys rising up its middle like a tower, with a white guitar shape behind; text sits in black bars reversed out in cream.",
+   "texture": [
+    "flat ink on cream"
+   ],
+   "technique": [
+    "screen print",
+    "two-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "piano keys",
+    "guitar outline",
+    "stepped blocks"
+   ],
+   "hierarchy": "Presenter, title, dates and time, venue and address, 'Free to the public'.",
+   "mood": [
+    "cool",
+    "jazzy",
+    "architectural"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 community concert",
+  "distinctive": "Two colours, piano keys stacked like a skyscraper, and all type reversed out of black bars like a club marquee.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.85
+  },
+  "alt_text": "1936 two-colour poster: piano keys rise like a tower inside a stepped black block with a white guitar outline, and cream rounded capitals in black bars give dates, venue and 'Free to the public'.",
+  "brief_core": "Stack piano keys (or turntables, or speakers) into a black architectural block and reverse every line of text out of black bars in cream"
+ },
+ "loc-3bbc374596": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Collage",
+   "Torn paper",
+   "WPA silkscreen"
+  ],
+  "observed": {
+   "typography": [
+    "stencil slab caps in white on an orange band",
+    "brush script on a blue band",
+    "condensed caps for dates and venue"
+   ],
+   "composition": "Torn-edged bands of orange and blue cross a black ground; a greyscale sculpted head at the top; dates and venue below, with a dashed rule.",
+   "texture": [
+    "torn paper edges",
+    "rough black"
+   ],
+   "technique": [
+    "screen print",
+    "collage effect"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "torn bands",
+    "sculpted head"
+   ],
+   "hierarchy": "Name, tagline, dates, venue.",
+   "mood": [
+    "artful",
+    "punchy",
+    "raw"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "modernist collage"
+   ]
+  },
+  "era_look": "1939 art exhibition",
+  "distinctive": "Rough torn bands of colour on black carry the type: it feels like a gig poster 50 years early.",
+  "confidence": {
+   "observed": 0.85,
+   "inferred": 0.7
+  },
+  "alt_text": "Poster with torn-edged orange and blue bands on a black ground: 'Picasso' in white stencil capitals, '40 years of his art' in script, dates and 'The Art Institute of Chicago', with a sculpted head at the top.",
+  "brief_core": "Tear bands of paper in two bright colours, lay them across black, and stencil the name in white on the first band and a script tagline on the second",
+  "note": "The poster reproduces an image of an artwork by Picasso. The WPA poster is public domain but that embedded artwork may not be: check before publishing."
+ },
+ "loc-48cc3e1143": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA silkscreen",
+   "Still life",
+   "Mid-century"
+  ],
+  "observed": {
+   "typography": [
+    "heavy slab caps for 'EXHIBITION'",
+    "condensed caps for artist names",
+    "venue set vertically up the left edge"
+   ],
+   "composition": "A blob-shaped vignette of a glass with brushes and a flower on a wood-grain table against a blue sky, edged in black; slab title and names below.",
+   "texture": [
+    "flat inks",
+    "drawn wood grain"
+   ],
+   "technique": [
+    "screen print",
+    "five-colour"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "jar of brushes",
+    "flower",
+    "wood grain",
+    "clouds"
+   ],
+   "hierarchy": "Dates over the image, then 'Exhibition', then names; venue up the side.",
+   "mood": [
+    "calm",
+    "crafted",
+    "sunny"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "mid-century modern"
+   ]
+  },
+  "era_look": "1939 gallery exhibition",
+  "distinctive": "A cosy studio still life in a blob-shaped window, with the venue running vertically like a book spine.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.8
+  },
+  "alt_text": "1939 silkscreen exhibition poster: a blob-shaped vignette of a glass of brushes and a yellow flower on a wooden table under a blue sky, with a heavy slab 'Exhibition', three artists' names, and the gallery address running up the left edge.",
+  "brief_core": "A cosy still life of your tools in a blob-shaped window, a heavy slab headline below, and the venue running vertically up the edge like a book spine"
+ },
+ "loc-51cb585d64": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "Cut-paper",
+   "WPA silkscreen",
+   "Naive"
+  ],
+  "observed": {
+   "typography": [
+    "condensed caps cut out of white strips on black, jaunty baseline"
+   ],
+   "composition": "An orange rectangle on white; a black hand reaches up to a sun burst over a white blob scattered with dots; the title is in torn strips across the top.",
+   "texture": [
+    "cut-paper edges",
+    "flat inks"
+   ],
+   "technique": [
+    "screen print",
+    "two-colour plus white"
+   ],
+   "density": "sparse",
+   "motifs": [
+    "reaching hand",
+    "sun",
+    "dots"
+   ],
+   "hierarchy": "Title, then image.",
+   "mood": [
+    "playful",
+    "hopeful",
+    "hand-made"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Matisse-like cut-outs"
+   ]
+  },
+  "era_look": "1936 children's art show",
+  "distinctive": "Looks like scissors and paper: two colours, a hand reaching for the sun, and a bouncing cut-letter title.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "Silkscreen poster in orange, black and white: a black cut-paper hand reaches toward a spiky sun over a dotted white blob, with 'Exhibition Art by Children' in jaunty cut-out letters.",
+  "brief_core": "Make it look cut with scissors: one bright rectangle, a black cut-paper hand reaching for a symbol of your night, and a bouncing cut-letter title"
+ }
+}
