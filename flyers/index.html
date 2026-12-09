@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flyer Archive · Kanpai</title>
+<meta name="description" content="A free archive of human-made flyers for parties, raves, dinners, salons and gatherings, with visual DNA, colour palettes and creative prompts to make something new.">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="canonical" href="https://kanpai.events/flyers/">
+<meta property="og:site_name" content="Kanpai">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kanpai.events/flyers/">
+<meta property="og:title" content="Flyer Archive · Kanpai">
+<meta property="og:description" content="A free archive of human-made flyers for parties, raves, dinners, salons and gatherings, with visual DNA, colour palettes and creative prompts to make something new.">
+<meta property="og:image" content="https://kanpai.events/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kanpaievents">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/kanpai.css">
+<link rel="stylesheet" href="../flyers/flyers.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Flyer Archive · Kanpai", "url": "https://kanpai.events/flyers/", "description": "A free archive of human-made flyers for parties, raves, dinners, salons and gatherings, with visual DNA, colour palettes and creative prompts to make something new.", "isPartOf": {"@type": "WebSite", "name": "Kanpai", "url": "https://kanpai.events/"}, "mainEntity": {"@type": "ItemList", "numberOfItems": 0, "itemListElement": []}}</script>
+</head>
+<body class="fa">
+
+<header class="fa-nav">
+  <a class="fa-logo" href="/" aria-label="Kanpai home"><img src="../brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" width="118" height="26"></a>
+  <a class="fa-mark" href="../flyers/">Flyer Archive</a>
+  <nav aria-label="Archive">
+    <a href="../flyers/#builder">Prompt builder</a>
+    <a href="../flyers/#submit">Submit a flyer</a>
+    <a href="/host/" data-track="host_click" data-track-where="nav">Host with Kanpai</a>
+  </nav>
+</header>
+<main id="main">
+<section class="fa-hero">
+  <h1><span class="fa-h-big">Flyer Archive</span><span class="fa-h-sub">Human-made graphics for <em>parties, dinners, salons</em> and late nights.</span></h1>
+  <p class="fa-lede">Browse the collection, read each flyer's visual DNA, and turn what you love into an original brief for your next gathering.</p>
+  <p class="fa-count">Opening soon · first works in review · Dec 2026</p>
+</section>
+
+<section class="fa-tools" aria-label="Search and filter">
+  <label class="fa-search"><span class="vh">Search the archive</span><input id="fa-q" type="search" placeholder="Search: chrome, supper club, riso, jazz…" autocomplete="off"></label>
+  <div class="fa-selects">
+    <label><span class="vh">Aesthetic</span><select id="fa-aes"><option value="">Any aesthetic</option></select></label>
+    <label><span class="vh">Event type</span><select id="fa-cat"><option value="">Any event</option></select></label>
+    <label><span class="vh">Era</span><select id="fa-era"><option value="">Any era</option></select></label>
+    <button type="button" class="fa-reset" id="fa-reset">Reset</button>
+  </div>
+  <div class="fa-colours" role="group" aria-label="Filter by colour"></div>
+  <p class="fa-status" id="fa-status" aria-live="polite"></p>
+</section>
+
+<section class="fa-grid" id="fa-grid" aria-label="Flyers">
+<p class="fa-empty">The first works are being reviewed. Check back soon, or <a href="#submit">submit a flyer</a>.</p>
+</section>
+
+<section class="fa-builder" id="builder" aria-labelledby="b-h">
+  <div class="fa-b-head">
+    <h2 id="b-h">Prompt builder</h2>
+    <p>Pick up to three flyers with <b>+ Brief</b>. We blend their typography, palette, texture and mood into an original brief: a prompt for an image model, or a brief for a human designer. It runs in your browser, with no sign-up and no AI calls.</p>
+  </div>
+  <div class="fa-tray" id="fa-tray" aria-live="polite"><p class="fa-tray-empty">No flyers picked yet. Use <b>+ Brief</b> on any flyer above.</p></div>
+  <form class="fa-bform" id="fa-bform">
+    <label>Event type<select name="event"><option>party</option><option>rave</option><option>club night</option><option>disco</option><option>dinner</option><option>supper club</option><option>salon</option><option>book club</option><option>exhibition opening</option><option>concert</option><option>experimental music</option><option>dance</option><option>festival</option><option>community gathering</option><option>performance</option></select></label>
+    <label>Mood<select name="mood"><option value="">From picked flyers</option><option>euphoric</option><option>intimate</option><option>mysterious</option><option>playful</option><option>elegant</option><option>rebellious</option><option>warm</option><option>cerebral</option><option>nostalgic</option><option>futurist</option><option>raw</option><option>dreamy</option></select></label>
+    <label>Typography<select name="typography"><option value="">From picked flyers</option><option>condensed grotesk, very large</option><option>hand-lettered display</option><option>elegant serif with italics</option><option>geometric sans, wide tracking</option><option>stencil or slab display</option><option>mixed type specimens, collage-like</option><option>monospace and small caps, archival</option><option>bubbly or inflated display</option></select></label>
+    <label>Palette<select name="palette"><option value="">From picked flyers</option><option value="mono">One colour + paper</option><option value="duo">Two-colour</option><option value="bright">Saturated brights</option><option value="muted">Muted, sun-faded</option></select></label>
+    <label>Texture<select name="texture"><option value="">From picked flyers</option><option>flat silkscreen colour</option><option>risograph grain and misregistration</option><option>photocopy toner and halftone</option><option>lithographic crayon texture</option><option>clean digital vector</option><option>paper fibre and fold marks</option><option>glossy chrome and gradients</option><option>cut-paper collage</option></select></label>
+    <label>Format<select name="format"><option value="ig_post">Instagram post</option><option value="ig_story">Story / reel cover</option><option value="a3_poster">A3 poster</option><option value="a5_flyer">A5 handbill</option><option value="square">Square</option><option value="invite">Invitation card</option></select></label>
+    <label class="wide">Your event details (optional)<input name="text" placeholder="e.g. Night Garden · Sat 14 March · 9pm · Mission, SF · RSVP link"></label>
+  </form>
+  <div class="fa-out">
+    <div class="fa-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-mode="image">Image prompt</button><button type="button" role="tab" aria-selected="false" data-mode="brief">Designer brief</button></div>
+    <textarea id="fa-prompt" rows="9" readonly aria-label="Generated prompt"></textarea>
+    <div class="fa-out-actions"><button class="btn primary" type="button" id="fa-copy">Copy prompt</button><span id="fa-copied" role="status"></span></div>
+  </div>
+  <details class="fa-guide"><summary>How to use your prompt</summary>
+    <ol>
+      <li><b>ChatGPT Images or Midjourney:</b> paste the image prompt, generate a few variations, then regenerate with your real text. Image models still misspell, so check every word or add the final type yourself.</li>
+      <li><b>Claude:</b> paste the prompt and ask for an SVG or HTML poster you can edit, or ask it to tighten the copy hierarchy.</li>
+      <li><b>A human designer:</b> switch to "Designer brief", send it with your event details, budget and deadline, and credit them on the final piece.</li>
+      <li>Treat references as principles, not templates. Never copy another artist's poster, logo or illustration.</li>
+    </ol>
+  </details>
+</section>
+
+<section class="fa-forms" id="submit">
+  <div class="fa-form-card">
+    <h2>Submit a flyer</h2>
+    <p>Designed something for a party, dinner, salon or night out? Send it in. We only publish work with the designer's permission, and we always credit you.</p>
+    <form class="fa-form" data-form="flyer_submission">
+      <input type="hidden" name="source" value="flyer-archive"><input type="hidden" name="type" value="flyer_submission">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Link to the flyer (Instagram, Drive, portfolio)<input name="flyer_link" type="url" required placeholder="https://"></label>
+      <label>Designer / studio and event<input name="designer_event" placeholder="Designer, event name, city, year"></label>
+      <label class="chk"><input type="checkbox" name="rights_confirm" required> I made this flyer or have the designer's permission to submit it.</label>
+      <label class="chk"><input type="checkbox" name="removal_request"> This is a removal or correction request.</label>
+      <button class="btn primary" type="submit">Send</button>
+      <p class="fa-form-msg" role="status"></p>
+    </form>
+  </div>
+  <div class="fa-form-card fa-news">
+    <h2>New drops</h2>
+    <p>A short note when new flyers and prompt packs land. No spam.</p>
+    <form class="fa-form" data-form="newsletter_signup">
+      <input type="hidden" name="source" value="flyer-archive"><input type="hidden" name="type" value="newsletter">
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <button class="btn outline" type="submit">Subscribe</button>
+      <p class="fa-form-msg" role="status"></p>
+    </form>
+    <a class="fa-host" href="/host/" data-track="host_click" data-track-where="archive">Hosting something? Kanpai connects gatherings with sponsors →</a>
+  </div>
+</section>
+</main>
+<footer class="fa-foot">
+  <p>The Flyer Archive is a free, ungated collection of human-made graphics for gatherings, kept by <a href="/">Kanpai</a>. Every work is credited and published only with a public-domain status, an open licence or the creator's permission. <a href="../flyers/#submit">Submit a flyer or request a removal</a>.</p>
+  <p class="fa-foot-l"><a href="/">kanpai.events</a> · <a href="/host/" data-track="host_click" data-track-where="footer">Host with Kanpai</a> · <a href="https://www.instagram.com/kanpaievents/" rel="noopener" target="_blank">Instagram</a></p>
+</footer>
+<script>window.KANPAI_FORM="https://formspree.io/f/xppzqvgv";</script>
+<script src="flyers.js" defer></script>
+</body>
+</html>

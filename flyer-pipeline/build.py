@@ -329,7 +329,7 @@ def index_page(recs, preview):
 <section class="fa-hero">
   <h1><span class="fa-h-big">Flyer Archive</span><span class="fa-h-sub">Human-made graphics for <em>parties, dinners, salons</em> and late nights.</span></h1>
   <p class="fa-lede">Browse the collection, read each flyer's visual DNA, and turn what you love into an original brief for your next gathering.</p>
-  <p class="fa-count">{len(recs)} works · from {e(", ".join(sources) or "—")} · updated {date.today():%b %Y}</p>
+  <p class="fa-count">{f'{len(recs)} works · from {e(", ".join(sources))} · updated {date.today():%b %Y}' if recs else f'Opening soon · first works in review · {date.today():%b %Y}'}</p>
 </section>
 
 <section class="fa-tools" aria-label="Search and filter">
