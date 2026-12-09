@@ -28,7 +28,7 @@ import imagehash
 import numpy as np
 from PIL import Image, ImageOps
 
-from common import (ORIGINALS, WORK, fetch, load_manifest, log, new_record, normalise_license,
+from common import (PUBLISHABLE_RIGHTS, ORIGINALS, WORK, fetch, load_manifest, log, new_record, normalise_license,
                     now, record_id, save_manifest)
 
 Image.MAX_IMAGE_PIXELS = 400_000_000
@@ -183,6 +183,7 @@ def import_dir(m: dict, folder: Path, source_name: str, sidecar: Path | None) ->
             credit_line=sm.get("credit_line"),
             rights_evidence={"kind": "local import sidecar", "statement": sm.get("permission_ref") or "No permission reference supplied."},
             download_permitted=True, discovery_query=f"local:{folder}",
+            private_review=rights not in PUBLISHABLE_RIGHTS,
         )
         m["records"][rid] = rec
         try:

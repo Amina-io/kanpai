@@ -421,7 +421,78 @@ def rave_preservation(m: dict, limit: int = 60) -> int:
     return added
 
 
+# ------------------------------------------------------------ Are.na (private reference, rights unknown)
+# Public channels read through the documented Are.na API (robots.txt allows it).
+# Images re-shared on Are.na carry NO reuse licence: records are rights="unknown",
+# private_review=True. They can appear in the local preview but can never pass the
+# publish gate until a human records a publishable rights basis (e.g. creator permission).
+ARENA_CHANNELS = [  # (slug, category hint, max images, newest first)
+    ("party-flyer", "party", 80), ("flyer-t0uxbgydwai", None, 80), ("the-flyer-to-end-all-flyers", None, 120),
+    ("deep-flyer-archive", None, 80), ("every-good-room-flyer", "club night", 80), ("poster-flyer-pd9hbtu9sp0", None, 100),
+    ("posters-flyer-layout", None, 60), ("flyer-design-archive-weojch2hbgi", None, 60), ("flyer-design-inspo", None, 46),
+    ("flyer-design-vot4s83czwu", None, 61), ("great-event-invites-flyers", "party", 44), ("archive-club-flyers", "club night", 60),
+    ("scene-flyers", "club night", 80), ("yall-don-t-fw-event-posters-like-i-do", None, 100), ("collection-event-posters", None, 60),
+    ("event-flyers-qvbetoqlhz4", None, 57), ("flyer-poster-inspo", None, 74), ("experimental-poster-inspo", None, 61),
+    ("poster-inspo-fhewwn6hbuu", None, 60), ("good-gig-posters", "concert", 75), ("gigs-posters-dj-house", "club night", 33),
+    ("gig-posters-dj-house", "club night", 33), ("dante-s-hifi-flyers", "club night", 80), ("expander-club-night-brainstorming", "club night", 80),
+    ("supper-club-7hadx70qtmc", "dinner", 63), ("supper-club-koki8dyssz8", "dinner", 60), ("the-art-of-supper-club", "dinner", 75),
+    ("future-supper-club", "dinner", 60), ("book-club-kmo_mligijq", "book club", 60), ("design-book-club-a7wm5lx9mx4", "book club", 50),
+    ("typographic-posters", None, 60), ("exhibition-posters", "exhibition", 60), ("tu-jamon-zines-flyers-covers", None, 40),
+    ("gen-x-soft-club", None, 50), ("the-y2k-misremembered-graphics-of-future-past", None, 40), ("rave-posters-lheghzdt8gg", "rave", 60),
+]
+
+
+def arena(m: dict) -> int:
+    added = 0
+    for slug, cat, cap in ARENA_CHANNELS:
+        try:
+            info = fetch_json(f"https://api.are.na/v2/channels/{slug}/thumb")
+            length, title = info.get("length") or 0, info.get("title")
+            owner = (info.get("user") or {}).get("full_name")
+        except Exception as e:
+            log(f"arena channel failed {slug}: {e}", "discover"); continue
+        per = 100
+        page, n_ch = max(1, -(-length // per)), 0
+        while page >= 1 and n_ch < cap:        # walk backwards: newest blocks first
+            try:
+                d = fetch_json(f"https://api.are.na/v2/channels/{slug}/contents?per={per}&page={page}")
+            except Exception as e:
+                log(f"arena page failed {slug} p{page}: {e}", "discover"); break
+            for b in reversed(d.get("contents") or []):
+                if n_ch >= cap: break
+                if b.get("class") != "Image" or not b.get("image"): continue
+                img = b["image"]
+                url = (img.get("large") or img.get("original") or {}).get("url")
+                if not url: continue
+                src = b.get("source") or {}
+                rec = new_record(
+                    id=record_id("arena", str(b["id"])), source="Are.na",
+                    source_url=f"https://www.are.na/block/{b['id']}", image_url=url,
+                    title=(b.get("title") or None) if not str(b.get("title") or "").lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".gif")) else None,
+                    description_source=b.get("description") or None,
+                    rights="unknown", credit_line=None,
+                    rights_evidence={
+                        "kind": "none (re-shared reference image)",
+                        "statement": "Are.na blocks carry no reuse licence. Original designer and rights holder unknown unless traced.",
+                        "original_source": src.get("url"), "original_provider": ((src.get("provider") or {}).get("name")),
+                        "arena_channel": f"https://www.are.na/{(info.get('user') or {}).get('slug', '')}/{slug}",
+                        "arena_channel_title": title, "arena_channel_owner": owner,
+                        "added_to_arena": b.get("created_at"),
+                        "caveat": "PRIVATE REFERENCE ONLY. Downloaded at the owner's request for curation. Trace the designer and get permission (or a licence) before publishing.",
+                    },
+                    download_permitted=True, private_review=True,
+                    discovery_query=f"arena:{slug}", category_hint=cat,
+                )
+                if upsert(m, rec):
+                    added += 1; n_ch += 1
+            page -= 1
+        log(f"arena {slug} new={n_ch}", "discover")
+        save_manifest(m)
+    return added
+
+
 SOURCES = {
+    "arena": arena,
     "commons": commons, "aic": aic, "loc": loc, "europeana": europeana, "europeana_modern": europeana_modern,
     "ia": internet_archive, "rpp": rave_preservation,
 }

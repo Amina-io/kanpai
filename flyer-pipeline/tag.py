@@ -66,7 +66,7 @@ def sheets(mode: str, only_from: str | None = None) -> None:
             seen.update(json.loads(f.read_text()).keys())
         ids = [r["id"] for r in m.values() if r["stage"] == "collected" and r.get("triage") is None
                and r["id"] not in seen]
-        cols, rows, cell = 5, 4, 300
+        cols, rows, cell = 6, 5, 250
     else:
         # triage may still be only in tags/ (not yet imported); detail may already be written
         tri, done = {}, set()

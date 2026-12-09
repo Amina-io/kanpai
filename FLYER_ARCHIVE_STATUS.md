@@ -1,25 +1,25 @@
 # Flyer Archive: status
 
-_Generated 2026-12-09 16:34 by `flyer-pipeline/status.py` from `manifest.json`._
+_Generated 2026-12-09 17:20 by `flyer-pipeline/status.py` from `manifest.json`._
 
 ## Headline counts
 
 | Metric | Count |
 |---|---|
-| Candidates discovered | 1140 |
-| …with a licence that permits download | 1025 |
+| Candidates discovered | 3265 |
+| …with a licence that permits download | 3150 |
 | …link-only (no reuse licence, NC/ND, or robots-restricted) | 115 |
-| Images successfully collected (unique) | 765 |
-| Duplicates removed (exact + near) | 14 |
-| Downloads failed (logged, retryable) | 246 |
-| Images triaged by vision pass | 765 |
-| …passed triage (is a flyer/poster, quality ≥ 3) | 385 |
+| Images successfully collected (unique) | 2738 |
+| Duplicates removed (exact + near) | 51 |
+| Downloads failed (logged, retryable) | 361 |
+| Images triaged by vision pass | 2738 |
+| …passed triage (is a flyer/poster, quality ≥ 3) | 1944 |
 | Images fully categorised (visual DNA + prompt) | 126 |
 | Collected images with documented publishable rights (PD / CC0 / CC BY / CC BY-SA) | 765 |
 | Publication rights verified by a human | 0 |
 | Aesthetically approved by a human | 0 |
 | **Ready to publish (both gates passed)** | **0** |
-| Awaiting your review (categorised, rights documented, pending) | 126 |
+| Awaiting your review (categorised, rights documented, pending) | 125 |
 
 Nothing is published until a record has **both** curator approval and human-verified rights.
 "Rights documented" means the source states a public-domain status or open licence; you still confirm it in the curation UI.
@@ -28,6 +28,7 @@ Nothing is published until a record has **both** curator approval and human-veri
 
 | Source | Discovered | Download permitted | Collected | Passed triage |
 |---|---|---|---|---|
+| Are.na | 2125 | 2125 | 1973 | 1559 |
 | Europeana | 733 | 733 | 495 | 154 |
 | Library of Congress | 247 | 247 | 236 | 212 |
 | Internet Archive | 120 | 8 | 0 | 0 |
@@ -36,9 +37,9 @@ Nothing is published until a record has **both** curator approval and human-veri
 
 ## Download failures by type
 
+- ValueError: 164
 - RuntimeError: 92
 - HTTPError: 83
-- ValueError: 49
 - PermissionError: 12
 - UnidentifiedImageError: 10
 
@@ -49,6 +50,8 @@ Full list: `flyer-pipeline/logs/ingest.log`. Retry with `.venv/bin/python ingest
 - Batch 1: AIC + LoC WPA + Europeana classic discovery (647 candidates); collected 373 + earlier 48; 6 duplicates; 93 failures (403s, TLS errors, dead image hosts, too-small previews), all logged in logs/ingest.log.
 - Batch 2 (your feedback: modern, real events, club, party, book club, Asia): Europeana modern pass discovered 493 more (total 1,140). Collected 326, 6 duplicates, 139 failures (dead image hosts, 403s, favicon-only 'images'), all logged.
 - Vision: 765 images triaged; 126 have full Visual DNA. New this round: 1980s-2010s Spanish disco and club flyers (theme nights, costume balls, opening nights, a 2010s DJ line-up), 2000s jazz festivals, and mid-century Baltic exhibition posters. Asia pass: mostly Chinese propaganda posters, which aren't event flyers, so they were screened out.
+- Batch 3 (your direction: modern, stylish, great on screens; you verify rights later): Are.na API pass over 36 public design/flyer channels (robots allows; Pinterest and Cosmos not crawled because their robots/terms forbid it). 1,973 images collected, 37 duplicates, 115 failed. All 1,973 screened by eye: 1,196 rated 4-5 as strong modern flyers. Every Are.na record is a PRIVATE REFERENCE with rights=unknown and stays unpublishable until you record a rights basis in the review UI.
+- Restructure: gallery now leads with the newest Are.na work. Older archive trimmed (pre-1960 kept only if rated 5 and not French; 1960+ kept at 4+). Condensed taxonomy: 7 aesthetics (Y2K & Chrome, Vibey Gradient, Bold Type, Euro Minimal, Hand-drawn & DIY, Retro Pop, Vintage), 6 event types (Club & Rave, Parties & Celebrations, Food & Drink, Art & Talks, Live Music, Markets & Pop-ups), 4 eras (Now, Y2K, Retro, Vintage). Undated eras are judged by look and labelled that way. Preview shows 1,295 flyers.
 
 ## Sources researched
 

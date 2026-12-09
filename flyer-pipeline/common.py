@@ -42,6 +42,8 @@ HOST_DELAY = {
     "archive.org": 1.5,
     "api.artic.edu": 1.0,
     "www.artic.edu": 1.0,
+    "api.are.na": 1.0,
+    "images.are.na": 0.3,
 }
 DEFAULT_DELAY = 2.0
 _last: dict[str, float] = {}

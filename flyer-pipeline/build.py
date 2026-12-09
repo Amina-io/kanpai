@@ -20,6 +20,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from taxonomy import AESTHETICS, ERA_LABEL, ERAS, EVENT_ORDER, classify, short_title
 from common import (PUBLISHABLE_RIGHTS, REPO, RIGHTS_LABELS, ROOT, WORK, is_publishable,
                     load_manifest, slugify)
 
@@ -82,13 +83,16 @@ def prompt_fields(r) -> dict:
     v = r.get("visual") or {}
     o = v.get("observed") or {}
     pal = ", ".join(p["hex"] for p in (r.get("palette") or [])[:5])
+    rc = r.get("_recipe") or {}
+    note = (r.get("triage") or {}).get("note") or ""
+    note = note.split(":", 1)[1].strip() if ":" in note else note
     return {
-        "direction": r.get("brief_core") or v.get("distinctive") or "",
-        "typography": joinl(o.get("typography")),
+        "direction": r.get("brief_core") or v.get("distinctive") or (f"a {', '.join(r.get('_aesthetics') or [])} flyer: {note}" if note else ""),
+        "typography": joinl(o.get("typography")) or rc.get("typography", ""),
         "palette": pal,
-        "texture": joinl((o.get("texture") or []) + (o.get("technique") or [])),
-        "mood": joinl(o.get("mood")),
-        "layout": f"{o.get('density') or 'balanced'} density; {o.get('hierarchy') or ''}".strip("; "),
+        "texture": joinl((o.get("texture") or []) + (o.get("technique") or [])) or rc.get("texture", ""),
+        "mood": joinl(o.get("mood")) or rc.get("mood", ""),
+        "layout": f"{o.get('density') or 'balanced'} density; {o.get('hierarchy') or 'one dominant headline, details grouped and easy to scan'}".strip("; "),
     }
 
 
@@ -115,20 +119,54 @@ def attribution(r) -> str:
 
 
 # ------------------------------------------------------------------ selection
+def _tag_overlay() -> dict:
+    """Triage written to tags/ but not yet imported (e.g. while ingest holds the manifest)."""
+    tri = {}
+    for f in sorted((ROOT / "tags").glob("triage-*.json")):
+        for k, t in json.loads(f.read_text()).items():
+            tri[k] = {"is_flyer": t.get("is_flyer"), "quality": int(t.get("quality", 0)), "note": t.get("note"),
+                      "pass": bool(t.get("is_flyer")) and int(t.get("quality", 0)) >= 3}
+    return tri
+
+
+def gallery_ok(r) -> bool:
+    """Preview curation: modern references lead; the older archive is trimmed hard."""
+    t = r.get("triage") or {}
+    q = t.get("quality", 0)
+    if r.get("private_review"):
+        return bool(t.get("is_flyer")) and q >= 4
+    if not r.get("visual"):
+        return False
+    y = r.get("year") or 0
+    if y and y < 1960:  # keep only the very best pre-1960 work, and drop the 1890s French posters
+        return q >= 5 and "france" not in (r.get("country") or "").lower()
+    return q >= 4
+
+
 def select(m, preview: bool):
     out = []
+    tri = _tag_overlay() if preview else {}
     for r in m["records"].values():
         if r.get("duplicate_of") or r.get("stage") not in ("collected", "tagged"):
             continue
         if preview:
-            if r.get("curation") == "rejected" or r["rights"] not in PUBLISHABLE_RIGHTS:
+            if r.get("curation") == "rejected" or (r["rights"] not in PUBLISHABLE_RIGHTS and not r.get("private_review")):
                 continue
-            if not (r.get("triage") or {}).get("pass") or not r.get("visual"):
+            if not r.get("triage") and r["id"] in tri:
+                r["triage"] = tri[r["id"]]
+            if not gallery_ok(r):
                 continue
         elif not is_publishable(r):
             continue
         out.append(r)
-    out.sort(key=lambda r: (-(r.get("triage") or {}).get("quality", 0), r.get("year") or 9999, r["id"]))
+    for r in out:
+        c = classify(r)
+        r["_aesthetics"], r["_cat"], r["_recipe"] = c["aesthetics"], c["event"], c["recipe"]
+        r["_era"], r["_era_inferred"] = ERA_LABEL[c["era"]], c["era_inferred"]
+        r["title"] = short_title(r)
+    era_rank = {ERA_LABEL[x]: i for i, x in enumerate(ERAS)}
+    out.sort(key=lambda r: (era_rank[r["_era"]] > 1, -(r.get("triage") or {}).get("quality", 0),
+                            not r.get("private_review"), r["id"]))
     used = set()
     for i, r in enumerate(out, 1):
         s = slugify(r.get("title") or "flyer", 48) or "flyer"
@@ -139,10 +177,6 @@ def select(m, preview: bool):
             k += 1
         used.add(s)
         r["_slug"], r["_no"] = s, i
-        v = r.get("visual") or {}
-        r["_aesthetics"] = v.get("aesthetics") or []
-        r["_cat"] = r.get("event_category") or r.get("suggested_category") or None
-        r["_era"] = era(r)
         r["_colours"] = colour_families(r.get("palette"))
         r["_prompt"] = flyer_prompt(r)
         r["_alt"] = r.get("alt_text_human") or r.get("alt_text") or r.get("title") or "Flyer"
@@ -197,7 +231,8 @@ def preview_banner(preview):
     if not preview:
         return ""
     return ('<div class="fa-preview" role="note">Local preview · these candidates are rights-documented '
-            'but <b>not yet curator-approved or rights-verified</b>. Nothing here is published.</div>')
+            'or private references (Are.na, your own saves) with <b>unknown rights</b>, none curator-approved or rights-verified. '
+            'Nothing here is published.</div>')
 
 
 def footer(depth=1):
@@ -219,7 +254,7 @@ def img_tag(r, up, eager=False, sizes="(max-width: 600px) 50vw, (max-width: 1100
 
 def meta_line(r):
     bits = [f"No. {r['_no']:03d}"]
-    bits.append(str(r["year"]) if r.get("year") else "Undated")
+    bits.append(str(r["year"]) if r.get("year") else r["_era"].split(" (")[0])
     if r.get("country"):
         bits.append(r["country"])
     if r["_cat"]:
@@ -264,9 +299,12 @@ def counts(recs, key):
 
 def index_page(recs, preview):
     sources = sorted({r["source"] for r in recs})
-    eras = sorted(counts(recs, "_era"), key=lambda t: t[0])
-    if any(not r["_era"] for r in recs):
-        eras.append(("undated", sum(1 for r in recs if not r["_era"])))
+    era_rank = {ERA_LABEL[x]: i for i, x in enumerate(ERAS)}
+    eras = sorted(counts(recs, "_era"), key=lambda t: era_rank.get(t[0], 9))
+    ev_rank = {x: i for i, x in enumerate(EVENT_ORDER)}
+    events = sorted(counts(recs, "_cat"), key=lambda t: ev_rank.get(t[0], 9))
+    aes_rank = {x: i for i, x in enumerate(AESTHETICS)}
+    aes = sorted(counts(recs, "_aesthetics"), key=lambda t: aes_rank.get(t[0], 9))
     colour_chips = "".join(
         f'<button type="button" class="fa-sw" data-colour="{c}" aria-pressed="false" title="{c}"><i class="c-{c}"></i><span>{c}</span></button>'
         for c, _ in counts(recs, "_colours"))
@@ -295,10 +333,10 @@ def index_page(recs, preview):
 </section>
 
 <section class="fa-tools" aria-label="Search and filter">
-  <label class="fa-search"><span class="vh">Search the archive</span><input id="fa-q" type="search" placeholder="Search: cabaret, silkscreen, 1938, jazz…" autocomplete="off"></label>
+  <label class="fa-search"><span class="vh">Search the archive</span><input id="fa-q" type="search" placeholder="Search: chrome, supper club, riso, jazz…" autocomplete="off"></label>
   <div class="fa-selects">
-    <label><span class="vh">Aesthetic</span><select id="fa-aes">{options(counts(recs, "_aesthetics"), "Any aesthetic")}</select></label>
-    <label><span class="vh">Event type</span><select id="fa-cat">{options(counts(recs, "_cat"), "Any event")}</select></label>
+    <label><span class="vh">Aesthetic</span><select id="fa-aes">{options(aes, "Any aesthetic")}</select></label>
+    <label><span class="vh">Event type</span><select id="fa-cat">{options(events, "Any event")}</select></label>
     <label><span class="vh">Era</span><select id="fa-era">{options(eras, "Any era")}</select></label>
     <button type="button" class="fa-reset" id="fa-reset">Reset</button>
   </div>
@@ -418,6 +456,7 @@ def detail_page(r, recs, preview):
         ("Source", f'<a href="{e(r["source_url"])}" rel="noopener" target="_blank">{e(r["source"])} ↗</a>'),
         ("Rights", f'<a href="{e(lic_url)}" rel="noopener license" target="_blank">{e(lic)}</a>' if lic_url and lic_url.startswith("http") else e(lic)),
         ("Credit", e(r.get("credit_line"))),
+        ("Found via", f'<a href="{e((r.get("rights_evidence") or {}).get("original_source"))}" rel="noopener" target="_blank">original upload ↗</a>' if (r.get("rights_evidence") or {}).get("original_source") else ""),
     ])
     dna = dl([
         ("Typography", e(joinl(o.get("typography"), 6))), ("Composition", e(o.get("composition"))),
@@ -425,8 +464,16 @@ def detail_page(r, recs, preview):
         ("Technique", e(joinl(o.get("technique"), 6))), ("Density", e(o.get("density"))),
         ("Motifs", e(joinl(o.get("motifs"), 8))), ("Mood", e(joinl(o.get("mood"), 6))),
     ])
-    infl = dl([("Influences", e(joinl(inf.get("movements"), 6))), ("Reads as", e(v.get("era_look"))),
+    if not v:
+        note = (r.get("triage") or {}).get("note") or ""
+        rc = r.get("_recipe") or {}
+        dna = dl([("At a glance", e(note.split(":", 1)[1].strip() if ":" in note else note)),
+                  ("Type recipe", e(rc.get("typography"))), ("Texture recipe", e(rc.get("texture"))),
+                  ("Mood", e(rc.get("mood")))])
+    infl = dl([("Influences", e(joinl(inf.get("movements"), 6))),
+               ("Reads as", e(v.get("era_look") or (r["_era"] + (" · judged by look" if r.get("_era_inferred") else "")))),
                ("Aesthetic", e(", ".join(r["_aesthetics"])))])
+    orig = (r.get("rights_evidence") or {}).get("original_source")
     return f"""<!doctype html>
 <html lang="en">
 {head(f"{title} · Flyer Archive · Kanpai", desc, url, og_img=f"{BASE}/flyers/img/{r['_slug']}-og.jpg", noindex=preview, depth=2, jsonld=ld)}
