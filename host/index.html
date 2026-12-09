@@ -51,9 +51,8 @@ main{max-width:820px;margin:0 auto;padding:clamp(36px,6vw,72px) var(--pad) 80px}
 .promise span{font:500 13px/1 var(--sans);padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 form{display:flex;flex-direction:column;gap:18px}
 fieldset{margin:0;min-width:0;padding:clamp(22px,4vw,36px);border-radius:28px;display:flex;flex-direction:column;gap:20px}
-legend{float:left;width:100%;font:400 32px/1 var(--serif);padding:0;margin:0 0 4px;display:flex;align-items:center;gap:12px}
-legend::before{content:attr(data-n);font:600 11px/1 var(--sans);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ink);color:var(--porcelain)}
-legend+*{clear:both}
+.legend{font:400 32px/1 var(--serif);padding:0;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+.legend::before{content:attr(data-n);font:600 11px/1 var(--sans);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ink);color:var(--porcelain)}
 .f{display:flex;flex-direction:column;gap:8px;font:500 14px/1.35 var(--sans)}
 .f small,.group small,.hint{font:400 13px/1.45 var(--sans);color:var(--muted)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -93,18 +92,46 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#c77d8c;box-sh
 .prog{display:flex;align-items:center;gap:12px;font:500 13px/1 var(--sans);color:var(--muted)}
 .prog .track{width:96px;height:4px;border-radius:4px;background:rgba(35,35,35,.08);overflow:hidden}
 .prog .bar{display:block;height:100%;width:0;background:var(--ink);border-radius:inherit;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* cards rise in */
-.js fieldset.glass,.js .submit{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.js .seen{opacity:1!important;transform:none!important}
+/* one section at a time */
+.stage{scroll-margin-top:96px}
+.js .hstep:not(.on){display:none}
+.hstep.in-fwd{animation:inFwd .5s cubic-bezier(.2,.8,.2,1) both}
+.hstep.in-back{animation:inBack .5s cubic-bezier(.2,.8,.2,1) both}
+.hstep.out-fwd{animation:outFwd .26s cubic-bezier(.4,0,1,1) both}
+.hstep.out-back{animation:outBack .26s cubic-bezier(.4,0,1,1) both}
+@keyframes inFwd{from{opacity:0;transform:translateY(36px) scale(.985)}}
+@keyframes inBack{from{opacity:0;transform:translateY(-36px) scale(.985)}}
+@keyframes outFwd{to{opacity:0;transform:translateY(-36px) scale(.985)}}
+@keyframes outBack{to{opacity:0;transform:translateY(36px) scale(.985)}}
+.stepnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+.stepnav .err{flex:1 1 100%;order:3}
+.btn.back{background:rgba(255,255,255,.7);color:var(--ink);border-color:rgba(35,35,35,.14);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(35,35,35,.06)}
+.btn.back::after{display:none}
+.stepnav .spacer{flex:1}
+.keyhint{font:400 12px/1 var(--sans);color:var(--muted)}
+.keyhint kbd{font:500 11px/1 var(--sans);padding:3px 6px;border-radius:6px;border:1px solid rgba(35,35,35,.15);background:rgba(255,255,255,.7)}
+@media (pointer:coarse){.keyhint{display:none}}
+.review{padding:clamp(22px,4vw,36px);border-radius:28px;display:flex;flex-direction:column;gap:16px}
+.rtitle{font:400 32px/1 var(--serif);display:flex;align-items:center;gap:12px}
+.rn{font:600 12px/1 var(--sans);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:#B9D65A}
+.summary{display:flex;flex-direction:column;gap:10px}
+.sum{border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);padding:16px 18px}
+.sum header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:500 14px/1 var(--sans)}
+.sum header button{font:500 13px/1 var(--sans);background:none;border:0;padding:6px 2px;cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.sum header button:hover{color:var(--ink)}
+.sum dl{margin:0;display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:6px 16px;font:400 14px/1.45 var(--sans)}
+.sum dt{color:var(--muted)}
+.sum dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:620px){.sum dl{grid-template-columns:1fr;gap:2px}.sum dd{margin-bottom:8px}}
 /* soft light that follows the pointer across a card */
 .glass{position:relative;isolation:isolate}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.75),transparent 60%)}
 .glass:hover::before{opacity:1}
 fieldset.glass:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 70px -30px rgba(35,35,35,.34),0 0 0 1px rgba(35,35,35,.06)}
-/* step badge turns into a check when the section is done */
-legend::before{transition:background .3s,transform .3s}
-fieldset.complete legend::before{content:"✓";background:#B9D65A;color:var(--ink);transform:scale(1.08)}
+/* hstep badge turns into a check when the section is done */
+.legend::before{transition:background .3s,transform .3s}
+fieldset.complete .legend::before{content:"✓";background:#B9D65A;color:var(--ink);transform:scale(1.08)}
 /* chips: press + tick */
 .opts span{transition:background .15s,color .15s,transform .12s,padding .2s}
 .opts label:active span{transform:scale(.96)}
@@ -120,16 +147,16 @@ fieldset.complete legend::before{content:"✓";background:#B9D65A;color:var(--in
 @keyframes bloom{from{opacity:0;transform:scale(.4) rotate(-40deg)}}
 .done h1,.done p,.done .btn{animation:up .7s .15s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
-@media (prefers-reduced-motion:reduce){.js fieldset.glass,.js .submit{opacity:1;transform:none;transition:none}.done *,.opts *{animation:none!important}.btn::after{display:none}}
+@media (prefers-reduced-motion:reduce){.hstep{animation:none!important}.done *,.opts *{animation:none!important}.btn::after{display:none}}
 @media (max-width:620px){.prog .track{width:64px}}
 footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--sans);color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
-@media (max-width:620px){.two{grid-template-columns:1fr}legend{font-size:28px}}
+@media (max-width:620px){.two{grid-template-columns:1fr}.legend{font-size:28px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.88)}}
 </style>
 </head>
 <body>
 <div class="aura" aria-hidden="true"><i></i><i></i></div>
-<header class="nav"><div class="in glass"><a href="/" aria-label="Kanpai home"><img src="/brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="26"></a><span class="prog" aria-live="polite"><span class="track"><span class="bar"></span></span><span class="count">0 of 5</span></span></div></header>
+<header class="nav"><div class="in glass"><a href="/" aria-label="Kanpai home"><img src="/brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="26"></a><span class="prog" aria-live="polite"><span class="track"><span class="bar"></span></span><span class="count">Step 1 of 6</span></span></div></header>
 
 <main>
   <div id="form-wrap">
@@ -139,17 +166,17 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
       <div class="promise"><span>Private to vetted sponsors</span><span>You approve every sponsor</span><span>Guests choose what they share</span></div>
     </div>
 
-    <form id="host" novalidate>
-      <fieldset class="glass">
-        <legend data-n="1">You</legend>
+    <form id="host" class="stage" novalidate>
+      <fieldset class="glass hstep" aria-labelledby="sec-1">
+        <h2 class="legend" id="sec-1" data-n="1">You</h2>
         <div class="two">
           <label class="f">Your name<input name="name" autocomplete="name" required></label>
           <label class="f">Email<input name="email" type="email" autocomplete="email" required><small>Sponsors only see this after you agree to a match.</small></label>
         </div>
       </fieldset>
 
-      <fieldset class="glass">
-        <legend data-n="2">Your gathering</legend>
+      <fieldset class="glass hstep" aria-labelledby="sec-2">
+        <h2 class="legend" id="sec-2" data-n="2">Your gathering</h2>
         <label class="f">Event or community name<input name="community" required></label>
         <label class="f">What is it, in one or two sentences?<textarea name="description" required></textarea></label>
         <div class="group" data-req="event_type"><span class="lbl">Event type</span><div class="opts">
@@ -180,8 +207,8 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
         <label class="f">Next event date, if set<input name="next_event" type="date"></label>
       </fieldset>
 
-      <fieldset class="glass">
-        <legend data-n="3">The ask</legend>
+      <fieldset class="glass hstep" aria-labelledby="sec-3">
+        <h2 class="legend" id="sec-3" data-n="3">The ask</h2>
         <div class="group" data-req="needs"><span class="lbl">What do you need?</span><div class="opts">
           <label><input type="checkbox" name="needs" value="Cash"><span>Cash</span></label>
           <label><input type="checkbox" name="needs" value="Space"><span>Space</span></label>
@@ -216,26 +243,30 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
         <label class="f">Anything you won't do or won't accept?<textarea name="wont_accept"></textarea><small>Only Kanpai sees this.</small></label>
       </fieldset>
 
-      <fieldset class="glass">
-        <legend data-n="4">Show it</legend>
+      <fieldset class="glass hstep" aria-labelledby="sec-4">
+        <h2 class="legend" id="sec-4" data-n="4">Show it</h2>
         <label class="f">Link to 2–3 photos from past events<input name="photos" type="url" placeholder="https://"><small>A Google Drive or Dropbox folder, or an Instagram post.</small></label>
         <label class="f">No photos yet? Tell sponsors what the night will look like<textarea name="no_photos_note" placeholder="First event, a mood board, the venue, a flyer, who's co-hosting…"></textarea><small>New gatherings are welcome. A flyer, the venue's page or a few lines about the plan is plenty.</small></label>
         <label class="f">Links: Luma, Partiful, IG, X, site<input name="links"></label>
       </fieldset>
 
-      <fieldset class="glass">
-        <legend data-n="5">Permission</legend>
+      <fieldset class="glass hstep" aria-labelledby="sec-5">
+        <h2 class="legend" id="sec-5" data-n="5">Permission</h2>
         <label class="consent"><input type="checkbox" name="sponsor_ok" value="Yes" required><span>Yes, Kanpai can show my host page to vetted sponsors. I'll approve any sponsor before anything is agreed.</span></label>
         <label class="consent"><input type="checkbox" name="archive_ok" value="Yes"><span>Kanpai can feature my past flyers in the public flyer archive, with credit.</span></label>
         <label class="f">Flyer link (optional)<input name="flyers" type="url" placeholder="https://"></label>
       </fieldset>
 
-      <div class="submit glass">
-      <div class="foot">
-        <button class="btn" type="submit">Submit my host page</button>
+      <div class="glass hstep review" data-review>
+        <h2 class="rtitle"><span class="rn">✓</span>Check and send</h2>
+        <p class="hint">Here's what sponsors will see. Tap edit to change anything.</p>
+        <div class="summary"></div>
+        <div class="foot">
+          <button class="btn back" type="button" data-back>Back</button>
+          <button class="btn" type="submit">Submit my host page</button>
+        </div>
         <span class="err" role="alert"></span>
-      </div>
-      <p class="hint">We'll email you when your page is live and sponsors can see it.</p>
+        <p class="hint">We'll email you when your page is live and sponsors can see it.</p>
       </div>
     </form>
   </div>
@@ -253,31 +284,139 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
 <script>
 (() => {
   const FORM = "https://formspree.io/f/xppzqvgv";
+  const KEY = "kanpai-host-draft";
   const form = document.getElementById("host");
-  const err = form.querySelector(".err");
-  const btn = form.querySelector("[type=submit]");
-  const sets = [...form.querySelectorAll("fieldset")];
+  const steps = [...form.querySelectorAll(".hstep")];
+  const sets = steps.filter(s => s.tagName === "FIELDSET");
+  const review = form.querySelector("[data-review]");
+  const btn = review.querySelector("[type=submit]");
   const bar = document.querySelector(".prog .bar"), count = document.querySelector(".prog .count");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, busy = false;
 
-  // a section is complete when its required answers are in
-  const sectionDone = fs => {
-    const fields = [...fs.querySelectorAll("input[required]:not([type=checkbox]),textarea[required]")].every(i => i.value.trim() && i.checkValidity());
-    const groups = [...fs.querySelectorAll(".group[data-req]")].every(g => g.querySelector("input:checked"));
-    const boxes = [...fs.querySelectorAll("input[type=checkbox][required]")].every(c => c.checked);
+  // Back / Next on every section
+  sets.forEach((fs, i) => {
+    const nav = document.createElement("div"); nav.className = "stepnav";
+    nav.innerHTML = (i ? '<button class="btn back" type="button" data-back>Back</button>' : '<span></span>') +
+      '<span class="spacer"></span><span class="keyhint">or press <kbd>Enter</kbd></span>' +
+      '<button class="btn" type="button" data-next>' + (i === sets.length - 1 ? "Review" : "Next") + '</button>' +
+      '<span class="err" role="alert"></span>';
+    fs.appendChild(nav);
+  });
+
+  // what makes a section incomplete; returns [element, message] or null
+  const problem = fs => {
+    for (const i of fs.querySelectorAll("input:not([type=checkbox]):not([type=radio]),textarea")) {
+      const ok = i.checkValidity(); i.setAttribute("aria-invalid", ok ? "false" : "true");
+      if (!ok) return [i, i.type === "email" ? "That email doesn't look right." : i.type === "url" ? "Please paste a full link, starting with https://" : "Please fill in the highlighted field."];
+    }
+    for (const g of fs.querySelectorAll(".group[data-req]")) {
+      const ok = !!g.querySelector("input:checked"); g.setAttribute("aria-invalid", ok ? "false" : "true");
+      if (!ok) return [g.querySelector("input"), "Pick at least one: " + g.querySelector(".lbl").textContent.replace(/\?$/, "").toLowerCase() + "."];
+    }
     const photos = fs.querySelector("[name=photos]");
-    const shown = !photos || photos.value.trim() || fs.querySelector("[name=no_photos_note]").value.trim();
-    return fields && groups && boxes && shown;
+    if (photos) {
+      const note = fs.querySelector("[name=no_photos_note]");
+      const ok = photos.value.trim() || note.value.trim(); note.setAttribute("aria-invalid", ok ? "false" : "true");
+      if (!ok) return [note, "Add a photo link, or a few lines about what the night will look like."];
+    }
+    const consent = fs.querySelector("[name=sponsor_ok]");
+    if (consent && !consent.checked) return [consent, "Please tick the permission box so sponsors can see your page."];
+    return null;
   };
-  const update = () => {
-    let n = 0;
-    sets.forEach(fs => { const d = sectionDone(fs); fs.classList.toggle("complete", d); if (d) n++; });
-    bar.style.width = (n / sets.length * 100) + "%"; count.textContent = n + " of " + sets.length;
+  const quietDone = fs => { // same test, without marking fields
+    const els = [...fs.querySelectorAll("input,textarea,.group")];
+    const marks = els.map(el => [el, el.getAttribute("aria-invalid")]);
+    const p = problem(fs);
+    marks.forEach(([el, v]) => v === null ? el.removeAttribute("aria-invalid") : el.setAttribute("aria-invalid", v)); return !p;
   };
-  form.addEventListener("input", update); form.addEventListener("change", update); update();
 
-  // cards rise in as you reach them
-  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" }) : null;
-  document.querySelectorAll("fieldset.glass,.submit").forEach(el => io ? io.observe(el) : el.classList.add("seen"));
+  const progress = () => {
+    sets.forEach(fs => fs.classList.toggle("complete", quietDone(fs)));
+    bar.style.width = (cur / (steps.length - 1) * 100) + "%";
+    count.textContent = cur === steps.length - 1 ? "Review" : "Step " + (cur + 1) + " of " + steps.length;
+  };
+
+  const go = (to, focus = true) => {
+    if (busy || to === cur || to < 0 || to >= steps.length) return;
+    const from = steps[cur], next = steps[to], dir = to > cur ? "fwd" : "back";
+    if (to === steps.length - 1) buildSummary();
+    const swap = () => {
+      from.classList.remove("on", "out-fwd", "out-back");
+      next.classList.add("on", "in-" + dir);
+      next.addEventListener("animationend", () => next.classList.remove("in-fwd", "in-back"), { once: true });
+      cur = to; busy = false; progress(); save();
+      const top = form.getBoundingClientRect().top + scrollY - 96;
+      if (scrollY > top) scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+      if (focus) { const f = next.querySelector("input:not([type=hidden]),textarea,[type=submit]"); if (f) setTimeout(() => f.focus({ preventScroll: true }), reduce ? 0 : 320); }
+    };
+    if (reduce) return swap();
+    busy = true; from.classList.add("out-" + dir);
+    from.addEventListener("animationend", swap, { once: true });
+  };
+
+  const tryNext = () => {
+    const fs = steps[cur], e = fs.querySelector(".err"), p = problem(fs);
+    if (p) { e.textContent = p[1]; p[0].focus(); return; }
+    e.textContent = ""; go(cur + 1);
+  };
+
+  form.addEventListener("click", e => {
+    if (e.target.closest("[data-next]")) tryNext();
+    else if (e.target.closest("[data-back]")) go(cur - 1);
+    const ed = e.target.closest("[data-edit]"); if (ed) go(+ed.dataset.edit);
+  });
+  form.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && e.target.tagName === "INPUT" && cur < steps.length - 1) { e.preventDefault(); tryNext(); }
+  });
+  form.addEventListener("input", () => { steps[cur].querySelector(".err").textContent = ""; progress(); save(); });
+  form.addEventListener("change", () => { progress(); save(); });
+
+  // summary
+  const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const labelFor = el => {
+    const g = el.closest(".group"); if (g) return g.querySelector(".lbl").textContent;
+    const c = el.closest(".consent"); if (c) return el.name === "sponsor_ok" ? "Show to vetted sponsors" : "Flyers in the archive";
+    const l = el.closest("label"); return l ? l.childNodes[0].textContent.trim() : el.name;
+  };
+  const buildSummary = () => {
+    review.querySelector(".summary").innerHTML = sets.map((fs, i) => {
+      const rows = new Map();
+      fs.querySelectorAll("input,textarea,select").forEach(el => {
+        let v = "";
+        if (el.type === "checkbox" || el.type === "radio") {
+          if (el.closest(".consent")) v = el.checked ? "Yes" : "No"; else if (!el.checked) return; else v = el.value;
+        } else v = el.value.trim();
+        if (!v) return;
+        const k = labelFor(el); rows.set(k, rows.has(k) ? rows.get(k) + ", " + v : v);
+      });
+      const dl = [...rows].map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>").join("");
+      return '<section class="sum"><header><span>' + esc(fs.querySelector(".legend").textContent) + '</span><button type="button" data-edit="' + i + '">Edit</button></header><dl>' + dl + "</dl></section>";
+    }).join("");
+  };
+
+  // keep a draft in this browser
+  const save = () => { try {
+    const d = {}; form.querySelectorAll("input,textarea,select").forEach(el => {
+      if (!el.name) return;
+      if (el.type === "checkbox" || el.type === "radio") { if (el.checked) (d[el.name] = d[el.name] || []).push(el.value); }
+      else d[el.name] = el.value;
+    });
+    localStorage.setItem(KEY, JSON.stringify({ d, hstep: cur }));
+  } catch (_) {} };
+  const restore = () => { try {
+    const raw = localStorage.getItem(KEY); if (!raw) return 0;
+    const { d, hstep } = JSON.parse(raw);
+    form.querySelectorAll("input,textarea,select").forEach(el => {
+      if (!(el.name in d)) { if (el.type === "checkbox" || el.type === "radio") el.checked = false; return; }
+      if (el.type === "checkbox" || el.type === "radio") el.checked = [].concat(d[el.name]).includes(el.value); else el.value = d[el.name];
+    });
+    return Math.min(+hstep || 0, steps.length - 1);
+  } catch (_) { return 0; } };
+
+  const start = restore();
+  steps[0].classList.add("on"); progress();
+  if (start) { cur = start; steps[0].classList.remove("on"); if (start === steps.length - 1) buildSummary(); steps[start].classList.add("on"); progress(); }
 
   // light follows the pointer
   if (matchMedia("(pointer:fine)").matches) document.querySelectorAll(".glass").forEach(c => c.addEventListener("pointermove", e => {
@@ -286,27 +425,8 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    err.textContent = "";
-    let bad = null;
-    form.querySelectorAll("input:not([type=checkbox]):not([type=radio]),textarea").forEach(i => {
-      const ok = i.checkValidity(); i.setAttribute("aria-invalid", ok ? "false" : "true"); if (!ok && !bad) bad = i;
-    });
-    form.querySelectorAll(".group[data-req]").forEach(g => {
-      const ok = !!g.querySelector("input:checked"); g.setAttribute("aria-invalid", ok ? "false" : "true"); if (!ok && !bad) bad = g.querySelector("input");
-    });
-    const photos = form.querySelector("[name=photos]"), note = form.querySelector("[name=no_photos_note]");
-    if (!bad && !photos.value.trim() && !note.value.trim()) { note.setAttribute("aria-invalid","true"); bad = note; }
-    else note.setAttribute("aria-invalid","false");
-    const consent = form.querySelector("[name=sponsor_ok]");
-    if (!bad && !consent.checked) bad = consent;
-    if (bad) {
-      err.textContent = bad === note ? "Add a photo link, or a few lines about what the night will look like."
-        : bad === consent ? "Please tick the permission box so sponsors can see your page."
-        : bad.type === "email" ? "That email doesn't look right."
-        : bad.type === "url" ? "Please paste a full link, starting with https://"
-        : "Please fill in the highlighted field.";
-      bad.focus(); return;
-    }
+    const err = review.querySelector(".err"); err.textContent = "";
+    for (let i = 0; i < sets.length; i++) { const p = problem(sets[i]); if (p) { go(i); setTimeout(() => { sets[i].querySelector(".err").textContent = p[1]; }, reduce ? 0 : 350); return; } }
     const fd = new FormData(form);
     const payload = {};
     for (const k of new Set(fd.keys())) payload[k] = fd.getAll(k).filter(Boolean).join(", ");
@@ -317,6 +437,8 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
     try {
       const r = await fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
       if (!r.ok) throw new Error(r.status);
+      try { localStorage.removeItem(KEY); } catch (_) {}
+      bar.style.width = "100%"; count.textContent = "Sent";
       document.getElementById("form-wrap").hidden = true;
       const done = document.getElementById("done"); done.hidden = false; done.focus(); scrollTo(0, 0);
     } catch (_) {
