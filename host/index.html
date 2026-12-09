@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,20 +24,16 @@
 @font-face{font-family:"Instrument Serif";src:url(/assets/fonts/InstrumentSerif-Regular.woff2) format("woff2");font-style:normal;font-display:swap}
 :root{--porcelain:#FAF9F6;--ink:#232323;--lime:#E8F5BB;--citron:#DDEB96;--sea:#C8E0D9;--opal:#D7D2EB;--petal:#EDD1D6;--muted:#55524F;--line:rgba(35,35,35,.1);
   --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Zen Old Mincho","Instrument Serif",Georgia,serif;--pad:clamp(16px,4vw,48px);
-  --glass:rgba(255,255,255,.52);--glass-edge:rgba(255,255,255,.85);--blur:saturate(1.6) blur(22px)}
+  --glass:rgba(255,255,255,.62);--glass-edge:rgba(255,255,255,.85);--blur:saturate(1.6) blur(22px)}
 *{box-sizing:border-box}
 html{background:var(--porcelain)}
 body{margin:0;min-height:100vh;background:transparent;color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
-/* iridescent field behind the glass */
+/* quiet field behind the glass */
 .aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--porcelain)}
-.aura i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.85;animation:drift 22s ease-in-out infinite alternate}
-.aura i:nth-child(1){width:52vw;height:52vw;left:-12vw;top:-14vw;background:var(--opal)}
-.aura i:nth-child(2){width:46vw;height:46vw;right:-14vw;top:8vh;background:var(--lime);animation-delay:-6s}
-.aura i:nth-child(3){width:44vw;height:44vw;left:4vw;bottom:-18vw;background:var(--sea);animation-delay:-11s}
-.aura i:nth-child(4){width:34vw;height:34vw;right:6vw;bottom:-8vw;background:var(--petal);animation-delay:-3s}
-.aura::after{content:"";position:absolute;inset:0;background:url(/assets/grain.png);opacity:.18;mix-blend-mode:multiply}
-@keyframes drift{to{transform:translate3d(4vw,3vh,0) scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.aura i{animation:none}}
+.aura i{position:absolute;border-radius:50%;filter:blur(90px)}
+.aura i:nth-child(1){width:46vw;height:46vw;right:-16vw;top:-14vw;background:var(--lime);opacity:.45}
+.aura i:nth-child(2){width:40vw;height:40vw;left:-18vw;bottom:-16vw;background:var(--opal);opacity:.3}
+.aura::after{content:"";position:absolute;inset:0;background:url(/assets/grain.png);opacity:.12;mix-blend-mode:multiply}
 h1,h2{font-family:var(--serif);font-weight:400;margin:0;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 a{color:inherit}
@@ -52,7 +48,7 @@ main{max-width:820px;margin:0 auto;padding:clamp(36px,6vw,72px) var(--pad) 80px}
 .intro h1{font-size:clamp(48px,8vw,84px)}
 .intro p{font-size:18px;color:var(--muted);max-width:56ch}
 .promise{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.promise span{font:500 13px/1 var(--sans);padding:10px 14px;border-radius:999px;background:rgba(232,245,187,.7);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.promise span{font:500 13px/1 var(--sans);padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 form{display:flex;flex-direction:column;gap:18px}
 fieldset{margin:0;min-width:0;padding:clamp(22px,4vw,36px);border-radius:28px;display:flex;flex-direction:column;gap:20px}
 legend{float:left;width:100%;font:400 32px/1 var(--serif);padding:0;margin:0 0 4px;display:flex;align-items:center;gap:12px}
@@ -93,14 +89,47 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#c77d8c;box-sh
 .done h1{font-size:clamp(44px,7vw,68px)}
 .done p{font-size:18px;color:var(--muted);max-width:52ch}
 [hidden]{display:none!important}
+/* progress in the nav */
+.prog{display:flex;align-items:center;gap:12px;font:500 13px/1 var(--sans);color:var(--muted)}
+.prog .track{width:96px;height:4px;border-radius:4px;background:rgba(35,35,35,.08);overflow:hidden}
+.prog .bar{display:block;height:100%;width:0;background:var(--ink);border-radius:inherit;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+/* cards rise in */
+.js fieldset.glass,.js .submit{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.js .seen{opacity:1!important;transform:none!important}
+/* soft light that follows the pointer across a card */
+.glass{position:relative;isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.75),transparent 60%)}
+.glass:hover::before{opacity:1}
+fieldset.glass:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 70px -30px rgba(35,35,35,.34),0 0 0 1px rgba(35,35,35,.06)}
+/* step badge turns into a check when the section is done */
+legend::before{transition:background .3s,transform .3s}
+fieldset.complete legend::before{content:"✓";background:#B9D65A;color:var(--ink);transform:scale(1.08)}
+/* chips: press + tick */
+.opts span{transition:background .15s,color .15s,transform .12s,padding .2s}
+.opts label:active span{transform:scale(.96)}
+.opts input:checked+span{padding-left:30px;position:relative}
+.opts input:checked+span::before{content:"";position:absolute;left:13px;top:50%;width:9px;height:5px;border-left:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-70%) rotate(-45deg);animation:tick .25s ease-out}
+@keyframes tick{from{opacity:0;transform:translateY(-70%) rotate(-45deg) scale(.4)}}
+/* button sheen */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover::after{left:120%}
+/* success */
+.done .mark{width:64px;height:64px;animation:bloom .9s cubic-bezier(.2,.9,.2,1.2) both}
+@keyframes bloom{from{opacity:0;transform:scale(.4) rotate(-40deg)}}
+.done h1,.done p,.done .btn{animation:up .7s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.js fieldset.glass,.js .submit{opacity:1;transform:none;transition:none}.done *,.opts *{animation:none!important}.btn::after{display:none}}
+@media (max-width:620px){.prog .track{width:64px}}
 footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--sans);color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
 @media (max-width:620px){.two{grid-template-columns:1fr}legend{font-size:28px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.88)}}
 </style>
 </head>
 <body>
-<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<header class="nav"><div class="in glass"><a href="/" aria-label="Kanpai home"><img src="/brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="26"></a><span class="tag">Host page</span></div></header>
+<div class="aura" aria-hidden="true"><i></i><i></i></div>
+<header class="nav"><div class="in glass"><a href="/" aria-label="Kanpai home"><img src="/brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" height="26"></a><span class="prog" aria-live="polite"><span class="track"><span class="bar"></span></span><span class="count">0 of 5</span></span></div></header>
 
 <main>
   <div id="form-wrap">
@@ -209,6 +238,7 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
   </div>
 
   <div class="done glass" id="done" hidden tabindex="-1">
+    <img class="mark" src="/assets/flower-pearl-sm.webp" alt="">
     <h1>Kanpai! You're in.</h1>
     <p>Thanks for setting up your page. We'll review it and email you as soon as it's live and sponsors can see it.</p>
     <a class="btn" href="/">Back to kanpai.events</a>
@@ -223,6 +253,33 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
   const form = document.getElementById("host");
   const err = form.querySelector(".err");
   const btn = form.querySelector("[type=submit]");
+  const sets = [...form.querySelectorAll("fieldset")];
+  const bar = document.querySelector(".prog .bar"), count = document.querySelector(".prog .count");
+
+  // a section is complete when its required answers are in
+  const sectionDone = fs => {
+    const fields = [...fs.querySelectorAll("input[required]:not([type=checkbox]),textarea[required]")].every(i => i.value.trim() && i.checkValidity());
+    const groups = [...fs.querySelectorAll(".group[data-req]")].every(g => g.querySelector("input:checked"));
+    const boxes = [...fs.querySelectorAll("input[type=checkbox][required]")].every(c => c.checked);
+    const photos = fs.querySelector("[name=photos]");
+    const shown = !photos || photos.value.trim() || fs.querySelector("[name=no_photos_note]").value.trim();
+    return fields && groups && boxes && shown;
+  };
+  const update = () => {
+    let n = 0;
+    sets.forEach(fs => { const d = sectionDone(fs); fs.classList.toggle("complete", d); if (d) n++; });
+    bar.style.width = (n / sets.length * 100) + "%"; count.textContent = n + " of " + sets.length;
+  };
+  form.addEventListener("input", update); form.addEventListener("change", update); update();
+
+  // cards rise in as you reach them
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" }) : null;
+  document.querySelectorAll("fieldset.glass,.submit").forEach(el => io ? io.observe(el) : el.classList.add("seen"));
+
+  // light follows the pointer
+  if (matchMedia("(pointer:fine)").matches) document.querySelectorAll(".glass").forEach(c => c.addEventListener("pointermove", e => {
+    const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }));
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
