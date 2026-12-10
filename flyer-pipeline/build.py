@@ -143,7 +143,7 @@ def gallery_ok(r) -> bool:
     return q >= 4
 
 
-def select(m, preview: bool):
+def select(m, preview: bool, approved_only: bool = False):
     out = []
     tri = _tag_overlay() if preview else {}
     for r in m["records"].values():
@@ -154,7 +154,9 @@ def select(m, preview: bool):
                 continue
             if not r.get("triage") and r["id"] in tri:
                 r["triage"] = tri[r["id"]]
-            if not gallery_ok(r):
+            if approved_only and r.get("curation") != "approved":
+                continue
+            if not approved_only and not gallery_ok(r):
                 continue
         elif not is_publishable(r) and not (r.get("curation") == "approved" and r.get("source_url")):
             continue
@@ -352,7 +354,7 @@ def index_page(recs, preview):
 <section class="fa-hero">
   <h1><span class="fa-h-big">Flyer Archive</span><span class="fa-h-sub">Human-made graphics for <em>parties, dinners, salons</em> and late nights.</span></h1>
   <p class="fa-lede">Browse the collection, read each flyer's visual DNA, and turn what you love into an original brief for your next gathering.</p>
-  <p class="fa-count">{f'{len(recs)} works · {sum(1 for r in recs if not r.get("_ref"))} hosted, {sum(1 for r in recs if r.get("_ref"))} linked references · from {e(", ".join(sources))} · updated {date.today():%b %Y}' if recs else f'Opening soon · first works in review · {date.today():%b %Y}'}</p>
+  <p class="fa-count">{f'{len(recs)} works · private local preview · from {e(", ".join(sources))}' if recs and preview else f'{len(recs)} works · {sum(1 for r in recs if not r.get("_ref"))} hosted, {sum(1 for r in recs if r.get("_ref"))} linked references · from {e(", ".join(sources))} · updated {date.today():%b %Y}' if recs else f'Opening soon · first works in review · {date.today():%b %Y}'}</p>
 </section>
 
 <section class="fa-tools" aria-label="Search and filter">
@@ -561,9 +563,9 @@ def og_image(src: Path, dst: Path):
     canvas.save(dst, "JPEG", quality=84, optimize=True)
 
 
-def build(preview: bool):
+def build(preview: bool, approved_only: bool = False):
     m = load_manifest()
-    recs = select(m, preview)
+    recs = select(m, preview, approved_only)
     out = (WORK / "preview" / "flyers") if preview else (REPO / "flyers")
     if out.exists():
         for p in out.iterdir():
@@ -633,4 +635,6 @@ def build(preview: bool):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview", action="store_true")
-    build(ap.parse_args().preview)
+    ap.add_argument("--approved", action="store_true", help="preview only the curated (approved) set")
+    a = ap.parse_args()
+    build(a.preview, a.approved and a.preview)
