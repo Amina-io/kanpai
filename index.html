@@ -60,6 +60,15 @@ p{margin:0;text-wrap:pretty}
 .chip .dot{width:7px;height:7px;border-radius:50%;background:#B9D65A;box-shadow:0 0 0 3px var(--lime)}
 
 /* nav */
+.kp-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.2em .9em;padding:11px var(--pad);background:var(--citron);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font:600 13px/1.25 var(--sans);letter-spacing:.06em;text-align:center;position:relative;z-index:21}
+.kp-banner .kp-b-q{text-transform:uppercase}
+.kp-banner .kp-b-a{font-weight:500;letter-spacing:0}
+.kp-banner em{font:italic 400 1.32em/1 var(--serif);letter-spacing:0}
+.kp-banner .kp-b-a>span{display:inline-block;transition:transform .25s}
+.kp-banner:hover .kp-b-a>span,.kp-banner:focus-visible .kp-b-a>span{transform:translateX(4px)}
+.kp-banner:hover{background:var(--lime)}
+.kp-banner:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){.kp-banner .kp-b-a>span{transition:none}}
 .nav{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
@@ -310,6 +319,11 @@ html.no-intro .intro{display:none}
     <img class="iw" src="brand/v2/kanpai-wordmark.svg" alt="">
   </div>
 </div>
+
+<a class="kp-banner" href="/flyers/studio/" data-track="home_banner">
+  <span class="kp-b-q">Tired of lame event flyers?</span>
+  <span class="kp-b-a">Try our <em>flyer builder!</em> <span aria-hidden="true">→</span></span>
+</a>
 
 <header class="nav" id="top">
   <div class="wrap">

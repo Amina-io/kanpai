@@ -353,3 +353,18 @@ body.fa-has-tray{padding-bottom:84px}
   body.fa .fa-add{min-width:40px;min-height:40px}
   body.fa .fa-st-refs .fa-linkbtn{min-height:40px;padding:0 6px}
 }
+
+/* ---------- Flyer motion: deal-in on scroll, flip on open ---------- */
+body.fa{--fa-ease:cubic-bezier(.2,.75,.2,1)}
+.fa-card{perspective:1100px}
+.fa-card.fa-pre .fa-img{opacity:0;transform:translateY(34px) rotateX(22deg) rotate(var(--tilt,0deg)) scale(.96)}
+.fa-card.fa-dealt .fa-img{transition:opacity .55s var(--fa-ease) var(--d,0s),transform .8s var(--fa-ease) var(--d,0s)}
+.fa-img.fa-flip,.fa-rel a.fa-flip img{animation:fa-flip-out .34s cubic-bezier(.55,0,.8,.4) forwards;pointer-events:none}
+@keyframes fa-flip-out{to{transform:perspective(1100px) rotateY(-88deg) scale(1.04);opacity:.9}}
+body.fa .fa-art img{animation:fa-flip-in .75s var(--fa-ease) both;transform-origin:50% 50%}
+@keyframes fa-flip-in{from{transform:perspective(1400px) rotateY(88deg) scale(.96);opacity:.3}to{transform:none;opacity:1}}
+.fa-rel a{perspective:900px}
+@media (prefers-reduced-motion:reduce){
+  .fa-card.fa-pre .fa-img{opacity:1;transform:none}
+  .fa-img.fa-flip,.fa-rel a.fa-flip img,body.fa .fa-art img{animation:none}
+}
