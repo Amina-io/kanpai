@@ -111,7 +111,7 @@ def attribution(r) -> str:
         parts.append(str(r["year"]))
     lic = RIGHTS_LABELS.get(r["rights"], r["rights"])
     parts.append(f"via {r['source']}")
-    parts.append(lic)
+    parts.append("linked reference" if r.get("_ref") else lic)
     s = " · ".join(parts)
     if r["rights"] in ("cc-by", "cc-by-sa"):
         s += " · Resized and re-encoded for the web."
@@ -156,8 +156,9 @@ def select(m, preview: bool):
                 r["triage"] = tri[r["id"]]
             if not gallery_ok(r):
                 continue
-        elif not is_publishable(r):
+        elif not is_publishable(r) and not (r.get("curation") == "approved" and r.get("source_url")):
             continue
+        r["_ref"] = (not preview) and not is_publishable(r)
         out.append(r)
     for r in out:
         c = classify(r)
@@ -165,7 +166,7 @@ def select(m, preview: bool):
         r["_era"], r["_era_inferred"] = ERA_LABEL[c["era"]], c["era_inferred"]
         r["title"] = short_title(r)
     era_rank = {ERA_LABEL[x]: i for i, x in enumerate(ERAS)}
-    out.sort(key=lambda r: (era_rank[r["_era"]] > 1, -(r.get("triage") or {}).get("quality", 0),
+    out.sort(key=lambda r: (r["_ref"] and not preview, era_rank[r["_era"]] > 1, -(r.get("triage") or {}).get("quality", 0),
                             not r.get("private_review"), r["id"]))
     used = set()
     for i, r in enumerate(out, 1):
@@ -238,7 +239,7 @@ def preview_banner(preview):
 def footer(depth=1):
     up = "../" * depth
     return f"""<footer class="fa-foot">
-  <p>The Flyer Archive is a free, ungated collection of human-made graphics for gatherings, kept by <a href="/">Kanpai</a>. Every work is credited and published only with a public-domain status, an open licence or the creator's permission. <a href="{up}flyers/#submit">Submit a flyer or request a removal</a>.</p>
+  <p>The Flyer Archive is a free, ungated collection of human-made graphics for gatherings, kept by <a href="/">Kanpai</a>. Images are hosted only with a public-domain status, an open licence or the creator's permission, and only as web-size copies, never originals. Other entries are <b>linked references</b>: our own notes, colour analysis and prompts, with the artwork left at its original source. All works remain the property of their creators. <a href="{up}flyers/#submit">Submit a flyer, or request a credit correction or removal</a>.</p>
   <p class="fa-foot-l"><a href="/">kanpai.events</a> · <a href="/host/" data-track="host_click" data-track-where="footer">Host with Kanpai</a> · <a href="https://www.instagram.com/kanpaievents/" rel="noopener" target="_blank">Instagram</a></p>
 </footer>"""
 
@@ -250,6 +251,28 @@ def img_tag(r, up, eager=False, sizes="(max-width: 600px) 50vw, (max-width: 1100
             f'srcset="{up}flyers/img/{r["_slug"]}-480.webp 480w, {up}flyers/img/{r["_slug"]}-1200.webp 1200w" '
             f'sizes="{sizes}" width="480" height="{ratio_h}" alt="{e(r["_alt"])}" '
             f'{"fetchpriority=high" if eager else "loading=lazy"} decoding="async">')
+
+
+def ref_tile(r, big=False):
+    """Colour-field made from the extracted palette: the artwork itself is not hosted."""
+    pal = [p for p in (r.get("palette") or []) if p.get("hex")] or [{"hex": "#DDD", "share": 1}]
+    tot = sum(p.get("share") or 0 for p in pal) or 1
+    stops, at = [], 0.0
+    for p in pal:
+        nxt = at + 100 * (p.get("share") or 0) / tot
+        stops.append(f'{p["hex"]} {at:.1f}% {nxt:.1f}%')
+        at = nxt
+    grad = "linear-gradient(180deg," + ",".join(stops) + ")"
+    h = pal[0]["hex"].lstrip("#")
+    lum = sum(w * int(h[i:i + 2], 16) / 255 for w, i in ((.299, 0), (.587, 2), (.114, 4))) if len(h) == 6 else 0
+    light = " fa-ref-light" if lum > .62 else ""
+    return (f'<span class="fa-ref{" fa-ref-big" if big else ""}{light}" style="background:{grad}" role="img" '
+            f'aria-label="Colour palette of {e(r.get("title") or "this flyer")}; artwork shown at source">'
+            f'<b>{e(r.get("title") or "Untitled")}</b><i>Reference · view at source ↗</i></span>')
+
+
+def art(r, up, **kw):
+    return ref_tile(r, kw.pop("big", False)) if r.get("_ref") else img_tag(r, up, **{k: v for k, v in kw.items() if k != "big"})
 
 
 def meta_line(r):
@@ -273,7 +296,7 @@ def card(r, i):
     }
     attrs = " ".join(f'data-{k}="{e(v)}"' for k, v in data.items())
     return f"""<article class="fa-card" {attrs}>
-  <a class="fa-img" href="{e(r['_slug'])}/" style="--ar:{r.get('width') or 3}/{r.get('height') or 4};--c:{e((r.get('palette') or [{'hex':'#EEE'}])[0]['hex'])}">{img_tag(r, '../', eager=i < 6)}</a>
+  <a class="fa-img" href="{e(r['_slug'])}/" style="--ar:{r.get('width') or 3}/{r.get('height') or 4};--c:{e((r.get('palette') or [{'hex':'#EEE'}])[0]['hex'])}">{art(r, '../', eager=i < 6)}</a>
   <div class="fa-cap">
     <p class="fa-meta">{meta_line(r)}</p>
     <h3><a href="{e(r['_slug'])}/">{e(r.get('title') or 'Untitled')}</a></h3>
@@ -329,7 +352,7 @@ def index_page(recs, preview):
 <section class="fa-hero">
   <h1><span class="fa-h-big">Flyer Archive</span><span class="fa-h-sub">Human-made graphics for <em>parties, dinners, salons</em> and late nights.</span></h1>
   <p class="fa-lede">Browse the collection, read each flyer's visual DNA, and turn what you love into an original brief for your next gathering.</p>
-  <p class="fa-count">{f'{len(recs)} works · from {e(", ".join(sources))} · updated {date.today():%b %Y}' if recs else f'Opening soon · first works in review · {date.today():%b %Y}'}</p>
+  <p class="fa-count">{f'{len(recs)} works · {sum(1 for r in recs if not r.get("_ref"))} hosted, {sum(1 for r in recs if r.get("_ref"))} linked references · from {e(", ".join(sources))} · updated {date.today():%b %Y}' if recs else f'Opening soon · first works in review · {date.today():%b %Y}'}</p>
 </section>
 
 <section class="fa-tools" aria-label="Search and filter">
@@ -419,6 +442,17 @@ def dl(rows):
     return "<dl>" + "".join(f"<dt>{e(k)}</dt><dd>{v}</dd>" for k, v in rows if v) + "</dl>"
 
 
+def ref_caption(r):
+    if not r.get("_ref"):
+        return ""
+    orig = (r.get("rights_evidence") or {}).get("original_source")
+    links = [f'<a href="{e(r["source_url"])}" rel="noopener" target="_blank">{e(r["source"])} ↗</a>']
+    if orig:
+        links.append(f'<a href="{e(orig)}" rel="noopener" target="_blank">original upload ↗</a>')
+    return ('<br>The artwork is not hosted on Kanpai. See it at ' + " · ".join(links) +
+            '. Colours above are our analysis of the original.')
+
+
 def detail_page(r, recs, preview):
     v = r.get("visual") or {}
     o = v.get("observed") or {}
@@ -442,6 +476,9 @@ def detail_page(r, recs, preview):
                   "copyrightNotice": lic},
         "isPartOf": {"@type": "CollectionPage", "name": "Flyer Archive · Kanpai", "url": BASE + "/flyers/"},
     }
+    if r.get("_ref"):
+        ld.pop("image", None)
+        ld.pop("license", None)
     ld = {k: val for k, val in ld.items() if val}
     i = recs.index(r)
     prev_r, next_r = recs[i - 1] if i > 0 else None, recs[i + 1] if i + 1 < len(recs) else None
@@ -454,7 +491,7 @@ def detail_page(r, recs, preview):
         ("Year", e(r.get("year") or "Undated")), ("Place", e(", ".join(x for x in [r.get("city"), r.get("country")] if x)) or "Unknown"),
         ("Event type", e(r["_cat"])),
         ("Source", f'<a href="{e(r["source_url"])}" rel="noopener" target="_blank">{e(r["source"])} ↗</a>'),
-        ("Rights", f'<a href="{e(lic_url)}" rel="noopener license" target="_blank">{e(lic)}</a>' if lic_url and lic_url.startswith("http") else e(lic)),
+        ("Rights", "Not licensed for republication here · linked reference only" if r.get("_ref") else f'<a href="{e(lic_url)}" rel="noopener license" target="_blank">{e(lic)}</a>' if lic_url and lic_url.startswith("http") else e(lic)),
         ("Credit", e(r.get("credit_line"))),
         ("Found via", f'<a href="{e((r.get("rights_evidence") or {}).get("original_source"))}" rel="noopener" target="_blank">original upload ↗</a>' if (r.get("rights_evidence") or {}).get("original_source") else ""),
     ])
@@ -476,14 +513,14 @@ def detail_page(r, recs, preview):
     orig = (r.get("rights_evidence") or {}).get("original_source")
     return f"""<!doctype html>
 <html lang="en">
-{head(f"{title} · Flyer Archive · Kanpai", desc, url, og_img=f"{BASE}/flyers/img/{r['_slug']}-og.jpg", noindex=preview, depth=2, jsonld=ld)}
+{head(f"{title} · Flyer Archive · Kanpai", desc, url, og_img=None if r.get("_ref") else f"{BASE}/flyers/img/{r['_slug']}-og.jpg", noindex=preview, depth=2, jsonld=ld)}
 <body class="fa fa-detail-page">
 {preview_banner(preview)}
 {nav(2)}
 <main id="main" class="fa-detail" data-slug="{e(r['_slug'])}">
   <figure class="fa-art" style="--ar:{r.get('width') or 3}/{r.get('height') or 4}">
-    {img_tag(r, '../../', eager=True, sizes="(max-width: 900px) 100vw, 55vw")}
-    <figcaption>{e(attribution(r))}</figcaption>
+    {ref_tile(r, True) if r.get("_ref") else img_tag(r, '../../', eager=True, sizes="(max-width: 900px) 100vw, 55vw")}
+    <figcaption>{e(attribution(r))}{ref_caption(r)}</figcaption>
   </figure>
   <article class="fa-info">
     <p class="fa-meta">{meta_line(r)}</p>
@@ -499,12 +536,13 @@ def detail_page(r, recs, preview):
       <div class="fa-out-actions"><button class="btn primary" type="button" data-copy-from="fa-one-prompt">Copy prompt</button>
       <a class="btn outline" href="../?add={e(r['_slug'])}#builder">Blend in prompt builder</a><span class="fa-copied" role="status"></span></div>
     </section>
+    <p class="fa-note"><a href="../#submit">Request a credit correction or removal</a></p>
     <nav class="fa-pn" aria-label="More flyers">
       {f'<a href="../{e(prev_r["_slug"])}/" rel="prev">← {e(prev_r.get("title") or "Previous")}</a>' if prev_r else "<span></span>"}
       {f'<a href="../{e(next_r["_slug"])}/" rel="next">{e(next_r.get("title") or "Next")} →</a>' if next_r else "<span></span>"}
     </nav>
   </article>
-  {('<section class="fa-related" aria-label="Related flyers"><h2>Related</h2><div class="fa-rel">' + "".join(f'<a href="../{e(x["_slug"])}/">{img_tag(x, "../../", sizes="160px")}<span>{e(x.get("title") or "")}</span></a>' for x in rel) + "</div></section>") if rel else ""}
+  {('<section class="fa-related" aria-label="Related flyers"><h2>Related</h2><div class="fa-rel">' + "".join(f'<a href="../{e(x["_slug"])}/">{art(x, "../../", sizes="160px")}<span>{e(x.get("title") or "")}</span></a>' for x in rel) + "</div></section>") if rel else ""}
 </main>
 {footer(2)}
 <script>window.KANPAI_FORM={json.dumps(FORM)};</script>
@@ -540,6 +578,11 @@ def build(preview: bool):
     shutil.copy(SITE / "templates.json", out / "data" / "templates.json")
     missing = []
     for r in recs:
+        d = out / r["_slug"]
+        if r.get("_ref") and not preview:
+            d.mkdir(exist_ok=True)
+            (d / "index.html").write_text(detail_page(r, recs, preview))
+            continue
         for w in (480, 1200):
             src = WORK / "img" / f"{r['id']}-{w}.webp"
             if src.exists():
@@ -557,23 +600,27 @@ def build(preview: bool):
     for r in recs:
         v = r.get("visual") or {}
         o = v.get("observed") or {}
+        rc = r.get("_recipe") or {}
+        note = (r.get("triage") or {}).get("note") or ""
         data.append({
             "slug": r["_slug"], "no": r["_no"], "title": r.get("title"), "designer": r.get("designer"),
             "year": r.get("year"), "country": r.get("country"), "category": r["_cat"], "era": r["_era"],
             "aesthetics": r["_aesthetics"], "colours": r["_colours"],
             "palette": [p["hex"] for p in (r.get("palette") or [])][:6],
-            "typography": o.get("typography") or [], "texture": (o.get("texture") or []) + (o.get("technique") or []),
-            "mood": o.get("mood") or [], "density": o.get("density"), "hierarchy": o.get("hierarchy"),
+            "typography": o.get("typography") or [rc.get("typography")] if (o.get("typography") or rc.get("typography")) else [],
+            "texture": ((o.get("texture") or []) + (o.get("technique") or [])) or ([rc["texture"]] if rc.get("texture") else []),
+            "mood": o.get("mood") or ([rc["mood"]] if rc.get("mood") else []), "density": o.get("density"), "hierarchy": o.get("hierarchy"),
             "motifs": o.get("motifs") or [], "movements": (v.get("inferred") or {}).get("movements") or [],
-            "direction": r.get("brief_core") or v.get("distinctive"),
-            "img": f"img/{r['_slug']}-480.webp", "rights": r["rights"], "source": r["source"],
+            "direction": r.get("brief_core") or v.get("distinctive") or (f'a {", ".join(r["_aesthetics"])} flyer: ' + (note.split(":", 1)[1].strip() if ":" in note else note) if note else None),
+            "img": None if r.get("_ref") else f"img/{r['_slug']}-480.webp", "ref": bool(r.get("_ref")),
+            "source_url": r.get("source_url"), "rights": r["rights"], "source": r["source"],
         })
     (out / "data" / "flyers.json").write_text(json.dumps({"generated": str(date.today()), "flyers": data}, ensure_ascii=False))
     urls = [f"{BASE}/flyers/"] + [f"{BASE}/flyers/{r['_slug']}/" for r in recs]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for r_url, r in zip(urls, [None] + recs):
-        img = (f"<image:image><image:loc>{BASE}/flyers/img/{r['_slug']}-1200.webp</image:loc></image:image>" if r else "")
+        img = "" if (r and r.get("_ref")) else (f"<image:image><image:loc>{BASE}/flyers/img/{r['_slug']}-1200.webp</image:loc></image:image>" if r else "")
         sm.append(f"<url><loc>{r_url}</loc><lastmod>{date.today()}</lastmod>{img}</url>")
     sm.append("</urlset>")
     (out / "sitemap.xml").write_text("\n".join(sm))
