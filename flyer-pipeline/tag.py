@@ -46,6 +46,12 @@ SCHEMA = {
     "confidence": {"observed": "0-1", "inferred": "0-1"},
     "alt_text": "factual description for screen readers",
     "brief_core": "one-line original creative direction (no copying of composition, logos or illustrations)",
+    # added for element-level sampling (Remix Studio); optional, describe only what is visible
+    "observed.composition_traits": "list: alignment, symmetry/asymmetry, negative space, grid",
+    "observed.imagery": "list: illustration / photo treatment / abstract graphics / collage",
+    "observed.format": "list: framing, borders, where information sits",
+    "why": "one sentence: why the design works (observable reasons only)",
+    "_rule": "describe letterforms; never name a typeface unless it is printed on the flyer",
 }
 
 
@@ -58,7 +64,7 @@ def _font(size):
     return ImageFont.load_default()
 
 
-def sheets(mode: str, only_from: str | None = None) -> None:
+def sheets(mode: str, only_from: str | None = None, published: bool = False) -> None:
     m = load_manifest()["records"]
     if mode == "triage":
         seen = set()
@@ -84,6 +90,9 @@ def sheets(mode: str, only_from: str | None = None) -> None:
             for f in TAGS.glob(f"{only_from}*.json"):
                 keep.update(json.loads(f.read_text()).keys())
             ids = [i for i in ids if i in keep]
+        if published:  # only records live on the site (publication gate), for the Remix Studio DNA pass
+            from common import publication_basis
+            ids = [i for i in ids if publication_basis(m[i])]
         ids.sort(key=lambda i: -int((m[i].get("triage") or tri.get(i) or {}).get("quality", 0)))
         cols, rows, cell = 2, 2, 720
     SHEETS.mkdir(parents=True, exist_ok=True)
@@ -150,9 +159,10 @@ if __name__ == "__main__":
     s = sp.add_parser("sheets")
     s.add_argument("--mode", choices=["triage", "detail"], default="triage")
     s.add_argument("--from", dest="only_from", help="detail only: restrict to ids in tags/<prefix>*.json")
+    s.add_argument("--published", action="store_true", help="detail only: restrict to records that pass publication_basis()")
     sp.add_parser("import")
     a = ap.parse_args()
     if a.cmd == "sheets":
-        sheets(a.mode, a.only_from)
+        sheets(a.mode, a.only_from, a.published)
     else:
         import_tags()

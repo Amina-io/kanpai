@@ -21,6 +21,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from dna import CATEGORIES, elements, related
 from taxonomy import AESTHETICS, ERA_LABEL, ERAS, EVENT_ORDER, classify, short_title
 from common import (PUBLISHABLE_RIGHTS, REPO, RIGHTS_LABELS, ROOT, WORK, is_publishable, publication_basis,
                     load_manifest, slugify)
@@ -263,7 +264,7 @@ def nav(depth=1):
   <a class="fa-logo" href="/" aria-label="Kanpai home"><img src="{up}brand/v2/kanpai-lockup-horizontal.svg" alt="Kanpai" width="118" height="26"></a>
   <a class="fa-mark" href="{up}flyers/">Flyer Archive</a>
   <nav aria-label="Archive">
-    <a href="{up}flyers/#builder">Prompt builder</a>
+    <a href="{up}flyers/studio/" data-track="builder_start" data-track-where="nav">Remix Studio</a>
     <a href="{up}flyers/#submit">Submit a flyer</a>
     <a href="/host/" data-track="host_click" data-track-where="nav">Host with Kanpai</a>
   </nav>
@@ -342,7 +343,6 @@ def card(r, i):
   <div class="fa-cap">
     <p class="fa-meta">{meta_line(r)}</p>
     <h3><a href="{e(r['_slug'])}/">{e(r.get('title') or 'Untitled')}</a></h3>
-    <button class="fa-pick" type="button" data-pick="{e(r['_slug'])}" aria-pressed="false">+ Brief</button>
   </div>
 </article>"""
 
@@ -404,6 +404,7 @@ def index_page(recs, preview, n_refs=0):
     <label><span class="vh">Event type</span><select id="fa-cat">{options(events, "Any event")}</select></label>
     <label><span class="vh">Era</span><select id="fa-era">{options(eras, "Any era")}</select></label>
     <button type="button" class="fa-reset" id="fa-reset">Reset</button>
+    <button type="button" class="fa-reset fa-surprise">Surprise me</button>
   </div>
   <div class="fa-colours" role="group" aria-label="Filter by colour">{colour_chips}</div>
   <p class="fa-status" id="fa-status" aria-live="polite"></p>
@@ -415,32 +416,10 @@ def index_page(recs, preview, n_refs=0):
 
 <section class="fa-builder" id="builder" aria-labelledby="b-h">
   <div class="fa-b-head">
-    <h2 id="b-h">Prompt builder</h2>
-    <p>Pick up to three flyers with <b>+ Brief</b>. We blend their typography, palette, texture and mood into an original brief: a prompt for an image model, or a brief for a human designer. It runs in your browser, with no sign-up and no AI calls.</p>
+    <h2 id="b-h">Remix Studio</h2>
+    <p>Open any flyer and collect single traits with <b>+</b>: two colours from one, the type from another, a texture from a third. The Studio turns your collection and your event details into an original brief and a ChatGPT Images prompt for every platform you post on. Free, no sign-up, nothing leaves your browser.</p>
+    <p class="fa-b-cta"><a class="btn primary" href="studio/" data-track="builder_start" data-track-where="index">Open the Remix Studio</a> <button type="button" class="btn outline fa-surprise">Surprise me</button></p>
   </div>
-  <div class="fa-tray" id="fa-tray" aria-live="polite"><p class="fa-tray-empty">No flyers picked yet. Use <b>+ Brief</b> on any flyer above.</p></div>
-  <form class="fa-bform" id="fa-bform">
-    <label>Event type<select name="event">{sel("event", TPL["event_types"])}</select></label>
-    <label>Mood<select name="mood"><option value="">From picked flyers</option>{sel("mood", TPL["moods"])}</select></label>
-    <label>Typography<select name="typography"><option value="">From picked flyers</option>{sel("t", TPL["typography"])}</select></label>
-    <label>Palette<select name="palette"><option value="">From picked flyers</option><option value="mono">One colour + paper</option><option value="duo">Two-colour</option><option value="bright">Saturated brights</option><option value="muted">Muted, sun-faded</option></select></label>
-    <label>Texture<select name="texture"><option value="">From picked flyers</option>{sel("x", TPL["textures"])}</select></label>
-    <label>Format<select name="format">{fmt_opts}</select></label>
-    <label class="wide">Your event details (optional)<input name="text" placeholder="e.g. Night Garden · Sat 14 March · 9pm · Mission, SF · RSVP link"></label>
-  </form>
-  <div class="fa-out">
-    <div class="fa-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-mode="image">Image prompt</button><button type="button" role="tab" aria-selected="false" data-mode="brief">Designer brief</button></div>
-    <textarea id="fa-prompt" rows="9" readonly aria-label="Generated prompt"></textarea>
-    <div class="fa-out-actions"><button class="btn primary" type="button" id="fa-copy">Copy prompt</button><span id="fa-copied" role="status"></span></div>
-  </div>
-  <details class="fa-guide"><summary>How to use your prompt</summary>
-    <ol>
-      <li><b>ChatGPT Images or Midjourney:</b> paste the image prompt, generate a few variations, then regenerate with your real text. Image models still misspell, so check every word or add the final type yourself.</li>
-      <li><b>Claude:</b> paste the prompt and ask for an SVG or HTML poster you can edit, or ask it to tighten the copy hierarchy.</li>
-      <li><b>A human designer:</b> switch to "Designer brief", send it with your event details, budget and deadline, and credit them on the final piece.</li>
-      <li>Treat references as principles, not templates. Never copy another artist's poster, logo or illustration.</li>
-    </ol>
-  </details>
 </section>
 
 <section class="fa-forms" id="submit">
@@ -459,7 +438,7 @@ def index_page(recs, preview, n_refs=0):
       <p class="fa-form-msg" role="status"></p>
     </form>
   </div>
-  <div class="fa-form-card fa-news">
+  <div class="fa-form-card fa-news" id="news">
     <h2>New drops</h2>
     <p>A short note when new flyers and prompt packs land. No spam.</p>
     <form class="fa-form" data-form="newsletter_signup">
@@ -495,10 +474,41 @@ def ref_caption(r):
             '. Colours above are our analysis of the original.')
 
 
-def detail_page(r, recs, preview):
-    v = r.get("visual") or {}
+def tag_link(kind, value, label=None, up="../", swatch=None):
+    """Discovery link: opens the gallery filtered to this value (distinct from the + that adds to a brief)."""
+    from urllib.parse import quote
+    return (f'<a class="fa-tag" href="{up}?{kind}={e(quote(str(value)))}" data-track="tag_click" data-track-where="{kind}">'
+            f'{f"<i class=c-{swatch}></i>" if swatch else ""}{e(label or value)}</a>')
+
+
+def dna_block(r, els):
+    groups = []
+    for cat, label in CATEGORIES:
+        rows = [x for x in els if x["cat"] == cat]
+        if not rows:
+            continue
+        items = []
+        for x in rows:
+            add = (f'<button type="button" class="fa-add" data-el="{x["id"]}" aria-pressed="false" '
+                   f'aria-label="Add {e(label.lower())}: {e(x["label"])} to your brief"><span aria-hidden="true">+</span></button>')
+            if x["kind"] == "swatch":
+                items.append(f'<li class="fa-el fa-el-sw" style="--sw:{e(x["value"])}"><i class="fa-chip" aria-hidden="true"></i>'
+                             f'<button type="button" class="fa-hex" data-copy="{e(x["value"])}" aria-label="Copy {e(x["value"])}">{e(x["value"])}</button>'
+                             f'<small>{e(x.get("note", ""))}</small>{add}</li>')
+            elif x["kind"] == "palette":
+                strip = "".join(f'<i style="background:{h.strip()}"></i>' for h in x["value"].split(","))
+                items.append(f'<li class="fa-el fa-el-pal"><span class="fa-strip" aria-hidden="true">{strip}</span>'
+                             f'<span class="fa-el-v">Whole palette</span>{add}</li>')
+            else:
+                items.append(f'<li class="fa-el"><span class="fa-el-v">{e(x["label"])}</span>'
+                             + (f"<small>{e(x['note'])}</small>" if x.get("note") else "") + f'{add}</li>')
+        groups.append(f'<section class="fa-dna-g" data-cat="{cat}"><h3>{e(label)}</h3><ul class="fa-els fa-els-{cat}">{"".join(items)}</ul></section>')
+    return "".join(groups)
+
+
+def detail_page(r, recs, preview, rel_slugs=()):
+    v = r.get("visual") or r.get("remix_dna") or {}
     o = v.get("observed") or {}
-    inf = v.get("inferred") or {}
     url = f"{BASE}/flyers/{r['_slug']}/"
     title = r.get("title") or "Untitled flyer"
     desc = (v.get("distinctive") or r["_alt"])[:155]
@@ -529,36 +539,32 @@ def detail_page(r, recs, preview):
     ld = {k: val for k, val in ld.items() if val}
     i = recs.index(r)
     prev_r, next_r = recs[i - 1] if i > 0 else None, recs[i + 1] if i + 1 < len(recs) else None
-    rel = [x for x in recs if x is not r and (set(x["_aesthetics"]) & set(r["_aesthetics"]) or x["_cat"] == r["_cat"])][:6]
-    swatches = "".join(
-        f'<button type="button" class="fa-swatch" data-copy="{p["hex"]}" style="--sw:{p["hex"]}" aria-label="Copy {p["hex"]}"><i></i><span>{p["hex"]}</span><small>{round(p["share"] * 100)}%</small></button>'
-        for p in r.get("palette") or [])
+    by_slug = {x["_slug"]: x for x in recs}
+    rel = [by_slug[s] for s in rel_slugs if s in by_slug][:10]
+    els = r["_els"]
+    place = ", ".join(x for x in [r.get("city"), r.get("country")] if x)
+    tags = []
+    if r["_cat"]:
+        tags.append(tag_link("cat", r["_cat"]))
+    tags += [tag_link("aes", a) for a in r["_aesthetics"]]
+    tags.append(tag_link("era", r["_era"], r["_era"].split(" (")[0]))
+    tags += [tag_link("colour", c, swatch=c) for c in r["_colours"]]
     fact = dl([
-        ("Event", e(r.get("event_name"))), ("Credited", e(r.get("designer") or "Unknown")),
-        ("Year", e(r.get("year") or "Undated")), ("Place", e(", ".join(x for x in [r.get("city"), r.get("country")] if x)) or "Unknown"),
-        ("Event type", e(r["_cat"])),
+        ("Event", e(r.get("event_name"))),
+        ("Designer", tag_link("q", r["designer"]) if r.get("designer") else "Not credited at source"),
+        ("Date", e(r.get("year") or "Undated at source")),
+        ("Place", e(place) or "Not recorded"),
         ("Source", f'<a href="{e(r["source_url"])}" rel="noopener" target="_blank">{e(r["source"])} ↗</a>'),
+        ("Found via", f'<a href="{e((r.get("rights_evidence") or {}).get("original_source"))}" rel="noopener" target="_blank">original upload ↗</a>' if (r.get("rights_evidence") or {}).get("original_source") else ""),
         ("Rights", "Not licensed for republication here · linked reference only" if r.get("_ref") else
          f'Not licensed · shown for editorial commentary · © the creator · <a href="../#submit">request credit or removal</a>' if r.get("_basis") == "editorial" else f'<a href="{e(lic_url)}" rel="noopener license" target="_blank">{e(lic)}</a>' if lic_url and lic_url.startswith("http") else e(lic)),
         ("Credit", e(r.get("credit_line"))),
-        ("Found via", f'<a href="{e((r.get("rights_evidence") or {}).get("original_source"))}" rel="noopener" target="_blank">original upload ↗</a>' if (r.get("rights_evidence") or {}).get("original_source") else ""),
     ])
-    dna = dl([
-        ("Typography", e(joinl(o.get("typography"), 6))), ("Composition", e(o.get("composition"))),
-        ("Hierarchy", e(o.get("hierarchy"))), ("Texture", e(joinl(o.get("texture"), 6))),
-        ("Technique", e(joinl(o.get("technique"), 6))), ("Density", e(o.get("density"))),
-        ("Motifs", e(joinl(o.get("motifs"), 8))), ("Mood", e(joinl(o.get("mood"), 6))),
-    ])
-    if not v:
-        note = (r.get("triage") or {}).get("note") or ""
-        rc = r.get("_recipe") or {}
-        dna = dl([("At a glance", e(note.split(":", 1)[1].strip() if ":" in note else note)),
-                  ("Type recipe", e(rc.get("typography"))), ("Texture recipe", e(rc.get("texture"))),
-                  ("Mood", e(rc.get("mood")))])
-    infl = dl([("Influences", e(joinl(inf.get("movements"), 6))),
-               ("Reads as", e(v.get("era_look") or (r["_era"] + (" · judged by look" if r.get("_era_inferred") else "")))),
-               ("Aesthetic", e(", ".join(r["_aesthetics"])))])
-    orig = (r.get("rights_evidence") or {}).get("original_source")
+    why = v.get("why") or v.get("distinctive")
+    page_data = {"slug": r["_slug"], "title": title, "no": r["_no"], "img": f"img/{r['_slug']}-480.webp",
+                 "elements": els}
+    w, h = r.get("width") or 3, r.get("height") or 4
+    page_json = json.dumps(page_data, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!doctype html>
 <html lang="en">
 {head(f"{title} · Flyer Archive · Kanpai", desc, url, og_img=None if r.get("_ref") else f"{BASE}/flyers/img/{r['_slug']}-og.jpg", noindex=preview, depth=2, jsonld=ld)}
@@ -566,31 +572,147 @@ def detail_page(r, recs, preview):
 {preview_banner(preview)}
 {nav(2)}
 <main id="main" class="fa-detail" data-slug="{e(r['_slug'])}">
-  <figure class="fa-art" style="--ar:{r.get('width') or 3}/{r.get('height') or 4}">
-    {ref_tile(r, True) if r.get("_ref") else img_tag(r, '../../', eager=True, sizes="(max-width: 900px) 100vw, 55vw")}
-    <figcaption>{e(attribution(r))}{ref_caption(r)}</figcaption>
+  <figure class="fa-art" style="--ar:{w}/{h}">
+    <button type="button" class="fa-zoom" aria-label="Zoom artwork: {e(title)}" data-full="../img/{e(r['_slug'])}-1200.webp" data-w="{w}" data-h="{h}">
+      {img_tag(r, '../../', eager=True, sizes="(max-width: 900px) 100vw, 58vw")}
+      <span class="fa-zoom-hint" aria-hidden="true">Zoom</span>
+    </button>
+    <figcaption>{e(attribution(r))}</figcaption>
   </figure>
   <article class="fa-info">
     <p class="fa-meta">{meta_line(r)}</p>
     <h1>{e(title)}</h1>
-    {f'<p class="fa-distinct">{e(v.get("distinctive"))}</p>' if v.get("distinctive") else ""}
-    <section><h2>Record</h2>{fact}</section>
-    <section><h2>Palette</h2><div class="fa-swatches">{swatches}</div><p class="fa-note">Colours extracted from the scan; click to copy.</p></section>
-    <section><h2>Visual DNA</h2><h3>Observed</h3>{dna}<h3>Inferred influences</h3>{infl}
-      <p class="fa-note">{"Visual notes are AI-assisted and awaiting curator review." if r.get("curation")!="approved" else "Visual notes are AI-assisted and curator-approved."} Influences are interpretation, not provenance.</p></section>
-    <section class="fa-prompt-box"><h2>Creative prompt</h2>
-      <p>An original direction inspired by this flyer's broad principles. Swap in your own event details.</p>
-      <textarea readonly rows="8" id="fa-one-prompt" aria-label="Creative prompt">{e(r['_prompt'])}</textarea>
-      <div class="fa-out-actions"><button class="btn primary" type="button" data-copy-from="fa-one-prompt">Copy prompt</button>
-      <a class="btn outline" href="../?add={e(r['_slug'])}#builder">Blend in prompt builder</a><span class="fa-copied" role="status"></span></div>
+    <p class="fa-tags" aria-label="Discover related flyers">{"".join(tags)}</p>
+    {f'<section class="fa-why"><h2>Why it works</h2><p>{e(why)}</p></section>' if why else ""}
+    <section class="fa-dna" aria-labelledby="dna-h">
+      <div class="fa-dna-head"><h2 id="dna-h">Visual DNA</h2>
+        <p>Tap <span class="fa-plus-demo" aria-hidden="true">+</span> to collect a single trait for your own flyer. Tags above find related work.</p></div>
+      {dna_block(r, els)}
+      <p class="fa-note">Colours are measured from the scan. Typography, layout and texture notes are AI-assisted observations{" reviewed by a curator" if r.get("visual") and r.get("curation") == "approved" else " (not yet curator-reviewed)"}; influences are interpretation, not provenance. We describe letterforms rather than name fonts we can't verify.</p>
     </section>
+    <section class="fa-record"><h2>Record</h2>{fact}</section>
+    <div class="fa-actions">
+      <button type="button" class="btn outline fa-share" data-url="{e(url)}" data-title="{e(title)}">Share</button>
+      <button type="button" class="btn outline fa-surprise">Surprise me</button>
+      <span class="fa-copied" role="status"></span>
+    </div>
+    <details class="fa-quick"><summary>Quick prompt from this flyer alone</summary>
+      <textarea readonly rows="7" id="fa-one-prompt" aria-label="Creative prompt">{e(r['_prompt'])}</textarea>
+      <div class="fa-out-actions"><button class="btn outline" type="button" data-copy-from="fa-one-prompt">Copy prompt</button></div>
+    </details>
     <p class="fa-note"><a href="../#submit">Request a credit correction or removal</a></p>
-    <nav class="fa-pn" aria-label="More flyers">
-      {f'<a href="../{e(prev_r["_slug"])}/" rel="prev">← {e(prev_r.get("title") or "Previous")}</a>' if prev_r else "<span></span>"}
-      {f'<a href="../{e(next_r["_slug"])}/" rel="next">{e(next_r.get("title") or "Next")} →</a>' if next_r else "<span></span>"}
+    <nav class="fa-pn" aria-label="Previous and next flyer">
+      {f'<a href="../{e(prev_r["_slug"])}/" rel="prev"><small>Previous</small>{e(prev_r.get("title") or "Previous")}</a>' if prev_r else "<span></span>"}
+      {f'<a href="../{e(next_r["_slug"])}/" rel="next"><small>Next</small>{e(next_r.get("title") or "Next")}</a>' if next_r else "<span></span>"}
     </nav>
   </article>
-  {('<section class="fa-related" aria-label="Related flyers"><h2>Related</h2><div class="fa-rel">' + "".join(f'<a href="../{e(x["_slug"])}/">{art(x, "../../", sizes="160px")}<span>{e(x.get("title") or "")}</span></a>' for x in rel) + "</div></section>") if rel else ""}
+  {('<section class="fa-related" aria-labelledby="rel-h"><h2 id="rel-h">Related by palette, type and texture</h2><div class="fa-rel">' + "".join(f'<a href="../{e(x["_slug"])}/" data-track="related_click" data-track-where="detail">{art(x, "../../", sizes="180px")}<span>{e(x.get("title") or "")}</span></a>' for x in rel) + "</div></section>") if rel else ""}
+</main>
+<dialog class="fa-lightbox" aria-label="Artwork zoom"><button type="button" class="fa-lb-close" aria-label="Close zoom">Close ×</button><div class="fa-lb-stage"><img alt="{e(r["_alt"])}"></div></dialog>
+{footer(2)}
+<script type="application/json" id="fa-page">{page_json}</script>
+<script>window.KANPAI_FORM={json.dumps(FORM)};</script>
+<script src="../flyers.js" defer></script>
+</body>
+</html>
+"""
+
+
+def studio_page(preview):
+    desc = "Combine colours, type, layout and texture you collected from real human-made flyers into an original brief and ChatGPT Images prompt for every platform you post on."
+    return f"""<!doctype html>
+<html lang="en">
+{head("Remix Studio · Flyer Archive · Kanpai", desc, BASE + "/flyers/studio/", noindex=preview, depth=2)}
+<body class="fa fa-studio-page">
+{preview_banner(preview)}
+{nav(2)}
+<main id="main" class="fa-studio">
+  <header class="fa-st-head">
+    <p class="fa-meta"><a href="../">← Flyer Archive</a></p>
+    <h1><span class="fa-h-big">Remix Studio</span><span class="fa-h-sub">Collect what you love. <em>Make something of your own.</em></span></h1>
+    <ol class="fa-steps" aria-label="Stages">
+      <li><a href="#st-a"><b>A</b> Inspiration</a></li><li><a href="#st-b"><b>B</b> Your event</a></li>
+      <li><a href="#st-c"><b>C</b> Where it goes</a></li><li><a href="#st-d"><b>D</b> Your prompt</a></li>
+    </ol>
+  </header>
+
+  <section class="fa-st" id="st-a" aria-labelledby="st-a-h">
+    <div class="fa-st-l"><b class="fa-st-n">A</b><h2 id="st-a-h">Your inspiration</h2>
+      <p>Everything you collected, grouped by kind. Mark one <b>lead</b> per group, edit the wording, or remove what doesn't fit. Only what's here goes into your prompt.</p></div>
+    <div class="fa-st-body" id="fa-insp" aria-live="polite"></div>
+  </section>
+
+  <section class="fa-st" id="st-b" aria-labelledby="st-b-h">
+    <div class="fa-st-l"><b class="fa-st-n">B</b><h2 id="st-b-h">Your event</h2>
+      <p>Fill in what you know. Blank fields stay blank: we never make up names, dates or places, and you can generate an exploratory brief before anything is final.</p></div>
+    <form class="fa-st-body fa-evform" id="fa-ev" autocomplete="off">
+      <label>Event name<input name="name" placeholder="e.g. Night Garden"></label>
+      <label>Event type<input name="type" list="fa-evtypes" placeholder="e.g. supper club"></label>
+      <datalist id="fa-evtypes">{"".join(f"<option>{e(t)}</option>" for t in TPL["event_types"])}</datalist>
+      <label>Date and time<input name="when" placeholder="e.g. Sat 14 March · 9pm–late"></label>
+      <label>Venue or location<input name="where" placeholder="e.g. The Greenhouse, Mission SF"></label>
+      <label>RSVP link or call to action<input name="cta" placeholder="e.g. RSVP at partiful.com/e/…"></label>
+      <label>Organiser<input name="org" placeholder="e.g. Kanpai Supper Club"></label>
+      <label class="wide">Short description<textarea name="desc" rows="2" placeholder="Optional · what guests should know"></textarea></label>
+      <label class="wide">Other text to set<input name="extra" placeholder="Optional · e.g. DJ line-up, dress code, 'free before 10'"></label>
+      <label>Desired mood<input name="mood" list="fa-moods" placeholder="Optional · e.g. intimate"></label>
+      <datalist id="fa-moods">{"".join(f"<option>{e(t)}</option>" for t in TPL["moods"])}</datalist>
+      <label>Creative notes<input name="notes" placeholder="Optional · e.g. no photography, one illustration"></label>
+    </form>
+  </section>
+
+  <section class="fa-st" id="st-c" aria-labelledby="st-c-h">
+    <div class="fa-st-l"><b class="fa-st-n">C</b><h2 id="st-c-h">Where will you share it?</h2>
+      <p>Pick every place it will live. Each format is recomposed, not stretched. <i>Required</i> marks a fixed standard, <i>official</i> a ratio the platform itself recommends; the rest are recommended design presets.</p></div>
+    <div class="fa-st-body">
+      <div class="fa-kits" id="fa-kits"></div>
+      <div class="fa-plats" id="fa-plats" role="group" aria-label="Platforms"></div>
+      <fieldset class="fa-custom"><legend>Custom size</legend>
+        <label>Width<input id="fa-cw" inputmode="decimal" placeholder="1200"></label><span aria-hidden="true">×</span>
+        <label>Height<input id="fa-ch" inputmode="decimal" placeholder="1500"></label>
+        <label>Unit<select id="fa-cu"><option>px</option><option>mm</option><option>in</option></select></label>
+        <button type="button" class="btn outline" id="fa-cadd">Add custom size</button>
+      </fieldset>
+      <p class="fa-note">Platform sizes checked against platform help pages and current guides on <span id="fa-checked"></span>. <a href="../data/platforms.json">See sources</a>.</p>
+    </div>
+  </section>
+
+  <section class="fa-st" id="st-d" aria-labelledby="st-d-h">
+    <div class="fa-st-l"><b class="fa-st-n">D</b><h2 id="st-d-h">Your prompt</h2>
+      <p>Written for ChatGPT Images. Built in your browser from your selections, with no AI calls and nothing sent anywhere.</p></div>
+    <div class="fa-st-body">
+      <div class="fa-gen-bar">
+        <button type="button" class="btn primary" id="fa-gen">Generate my prompt</button>
+        <span class="fa-gen-status" id="fa-gen-status" role="status"></span>
+      </div>
+      <div class="fa-result" id="fa-result" hidden>
+        <div class="fa-res-actions">
+          <button type="button" class="btn primary" id="fa-copy-all">Copy complete prompt</button>
+          <button type="button" class="btn outline" id="fa-copy-master">Copy master art direction</button>
+          <button type="button" class="btn outline" id="fa-open-gpt">Open ChatGPT</button>
+          <button type="button" class="btn outline" id="fa-download">Download .txt</button>
+          <span class="fa-copied" id="fa-copied" role="status"></span>
+        </div>
+        <div class="fa-cta" id="fa-cta" hidden><p>Beautiful gatherings deserve support. <a href="/host/" data-track="host_click" data-track-where="studio_after_copy">Find sponsors for your next event with Kanpai →</a></p></div>
+        <h3>Master art direction</h3>
+        <pre class="fa-pre" id="fa-master" tabindex="0"></pre>
+        <div id="fa-per"></div>
+        <details class="fa-guide" open><summary>How to make your flyers in ChatGPT</summary>
+          <ol>
+            <li>Copy the complete prompt, then open ChatGPT and paste it into a new chat. Image generation is built in: no extra setup.</li>
+            <li>ChatGPT will make one format at a time. If it stops after the first, reply <i>“next format”</i>, or paste a single platform's prompt from the list above.</li>
+            <li>Check every word against your event details. Image models still misspell: fix text with a follow-up message, or set the final type yourself.</li>
+            <li>Resize the result to the exact pixel size listed for each platform (Preview, Canva or Photoshop) and keep text inside the safe areas.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="fa-reset-row"><button type="button" class="fa-linkbtn" id="fa-reset-all">Reset and start again</button></div>
+    </div>
+  </section>
+
+  <aside class="fa-st-more">
+    <p>Keep exploring: <a href="../">browse the archive</a> · <button type="button" class="fa-linkbtn fa-surprise">surprise me</button> · <a href="../#submit">submit your own flyer</a> · <a href="../#news">get new drops by email</a></p>
+  </aside>
 </main>
 {footer(2)}
 <script>window.KANPAI_FORM={json.dumps(FORM)};</script>
@@ -666,6 +788,10 @@ def build(preview: bool, approved_only: bool = False, assume_editorial: bool = F
     shutil.copy(SITE / "flyers.css", out / "flyers.css")
     shutil.copy(SITE / "flyers.js", out / "flyers.js")
     shutil.copy(SITE / "templates.json", out / "data" / "templates.json")
+    shutil.copy(SITE / "platforms.json", out / "data" / "platforms.json")
+    for r in recs:
+        r["_els"] = elements(r)
+    rel = related(recs)
     missing = []
     for r in recs:
         for w in (480, 1200):
@@ -679,8 +805,10 @@ def build(preview: bool, approved_only: bool = False, assume_editorial: bool = F
             og_image(src, out / "img" / f"{r['_slug']}-og.jpg")
         d = out / r["_slug"]
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(detail_page(r, recs, preview))
+        (d / "index.html").write_text(detail_page(r, recs, preview, rel[r["_slug"]]))
     (out / "index.html").write_text(index_page(recs, preview, len(refs)))
+    (out / "studio").mkdir(exist_ok=True)
+    (out / "studio" / "index.html").write_text(studio_page(preview))
     if refs:
         (out / "references").mkdir(exist_ok=True)
         (out / "references" / "index.html").write_text(references_page(refs))
@@ -709,6 +837,7 @@ def build(preview: bool, approved_only: bool = False, assume_editorial: bool = F
             "direction": r.get("brief_core") or v.get("distinctive") or (f'a {", ".join(r["_aesthetics"])} flyer: ' + (note.split(":", 1)[1].strip() if ":" in note else note) if note else None),
             "img": None if r.get("_ref") else f"img/{r['_slug']}-480.webp", "ref": bool(r.get("_ref")),
             "source_url": r.get("source_url"), "rights": r["rights"], "source": r["source"],
+            "elements": r["_els"], "related": rel[r["_slug"]][:6],
         })
     (out / "data" / "flyers.json").write_text(json.dumps({"generated": str(date.today()), "flyers": data}, ensure_ascii=False))
     urls = [f"{BASE}/flyers/"] + [f"{BASE}/flyers/{r['_slug']}/" for r in recs]
@@ -717,6 +846,7 @@ def build(preview: bool, approved_only: bool = False, assume_editorial: bool = F
     for r_url, r in zip(urls, [None] + recs):
         img = "" if (r and r.get("_ref")) else (f"<image:image><image:loc>{BASE}/flyers/img/{r['_slug']}-1200.webp</image:loc></image:image>" if r else "")
         sm.append(f"<url><loc>{r_url}</loc><lastmod>{date.today()}</lastmod>{img}</url>")
+    sm.append(f"<url><loc>{BASE}/flyers/studio/</loc><lastmod>{date.today()}</lastmod></url>")
     if refs:
         sm.append(f"<url><loc>{BASE}/flyers/references/</loc><lastmod>{date.today()}</lastmod></url>")
     sm.append("</urlset>")
