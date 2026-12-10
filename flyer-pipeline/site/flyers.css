@@ -368,3 +368,73 @@ body.fa .fa-art img{animation:fa-flip-in .75s var(--fa-ease) both;transform-orig
   .fa-card.fa-pre .fa-img{opacity:1;transform:none}
   .fa-img.fa-flip,.fa-rel a.fa-flip img,body.fa .fa-art img{animation:none}
 }
+
+/* ---------- Archive hero v2: value + how it works ---------- */
+.fa-hero2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:clamp(24px,4vw,72px);align-items:end}
+.fa-hero2 .fa-h-big{font-size:clamp(52px,9.4vw,150px)}
+.fa-hero2 .fa-h-sub{max-width:none}
+.fa-hero2 .fa-lede{font-size:clamp(17px,1.25vw,20px);max-width:52ch}
+.fa-hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.fa .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid var(--ink);cursor:pointer}
+.fa .btn.primary{background:var(--ink);color:var(--porcelain,#FAF9F6)}
+.fa .btn.outline{background:transparent;color:var(--ink)}
+.fa .btn.outline:hover{background:#fff}
+.fa-how{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.fa-how li{display:grid;grid-template-columns:76px 34px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.fa-how .fa-hw-vis{grid-row:1/3;height:62px;position:relative}
+.fa-how .fa-hw-n{grid-row:1/3;font:500 12px/1 var(--mono);color:var(--muted)}
+.fa-how b{font:500 clamp(20px,1.6vw,24px)/1.1 var(--display);letter-spacing:-.02em;align-self:end}
+.fa-how li>span:last-child{font:400 15px/1.4 var(--sans);color:#3a3936;align-self:start}
+.fa-hw-stack .fa-hw-th{position:absolute;top:2px;left:calc(var(--i)*16px);width:40px;height:56px;transform:rotate(calc((var(--i) - 1)*7deg));box-shadow:0 6px 12px -6px rgba(0,0,0,.4);overflow:hidden;background:#ddd}
+.fa-hw-stack .fa-hw-th img{width:100%;height:100%;object-fit:cover}
+.fa-hw-pick{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.fa-hw-dots{display:flex}.fa-hw-dots i{width:16px;height:16px;border-radius:50%;margin-right:-4px;border:2px solid var(--paper,#FAF9F6)}
+.fa-hw-chip{font:600 11px/1 var(--sans);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 8px;width:max-content}
+.fa-hw-chip em{font:italic 400 12px/1 var(--serif)}
+.fa-hw-plus{position:absolute;right:2px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#E8F5BB;font:600 14px/20px var(--sans);text-align:center}
+.fa-hw-doc{width:52px!important;background:#fff;border:1px solid var(--line);padding:9px 8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 14px -8px rgba(0,0,0,.3)}
+.fa-hw-doc i{display:block;height:3px;background:#cfccc6;border-radius:2px}.fa-hw-doc i:nth-child(2){width:70%}.fa-hw-doc i:nth-child(3){background:#E8F5BB;height:5px}.fa-hw-doc i:nth-child(4){width:55%}
+@media (max-width:900px){
+  .fa-hero2{grid-template-columns:1fr;align-items:start}
+  .fa-how{grid-template-columns:repeat(3,1fr);border-top:0;gap:10px}
+  .fa-how li{grid-template-columns:1fr;grid-template-rows:auto;row-gap:4px;border:1px solid var(--line);border-radius:4px;padding:10px;align-content:start}
+  .fa-how .fa-hw-vis{grid-row:auto;height:58px;margin-bottom:4px}
+  .fa-how .fa-hw-n{grid-row:auto}
+  .fa-how b{font-size:17px}
+  .fa-how li>span:last-child{font-size:12.5px}
+}
+
+/* ---------- Labelled add buttons ---------- */
+body.fa .fa-add{width:auto;height:auto;min-height:40px;min-width:0;padding:0 14px 0 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--sans);white-space:nowrap;background:#fff}
+body.fa .fa-add i{font-style:normal;font-size:17px;line-height:1;width:14px;text-align:center}
+body.fa .fa-add .fa-add-d{display:none}
+body.fa .fa-add[aria-pressed=true]{background:var(--ink);color:var(--lime,#E8F5BB)}
+body.fa .fa-add[aria-pressed=true] i{font-size:0}
+body.fa .fa-add[aria-pressed=true] i::after{content:"✓";font-size:14px}
+body.fa .fa-add[aria-pressed=true] .fa-add-t{display:none}
+body.fa .fa-add[aria-pressed=true] .fa-add-d{display:inline}
+body.fa .fa-add span{font-size:13px}
+body.fa .fa-el-sw .fa-add{width:auto;height:auto;min-height:36px;padding:0 11px 0 8px;font-size:12px}
+body.fa .fa-el.is-on{background:linear-gradient(90deg,rgba(232,245,187,.55),transparent 80%)}
+body.fa .fa-els-color .fa-el.is-on{background:none}
+.fa-plus-demo{display:inline-block;padding:1px 8px;border:1px solid var(--ink);border-radius:999px;font:600 12px/1.5 var(--sans);background:#fff;width:auto!important;height:auto!important}
+.fa-tags-l{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:6px;align-self:center}
+/* add feedback in the tray */
+.fa-tb-flash{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:#E8F5BB;font:600 13px/1 var(--sans);padding:9px 14px;border-radius:999px;white-space:nowrap;max-width:86vw;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.fa-tb-flash.on{opacity:1;transform:translate(-50%,-4px)}
+@media (prefers-reduced-motion:reduce){.fa-tb-flash{transition:none}}
+body.fa .fa-add[aria-pressed=true] span::after{content:none}
+
+/* ---------- Studio: starter picks, CTA ---------- */
+.fa-muted{color:var(--muted);font-size:14px}
+.fa-starter-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fa-starter-list li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;padding:10px;background:#fff;border:1px solid var(--line);border-radius:4px}
+.fa-starter-img img{width:64px;height:84px;object-fit:cover;display:block}
+.fa-starter-list b{display:block;font:500 15px/1.2 var(--display);margin-bottom:8px}
+.fa-qadd{display:inline-flex;align-items:center;min-height:36px;margin:0 6px 6px 0;padding:0 12px;border:1px solid var(--ink);border-radius:999px;background:#fff;font:600 13px/1 var(--sans);cursor:pointer;color:var(--ink)}
+.fa-qadd:hover{background:var(--lime,#E8F5BB)}
+.fa-starter-st{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin-top:14px}
+.fa-starter-st span{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:10px}
+.fa-cta2{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:18px 20px;background:var(--lime,#E8F5BB);border:1px solid rgba(35,35,35,.08);margin:14px 0}
+.fa-cta2 b{font:500 clamp(20px,1.8vw,26px)/1.1 var(--display);letter-spacing:-.02em}
+.fa-cta2 p{margin:4px 0 0;font-size:15px}

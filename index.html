@@ -35,7 +35,7 @@
   --iri:linear-gradient(135deg,#E4DEF6 0%,#C3B8E6 20%,#A9D6CB 42%,#F0C4CF 60%,#D9E88A 80%,#CFC6EE 100%);
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Zen Old Mincho","Instrument Serif",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --shadow:0 1px 2px rgba(35,35,35,.04),0 14px 36px -14px rgba(35,35,35,.18);
-  --pad:clamp(20px,4vw,56px);--max:1240px;
+  --pad:clamp(20px,4vw,64px);--max:1440px;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -60,7 +60,7 @@ p{margin:0;text-wrap:pretty}
 .chip .dot{width:7px;height:7px;border-radius:50%;background:#B9D65A;box-shadow:0 0 0 3px var(--lime)}
 
 /* nav */
-.kp-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.2em .9em;padding:11px var(--pad);background:var(--citron);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font:600 13px/1.25 var(--sans);letter-spacing:.06em;text-align:center;position:relative;z-index:21}
+.kp-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.2em .9em;padding:11px var(--pad);background:var(--citron);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font:600 clamp(12.5px,.95vw,15px)/1.25 var(--sans);letter-spacing:.06em;text-align:center;position:relative;z-index:21}
 .kp-banner .kp-b-q{text-transform:uppercase}
 .kp-banner .kp-b-a{font-weight:500;letter-spacing:0}
 .kp-banner em{font:italic 400 1.32em/1 var(--serif);letter-spacing:0}
@@ -69,14 +69,32 @@ p{margin:0;text-wrap:pretty}
 .kp-banner:hover{background:var(--lime)}
 .kp-banner:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 @media (prefers-reduced-motion:reduce){.kp-banner .kp-b-a>span{transition:none}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.menu-btn i{display:block;width:18px;height:1.6px;background:var(--ink);transition:transform .2s}
+.menu-btn[aria-expanded=true] i:first-of-type{transform:translateY(3.3px) rotate(45deg)}.menu-btn[aria-expanded=true] i:last-of-type{transform:translateY(-3.3px) rotate(-45deg)}
+.mnav{position:sticky;top:64px;z-index:19;display:flex;flex-direction:column;padding:8px var(--pad) 20px;background:rgba(250,249,246,.97);border-bottom:1px solid var(--line);font-family:var(--sans)}
+.mnav[hidden]{display:none}
+.mnav a{padding:14px 0;font-size:18px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.mnav .btn{margin-top:16px}
+.intents .pick .ttl{font-size:24px}
+.pick-go{font:600 14px/1 var(--sans);margin-top:4px}
+.linkish{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-top:10px;display:inline-block;color:var(--ink);font-size:14px;padding:8px 4px}
+.linkish:focus-visible{outline:2px solid var(--ink)}
+@media (min-width:901px){body .hxb .flyer{width:min(34%,500px)}}
+body .hxb .flyer .lede{font-size:clamp(16px,1.25vw,19px)}
+body .hxb .flyer .launch{font-size:14px}
+@media (min-width:1600px){body{font-size:18px}.sec-head p,.city p{font-size:19px}}
+@media (max-width:960px){.menu-btn{display:inline-flex}.nav .links{gap:10px}}
+@media (max-width:560px){.nav .links .btn.primary{padding:10px 16px;min-height:44px;font-size:14px}}
 .nav{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:clamp(68px,5.4vw,84px)}
 .nav .logo img{height:34px;width:auto;display:block}
 .nav .links{font-family:var(--sans);display:flex;align-items:center;gap:30px}
-.nav .links a:not(.btn){font-size:15px;text-decoration:none;opacity:.8}
+.nav .links a:not(.btn){font-size:clamp(15px,1.05vw,16px);text-decoration:none;opacity:.8}
 .nav .links a:not(.btn):hover{opacity:1}
-.nav .btn{min-height:42px;padding:11px 18px;font-size:14px}
+.nav .btn{min-height:46px;padding:12px 22px;font-size:15px}
 
 /* hero */
 .hero{padding:clamp(40px,7vw,96px) 0 clamp(64px,8vw,112px)}
@@ -332,10 +350,16 @@ html.no-intro .intro{display:none}
       <a href="#sponsors">For sponsors</a>
       <a href="#hosts">For hosts</a>
       <a href="#city">Your city</a>
+      <a href="/flyers/">Flyer Archive</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="vh">Menu</span><i></i><i></i></button>
       <button class="btn primary" type="button" data-open="choose">Join Kanpai</button>
     </nav>
   </div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Menu" hidden>
+  <a href="#sponsors">For sponsors</a><a href="#hosts">For hosts</a><a href="#city">Your city</a><a href="/flyers/">Flyer Archive</a><a href="/flyers/studio/">Flyer builder</a>
+  <button class="btn primary" type="button" data-open="intent">Find sponsorship</button>
+</nav>
 
 <main>
 <section class="hx hxb" aria-labelledby="hero-title">
@@ -348,8 +372,8 @@ html.no-intro .intro{display:none}
       <div class="flyer rv" style="--d:.14s">
         <p class="lede"><b>Kanpai connects real-world communities with sponsors who want to reach them.</b> From hack nights and salons to book clubs and supper clubs, we’re making good gatherings easier to fund.</p>
         <div class="ctas">
-          <button class="btn primary" type="button" data-open="sponsor">Find communities to sponsor</button>
-          <button class="btn outline" type="button" data-open="host">Get sponsored</button>
+          <button class="btn primary" type="button" data-open="intent" data-track="host_cta" data-track-where="hero">Find sponsorship</button>
+          <button class="btn outline" type="button" data-open="sponsor">Find communities to sponsor</button>
         </div>
         <p class="launch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Launching in San Francisco. Coming to more cities soon.</p>
       </div>
@@ -407,7 +431,7 @@ html.no-intro .intro{display:none}
         <span class="who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.4 3-5.3 6-5.3s5.4 1.9 6 5.3"/><circle cx="16.8" cy="9" r="2.4"/><path d="M16.2 14.3c2.5.1 4.3 1.8 4.8 4.6"/></svg>For hosts</span>
         <h3>Make gathering <br>your thing.</h3>
         <p>Find funding for the communities you love building.</p>
-        <button class="go" type="button" data-open="host">Become a founding host <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></button>
+        <button class="go" type="button" data-open="intent">Become a founding host <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></button>
       </article>
     </div>
   </div>
@@ -449,7 +473,7 @@ html.no-intro .intro{display:none}
   <p class="rv" style="--d:.12s">Let’s build a world worth showing up for.</p>
   <div class="ctas rv" style="--d:.18s">
     <button class="btn primary" type="button" data-open="sponsor">Become a founding sponsor</button>
-    <button class="btn outline" type="button" data-open="host">Become a founding host</button>
+    <button class="btn outline" type="button" data-open="intent">Become a founding host</button>
   </div>
 </section>
 </main>
@@ -471,10 +495,10 @@ html.no-intro .intro{display:none}
       <div class="stack" style="gap:18px">
         <h2 id="join-title">What brings you here?</h2>
         <div class="picks">
-          <button class="pick ho" type="button" data-go="host">
+          <button class="pick ho" type="button" data-go="intent">
             <img src="assets/e3.jpg" alt="">
-            <span class="body"><span class="chip" style="align-self:flex-start">For hosts</span><span class="ttl">I organize gatherings</span>
-            <p>Salons, supper clubs, run clubs, hack nights. Find sponsors who can fund the night or cover the space, food or drinks.</p></span>
+            <span class="body"><span class="chip" style="align-self:flex-start">For hosts</span><span class="ttl">Find sponsorship</span>
+            <p>For organizers of salons, supper clubs, run clubs, hack nights, parties. First-time hosts welcome.</p></span>
           </button>
           <button class="pick sp" type="button" data-go="sponsor">
             <img src="assets/e1.jpg" alt="" style="object-position:50% 15%">
@@ -486,11 +510,31 @@ html.no-intro .intro{display:none}
       </div>
     </div>
 
+    <div data-step="intent" hidden>
+      <div class="stack" style="gap:18px">
+        <button class="back" type="button" data-go="choose">← Back</button>
+        <h2 id="intent-title">What are you organizing?</h2>
+        <div class="picks intents">
+          <a class="pick ho" href="/host/?for=event" data-track="host_intent" data-track-where="event">
+            <img src="assets/e2.jpg" alt="">
+            <span class="body"><span class="ttl">I have an upcoming event</span>
+            <p>Find support for a specific gathering. Rough details are fine.</p><span class="pick-go">Tell us about it →</span></span>
+          </a>
+          <a class="pick ho" href="/host/?for=regular" data-track="host_intent" data-track-where="regular">
+            <img src="assets/e3.jpg" alt="">
+            <span class="body"><span class="ttl">I host regularly</span>
+            <p>Build ongoing sponsorship relationships for your community.</p><span class="pick-go">Set up your host page →</span></span>
+          </a>
+        </div>
+        <p class="fine" style="text-align:center">Both take about 5–10 minutes and save as you go. You don't need an established community: first events are welcome. Kanpai reviews every application; sponsorship isn't guaranteed.<br><button class="linkish" type="button" data-go="host">Not ready yet? Just join the host waitlist</button></p>
+      </div>
+    </div>
+
     <form data-step="host" data-role="host" novalidate hidden>
       <div class="stack" style="gap:16px">
-        <button class="back" type="button" data-go="choose">← Back</button>
-        <h2>Become a founding host</h2>
-        <p style="font-size:15px" class="muted">We review every host and their past events before anyone is listed, so sponsors only ever see real communities.</p>
+        <button class="back" type="button" data-go="intent">← Back</button>
+        <h2>Join the host waitlist</h2>
+        <p style="font-size:15px" class="muted">Just the basics for now. We'll email you when Kanpai opens, and anything you enter here carries over if you set up a full host page later.</p>
         <div class="fields">
           <label>Name<input name="name" autocomplete="name" placeholder="Your name" required></label>
           <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
@@ -498,7 +542,7 @@ html.no-intro .intro{display:none}
           <label>What do you host?<select name="event_type">
             <option>Salon or supper club</option><option>Run club</option><option>Hack night or demo night</option><option>Book club</option><option>Game night</option><option>Party</option><option>Conference or summit</option><option>Something else</option></select></label>
           <label>City<input name="city" autocomplete="address-level2" value="San Francisco" required></label>
-          <label>Website or social (optional)<input name="past_events_profile" type="url" placeholder="Past event page, IG, Discord"></label>
+          <label>Website or social <small>(optional)</small><input name="past_events_profile" type="url" placeholder="Past event page, IG, Discord"></label>
         </div>
         <div class="form-foot"><span class="err" role="alert"></span><button class="btn primary" type="submit">Join as a host</button></div>
         <span class="fine">No account needed. We’ll email you when the beta opens.</span>
@@ -528,8 +572,8 @@ html.no-intro .intro{display:none}
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ovals" fill="url(#iri)"/><use href="#ovals" fill="url(#sheen)"/></svg>
         <h2>Kanpai! You’re on the list.</h2>
         <p class="muted">We’ll be in touch when the first San Francisco cohort opens.</p>
-        <a class="btn primary" href="/host/" data-host-only hidden>Set up your host page now →</a>
-        <p class="muted" data-host-only hidden style="font-size:14px">Want sponsors to see you sooner? It takes about 10 minutes.</p>
+        <a class="btn primary" href="/host/?for=regular" data-host-only hidden>Set up your host page now →</a>
+        <p class="muted" data-host-only hidden style="font-size:14px">Want sponsors to see you sooner? Your name, email and community are already filled in.</p>
         <button class="btn outline" type="button" data-close>Close</button>
       </div>
     </div>
@@ -541,6 +585,13 @@ html.no-intro .intro{display:none}
   const FORM = "https://formspree.io/f/xppzqvgv";
   const post = (payload) => fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
     .then(r => { if (!r.ok) throw new Error(r.status); });
+
+  // mobile menu
+  const mb = document.querySelector(".menu-btn"), mn = document.getElementById("mnav");
+  const setMenu = on => { mn.hidden = !on; mb.setAttribute("aria-expanded", on); document.body.classList.toggle("menu-open", on); };
+  mb.addEventListener("click", () => setMenu(mn.hidden));
+  mn.addEventListener("click", e => { if (e.target.closest("a,button")) setMenu(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !mn.hidden) { setMenu(false); mb.focus(); } });
 
   // nav border on scroll
   const nav = document.querySelector(".nav");
@@ -579,6 +630,7 @@ html.no-intro .intro{display:none}
     if (host && !payload.past_events_profile) payload.past_events_profile = "(none given)";
     if (!host && !payload.associated_org) payload.associated_org = "(individual)";
     btn.disabled = true; btn.textContent = "Sending…"; err.textContent = "";
+    if (host) { try { const k = "kanpai-host-draft"; if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ hstep: 0, d: { name: payload.name, email: payload.email, community: payload.community, location: payload.city } })); } catch (_) {} }
     try { await post(payload); form.reset(); dlg.querySelectorAll("[data-host-only]").forEach(el => el.hidden = !host); show("done"); }
     catch (_) { err.textContent = "Something went wrong. Please try again in a moment."; }
     finally { btn.disabled = false; btn.textContent = label; }

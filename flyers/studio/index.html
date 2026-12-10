@@ -37,8 +37,8 @@
     <p class="fa-meta"><a href="../">← Flyer Archive</a></p>
     <h1><span class="fa-h-big">Remix Studio</span><span class="fa-h-sub">Collect what you love. <em>Make something of your own.</em></span></h1>
     <ol class="fa-steps" aria-label="Stages">
-      <li><a href="#st-a"><b>A</b> Inspiration</a></li><li><a href="#st-b"><b>B</b> Your event</a></li>
-      <li><a href="#st-c"><b>C</b> Where it goes</a></li><li><a href="#st-d"><b>D</b> Your prompt</a></li>
+      <li><a href="#st-a"><b>A</b> Your inspiration</a></li><li><a href="#st-b"><b>B</b> Your event</a></li>
+      <li><a href="#st-c"><b>C</b> Your formats</a></li><li><a href="#st-d"><b>D</b> Your prompt</a></li>
     </ol>
   </header>
 
@@ -68,7 +68,7 @@
   </section>
 
   <section class="fa-st" id="st-c" aria-labelledby="st-c-h">
-    <div class="fa-st-l"><b class="fa-st-n">C</b><h2 id="st-c-h">Where will you share it?</h2>
+    <div class="fa-st-l"><b class="fa-st-n">C</b><h2 id="st-c-h">Your formats</h2>
       <p>Pick every place it will live. Each format is recomposed, not stretched. <i>Required</i> marks a fixed standard, <i>official</i> a ratio the platform itself recommends; the rest are recommended design presets.</p></div>
     <div class="fa-st-body">
       <div class="fa-kits" id="fa-kits"></div>
@@ -85,7 +85,7 @@
 
   <section class="fa-st" id="st-d" aria-labelledby="st-d-h">
     <div class="fa-st-l"><b class="fa-st-n">D</b><h2 id="st-d-h">Your prompt</h2>
-      <p>Written for ChatGPT Images. Built in your browser from your selections, with no AI calls and nothing sent anywhere.</p></div>
+      <p>An art-directed brief for ChatGPT Images. Kanpai doesn't make the images: copy the prompt, paste it into ChatGPT, and ChatGPT generates the artwork. Built in your browser from your selections, with nothing sent anywhere.</p></div>
     <div class="fa-st-body">
       <div class="fa-gen-bar">
         <button type="button" class="btn primary" id="fa-gen">Generate my prompt</button>
@@ -93,19 +93,20 @@
       </div>
       <div class="fa-result" id="fa-result" hidden>
         <div class="fa-res-actions">
-          <button type="button" class="btn primary" id="fa-copy-all">Copy complete prompt</button>
+          <button type="button" class="btn primary" id="fa-copy-all">Copy my prompt</button>
           <button type="button" class="btn outline" id="fa-copy-master">Copy master art direction</button>
           <button type="button" class="btn outline" id="fa-open-gpt">Open ChatGPT</button>
+          <a class="btn outline" href="#st-a" id="fa-edit-brief">Edit my brief</a>
           <button type="button" class="btn outline" id="fa-download">Download .txt</button>
           <span class="fa-copied" id="fa-copied" role="status"></span>
         </div>
-        <div class="fa-cta" id="fa-cta" hidden><p>Beautiful gatherings deserve support. <a href="/host/" data-track="host_click" data-track-where="studio_after_copy">Find sponsors for your next event with Kanpai →</a></p></div>
+        <div class="fa-cta fa-cta2" id="fa-cta" hidden><div><b>Your flyer is the beginning.</b><p>Find sponsors for the gathering you're bringing to life.</p></div><a class="btn primary" href="/host/?for=event" data-track="host_click" data-track-where="studio_after_copy">Find event sponsorship</a></div>
         <h3>Master art direction</h3>
         <pre class="fa-pre" id="fa-master" tabindex="0"></pre>
         <div id="fa-per"></div>
         <details class="fa-guide" open><summary>How to make your flyers in ChatGPT</summary>
           <ol>
-            <li>Copy the complete prompt, then open ChatGPT and paste it into a new chat. Image generation is built in: no extra setup.</li>
+            <li>Copy your prompt, then open ChatGPT and paste it into a new chat. Image generation is built in: no extra setup.</li>
             <li>ChatGPT will make one format at a time. If it stops after the first, reply <i>“next format”</i>, or paste a single platform's prompt from the list above.</li>
             <li>Check every word against your event details. Image models still misspell: fix text with a follow-up message, or set the final type yourself.</li>
             <li>Resize the result to the exact pixel size listed for each platform (Preview, Canva or Photoshop) and keep text inside the safe areas.</li>
