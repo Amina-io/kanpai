@@ -90,17 +90,19 @@
     if (!noSnap) save();
   }
   function undo() { const h = S.hist.pop(); if (h) { S.items = h.items; save(); } }
-  function clearAll() { snapshot("clear"); S.items = []; S.colorLead = ""; save(); }
+  function clearAll() { snapshot("clear"); S.items = []; S.colorLead = ""; justCleared = true; save(); }
   const sourcesOf = () => { const m = new Map(); S.items.forEach((i) => i.sources.forEach((s) => m.set(s.slug, s))); return [...m.values()]; };
 
   /* =====================================================================================
      TRAY: compact bar that appears after the first selection; expands into a panel.
      ===================================================================================== */
   const isStudio = !!$(".fa-studio");
+  let justCleared = false;
   function mountTray() {
     const bar = document.createElement("div");
     bar.className = "fa-traybar"; bar.hidden = true;
     bar.innerHTML = `<button type="button" class="fa-tb-open" aria-expanded="false" aria-controls="fa-tray-panel"><span class="fa-tb-thumbs" aria-hidden="true"></span><span class="fa-tb-count"></span></button>
+      <button type="button" class="fa-tb-undo" hidden>Undo</button><span class="fa-tb-flash" role="status" aria-live="polite"></span>
       <a class="fa-tb-build" href="${ROOT}studio/#st-a" data-track="builder_start" data-track-where="tray">Build my flyer <span aria-hidden="true">→</span></a>`;
     const panel = document.createElement("section");
     panel.className = "fa-tray-panel"; panel.id = "fa-tray-panel"; panel.hidden = true;
@@ -112,6 +114,9 @@
       if (on) { track("tray_open"); renderPanel(); $(".fa-tp-close", panel).focus(); }
     }
     openBtn.addEventListener("click", () => setOpen(panel.hidden));
+    $(".fa-tb-undo", bar).addEventListener("click", () => undo());
+    let flashT = 0;
+    bar.flash = (msg) => { const f = $(".fa-tb-flash", bar); f.textContent = msg; f.classList.add("on"); clearTimeout(flashT); flashT = setTimeout(() => f.classList.remove("on"), 1800); };
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); openBtn.focus(); } });
     panel.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
@@ -133,11 +138,15 @@
     }
     function render() {
       const n = S.items.length;
-      bar.hidden = n === 0 && S.hist.length === 0 || isStudio;
+      if (n > 0) justCleared = false;
+      bar.hidden = isStudio || (n === 0 && !justCleared);
+      bar.classList.toggle("fa-tb-empty", n === 0);
       document.body.classList.toggle("fa-has-tray", !bar.hidden);
       const src = sourcesOf();
       $(".fa-tb-thumbs", bar).innerHTML = src.slice(-4).map((s) => `<img src="${ROOT}${esc(s.img)}" alt="" width="26" height="34">`).join("");
-      $(".fa-tb-count", bar).innerHTML = `<b>${n}</b> ${n === 1 ? "element" : "elements"}<span class="fa-tb-sub"> from ${src.length} ${src.length === 1 ? "flyer" : "flyers"}</span>`;
+      $(".fa-tb-count", bar).innerHTML = n === 0 ? `Collection cleared` : `<b>${n}</b> ${n === 1 ? "element" : "elements"}<span class="fa-tb-sub"> from ${src.length} ${src.length === 1 ? "flyer" : "flyers"}</span>`;
+      $(".fa-tb-undo", bar).hidden = n !== 0;
+      $(".fa-tb-build", bar).hidden = n === 0;
       renderPanel();
     }
     listeners.push(render); render();
@@ -175,9 +184,12 @@
       const b = e.target.closest(".fa-add");
       if (b) {
         const el = byId[b.dataset.el];
-        if (has(el, P.slug)) removeSource(el, P.slug);
+        const catName = (CATS.find(([c]) => c === el.cat) || [, "Trait"])[1];
+        if (has(el, P.slug)) { removeSource(el, P.slug); trayBar.flash && trayBar.flash(`Removed from your brief`); }
         else {
           addEl(el, P);
+          const n = S.items.length;
+          trayBar.flash && trayBar.flash(`${catName} added · ${n} ${n === 1 ? "element" : "elements"} in your brief`);
           if (!reduceMotion()) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); trayBar.classList.remove("bump"); void trayBar.offsetWidth; trayBar.classList.add("bump"); }
         }
         return;
@@ -284,13 +296,44 @@
     /* ---- Stage A ---- */
     const colorSources = () => { const m = new Map(); S.items.filter((i) => i.cat === "color").forEach((i) => i.sources.forEach((s) => m.set(s.slug, s))); return [...m.values()]; };
     const hexesOf = (i) => i.kind === "palette" ? i.value.split(",").map((h) => h.trim()) : [i.value];
+
+    /* Starter picks for visitors who arrive with nothing collected: real flyers, real traits. */
+    let starterSeed = Math.floor(Math.random() * 1e6);
+    function renderStarter() {
+      const box = $("#fa-starter"); if (!box) return;
+      loadAll().then((all) => {
+        const box2 = $("#fa-starter"); if (!box2) return;
+        const pool = all.filter((f) => f.img && (f.elements || []).length);
+        const pick = []; let x = starterSeed;
+        while (pick.length < 6 && pick.length < pool.length) { x = (x * 9301 + 49297) % 233280; const f = pool[x % pool.length]; if (!pick.includes(f)) pick.push(f); }
+        const first = (f, test) => (f.elements || []).find(test);
+        const styles = new Map();
+        pool.forEach((f) => (f.elements || []).filter((el) => el.cat === "aesthetic" && el.note === "style family").forEach((el) => { const k = el.value; if (!styles.has(k)) styles.set(k, { el, f, n: 0 }); styles.get(k).n++; }));
+        const topStyles = [...styles.values()].sort((a, b) => b.n - a.n).slice(0, 8);
+        box2.innerHTML = `<ul class="fa-starter-list">${pick.map((f) => {
+          const opts = [["Palette", first(f, (el) => el.kind === "palette")], ["Type", first(f, (el) => el.cat === "typography")], ["Layout", first(f, (el) => el.cat === "composition" && !el.note)], ["Texture", first(f, (el) => el.cat === "texture")]].filter(([, el]) => el);
+          return `<li><a href="../${esc(f.slug)}/" class="fa-starter-img"><img src="../${esc(f.img)}" alt="${esc(f.title)}" loading="lazy"></a><div><b>${esc(f.title)}</b>${opts.map(([lab, el]) => `<button type="button" class="fa-qadd" data-slug="${esc(f.slug)}" data-el="${esc(el.id)}" title="${esc(el.label)}">+ ${lab}</button>`).join("")}</div></li>`;
+        }).join("")}</ul>
+        <p class="fa-starter-foot"><button type="button" class="fa-linkbtn" id="fa-shuffle">Show other flyers</button></p>
+        ${topStyles.length ? `<p class="fa-starter-st"><span>Or start from a style:</span>${topStyles.map((t) => `<button type="button" class="fa-qadd" data-slug="${esc(t.f.slug)}" data-el="${esc(t.el.id)}">+ ${esc(t.el.label)}</button>`).join("")}</p>` : ""}`;
+      }).catch(() => { const b = $("#fa-starter"); if (b) b.innerHTML = `<p class="fa-muted">Couldn't load flyers. <a href="../">Open the archive</a> instead.</p>`; });
+    }
+    insp.addEventListener("click", (e) => {
+      if (e.target.closest("#fa-shuffle")) { starterSeed += 7919; renderStarter(); return; }
+      const q = e.target.closest(".fa-qadd"); if (!q) return;
+      const f = (ALL || []).find((x) => x.slug === q.dataset.slug); if (!f) return;
+      const el = f.elements.find((x) => x.id === q.dataset.el); if (!el) return;
+      addEl(el, { slug: f.slug, title: f.title, img: f.img, no: f.no });
+      track("element_select", { category: el.cat, where: "studio_starter" });
+    });
     let inspSig = "";
     function renderInsp() {
       const sig = JSON.stringify([S.items, S.colorLead, S.hist.length]);
       if (sig === inspSig) return;
       inspSig = sig;
       if (!S.items.length) {
-        insp.innerHTML = `<div class="fa-empty-st"><p>Nothing collected yet.</p><p>Open any flyer in the <a href="../">archive</a> and tap <b>+</b> next to a colour, a typography trait, a texture or a layout idea. Mix traits from as many flyers as you like.</p><p>You can still write an exploratory prompt from your event details alone.</p></div>`;
+        insp.innerHTML = `<div class="fa-empty-st"><p><b>Nothing collected yet.</b> Two ways to start:</p><p><a class="btn outline" href="../#fa-grid">Browse the archive</a> and press <b>+ Add</b> on any colour, type trait, layout or texture, or pick ingredients straight from the flyers below.</p><div id="fa-starter" class="fa-starter" aria-live="polite"><p class="fa-muted">Loading flyers…</p></div><p class="fa-muted">You can also skip this and write an exploratory prompt from your event details alone.</p></div>`;
+        renderStarter();
         return;
       }
       const src = sourcesOf();

@@ -329,6 +329,21 @@ def meta_line(r):
 
 
 # ------------------------------------------------------------------ pages
+def how_it_works(recs):
+    """Compact 01/02/03 explainer illustrated with real archive artwork and a real palette."""
+    demo = [r for r in recs if not r.get("_ref")][:3]
+    if len(demo) < 3:
+        return ""
+    thumbs = "".join(f'<span class="fa-hw-th" style="--i:{i}">{art(r, "../", sizes="64px")}</span>' for i, r in enumerate(demo))
+    pal = (demo[0].get("palette") or [])[:4]
+    dots = "".join(f'<i style="background:{e(c["hex"])}"></i>' for c in pal)
+    return f"""<ol class="fa-how" aria-label="How it works">
+    <li><span class="fa-hw-vis fa-hw-stack" aria-hidden="true">{thumbs}</span><span class="fa-hw-n">01</span><b>Discover</b><span>Browse real graphic design.</span></li>
+    <li><span class="fa-hw-vis fa-hw-pick" aria-hidden="true"><span class="fa-hw-dots">{dots}</span><span class="fa-hw-chip">Aa <em>type</em></span><span class="fa-hw-plus">+</span></span><span class="fa-hw-n">02</span><b>Collect</b><span>Save the individual design elements you love.</span></li>
+    <li><span class="fa-hw-vis fa-hw-doc" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="fa-hw-n">03</span><b>Create</b><span>Build a custom prompt for your event.</span></li>
+  </ol>"""
+
+
 def card(r, i):
     data = {
         "slug": r["_slug"], "cat": r["_cat"] or "", "era": r["_era"] or "undated",
@@ -391,10 +406,14 @@ def index_page(recs, preview, n_refs=0):
 {preview_banner(preview)}
 {nav()}
 <main id="main">
-<section class="fa-hero">
-  <h1><span class="fa-h-big">Flyer Archive</span><span class="fa-h-sub">Human-made graphics for <em>parties, dinners, salons</em> and late nights.</span></h1>
-  <p class="fa-lede">Browse the collection, read each flyer's visual DNA, and turn what you love into an original brief for your next gathering.</p>
+<section class="fa-hero fa-hero2">
+  <div class="fa-hero-copy">
+  <h1><span class="fa-h-big">Flyer Archive</span><span class="fa-h-sub">Good design starts with <em>good taste.</em></span></h1>
+  <p class="fa-lede">Explore real human-designed flyers. Collect the colours, typography and textures you love. Turn them into a custom creative prompt for your next event.</p>
+  <p class="fa-hero-cta"><a class="btn primary" href="#fa-grid" data-track="explore_click">Explore flyers <span aria-hidden="true">↓</span></a> <a class="btn outline" href="studio/" data-track="builder_start" data-track-where="hero">Build my flyer <span aria-hidden="true">→</span></a></p>
   <p class="fa-count">{f'{len(recs)} works · private local preview · from {e(", ".join(sources))}' if recs and preview else f'{len(recs)} works · from {e(", ".join(sources))} · updated {date.today():%b %Y}' if recs else f'Opening soon · first works in review · {date.today():%b %Y}'}{f' · <a href="references/">{n_refs} linked references →</a>' if n_refs else ''}</p>
+  </div>
+  {how_it_works(recs)}
 </section>
 
 <section class="fa-tools" aria-label="Search and filter">
@@ -418,7 +437,7 @@ def index_page(recs, preview, n_refs=0):
   <div class="fa-b-head">
     <h2 id="b-h">Remix Studio</h2>
     <p>Open any flyer and collect single traits with <b>+</b>: two colours from one, the type from another, a texture from a third. The Studio turns your collection and your event details into an original brief and a ChatGPT Images prompt for every platform you post on. Free, no sign-up, nothing leaves your browser.</p>
-    <p class="fa-b-cta"><a class="btn primary" href="studio/" data-track="builder_start" data-track-where="index">Open the Remix Studio</a> <button type="button" class="btn outline fa-surprise">Surprise me</button></p>
+    <p class="fa-b-cta"><a class="btn primary" href="studio/" data-track="builder_start" data-track-where="index">Build my flyer →</a> <button type="button" class="btn outline fa-surprise">Surprise me</button></p>
   </div>
 </section>
 
@@ -481,6 +500,10 @@ def tag_link(kind, value, label=None, up="../", swatch=None):
             f'{f"<i class=c-{swatch}></i>" if swatch else ""}{e(label or value)}</a>')
 
 
+ADD_VERB = {"color": "Add colour", "typography": "Add type", "composition": "Add layout", "aesthetic": "Add style",
+            "texture": "Add texture", "imagery": "Add imagery", "format": "Add format"}
+
+
 def dna_block(r, els):
     groups = []
     for cat, label in CATEGORIES:
@@ -489,8 +512,9 @@ def dna_block(r, els):
             continue
         items = []
         for x in rows:
+            verb = "Add palette" if x["kind"] == "palette" else "Add" if x["kind"] == "swatch" else ADD_VERB.get(cat, "Add")
             add = (f'<button type="button" class="fa-add" data-el="{x["id"]}" aria-pressed="false" '
-                   f'aria-label="Add {e(label.lower())}: {e(x["label"])} to your brief"><span aria-hidden="true">+</span></button>')
+                   f'aria-label="{e(verb)}: {e(x["label"])} to your flyer brief"><i aria-hidden="true">+</i><span class="fa-add-t">{e(verb)}</span><span class="fa-add-d" aria-hidden="true">Added</span></button>')
             if x["kind"] == "swatch":
                 items.append(f'<li class="fa-el fa-el-sw" style="--sw:{e(x["value"])}"><i class="fa-chip" aria-hidden="true"></i>'
                              f'<button type="button" class="fa-hex" data-copy="{e(x["value"])}" aria-label="Copy {e(x["value"])}">{e(x["value"])}</button>'
@@ -582,11 +606,11 @@ def detail_page(r, recs, preview, rel_slugs=()):
   <article class="fa-info">
     <p class="fa-meta">{meta_line(r)}</p>
     <h1>{e(title)}</h1>
-    <p class="fa-tags" aria-label="Discover related flyers">{"".join(tags)}</p>
+    <p class="fa-tags" aria-label="Browse similar flyers"><span class="fa-tags-l">Browse similar</span>{"".join(tags)}</p>
     {f'<section class="fa-why"><h2>Why it works</h2><p>{e(why)}</p></section>' if why else ""}
     <section class="fa-dna" aria-labelledby="dna-h">
       <div class="fa-dna-head"><h2 id="dna-h">Visual DNA</h2>
-        <p>Tap <span class="fa-plus-demo" aria-hidden="true">+</span> to collect a single trait for your own flyer. Tags above find related work.</p></div>
+        <p><b>Collect what you love.</b> Press <span class="fa-plus-demo" aria-hidden="true">+ Add</span> on any single colour, type trait, layout or texture to save it to your flyer brief. Keep browsing: your picks follow you. The tags above only browse similar flyers.</p></div>
       {dna_block(r, els)}
       <p class="fa-note">Colours are measured from the scan. Typography, layout and texture notes are AI-assisted observations{" reviewed by a curator" if r.get("visual") and r.get("curation") == "approved" else " (not yet curator-reviewed)"}; influences are interpretation, not provenance. We describe letterforms rather than name fonts we can't verify.</p>
     </section>
@@ -631,8 +655,8 @@ def studio_page(preview):
     <p class="fa-meta"><a href="../">← Flyer Archive</a></p>
     <h1><span class="fa-h-big">Remix Studio</span><span class="fa-h-sub">Collect what you love. <em>Make something of your own.</em></span></h1>
     <ol class="fa-steps" aria-label="Stages">
-      <li><a href="#st-a"><b>A</b> Inspiration</a></li><li><a href="#st-b"><b>B</b> Your event</a></li>
-      <li><a href="#st-c"><b>C</b> Where it goes</a></li><li><a href="#st-d"><b>D</b> Your prompt</a></li>
+      <li><a href="#st-a"><b>A</b> Your inspiration</a></li><li><a href="#st-b"><b>B</b> Your event</a></li>
+      <li><a href="#st-c"><b>C</b> Your formats</a></li><li><a href="#st-d"><b>D</b> Your prompt</a></li>
     </ol>
   </header>
 
@@ -662,7 +686,7 @@ def studio_page(preview):
   </section>
 
   <section class="fa-st" id="st-c" aria-labelledby="st-c-h">
-    <div class="fa-st-l"><b class="fa-st-n">C</b><h2 id="st-c-h">Where will you share it?</h2>
+    <div class="fa-st-l"><b class="fa-st-n">C</b><h2 id="st-c-h">Your formats</h2>
       <p>Pick every place it will live. Each format is recomposed, not stretched. <i>Required</i> marks a fixed standard, <i>official</i> a ratio the platform itself recommends; the rest are recommended design presets.</p></div>
     <div class="fa-st-body">
       <div class="fa-kits" id="fa-kits"></div>
@@ -679,7 +703,7 @@ def studio_page(preview):
 
   <section class="fa-st" id="st-d" aria-labelledby="st-d-h">
     <div class="fa-st-l"><b class="fa-st-n">D</b><h2 id="st-d-h">Your prompt</h2>
-      <p>Written for ChatGPT Images. Built in your browser from your selections, with no AI calls and nothing sent anywhere.</p></div>
+      <p>An art-directed brief for ChatGPT Images. Kanpai doesn't make the images: copy the prompt, paste it into ChatGPT, and ChatGPT generates the artwork. Built in your browser from your selections, with nothing sent anywhere.</p></div>
     <div class="fa-st-body">
       <div class="fa-gen-bar">
         <button type="button" class="btn primary" id="fa-gen">Generate my prompt</button>
@@ -687,19 +711,20 @@ def studio_page(preview):
       </div>
       <div class="fa-result" id="fa-result" hidden>
         <div class="fa-res-actions">
-          <button type="button" class="btn primary" id="fa-copy-all">Copy complete prompt</button>
+          <button type="button" class="btn primary" id="fa-copy-all">Copy my prompt</button>
           <button type="button" class="btn outline" id="fa-copy-master">Copy master art direction</button>
           <button type="button" class="btn outline" id="fa-open-gpt">Open ChatGPT</button>
+          <a class="btn outline" href="#st-a" id="fa-edit-brief">Edit my brief</a>
           <button type="button" class="btn outline" id="fa-download">Download .txt</button>
           <span class="fa-copied" id="fa-copied" role="status"></span>
         </div>
-        <div class="fa-cta" id="fa-cta" hidden><p>Beautiful gatherings deserve support. <a href="/host/" data-track="host_click" data-track-where="studio_after_copy">Find sponsors for your next event with Kanpai →</a></p></div>
+        <div class="fa-cta fa-cta2" id="fa-cta" hidden><div><b>Your flyer is the beginning.</b><p>Find sponsors for the gathering you're bringing to life.</p></div><a class="btn primary" href="/host/?for=event" data-track="host_click" data-track-where="studio_after_copy">Find event sponsorship</a></div>
         <h3>Master art direction</h3>
         <pre class="fa-pre" id="fa-master" tabindex="0"></pre>
         <div id="fa-per"></div>
         <details class="fa-guide" open><summary>How to make your flyers in ChatGPT</summary>
           <ol>
-            <li>Copy the complete prompt, then open ChatGPT and paste it into a new chat. Image generation is built in: no extra setup.</li>
+            <li>Copy your prompt, then open ChatGPT and paste it into a new chat. Image generation is built in: no extra setup.</li>
             <li>ChatGPT will make one format at a time. If it stops after the first, reply <i>“next format”</i>, or paste a single platform's prompt from the list above.</li>
             <li>Check every word against your event details. Image models still misspell: fix text with a follow-up message, or set the final type yourself.</li>
             <li>Resize the result to the exact pixel size listed for each platform (Preview, Canva or Photoshop) and keep text inside the safe areas.</li>

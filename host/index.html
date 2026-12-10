@@ -151,6 +151,11 @@ fieldset.complete .legend::before{content:"✓";background:#B9D65A;color:var(--i
 @media (max-width:620px){.prog .track{width:64px}}
 footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--sans);color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
 @media (max-width:620px){.two{grid-template-columns:1fr}.legend{font-size:28px}}
+.intro .what{font-size:15px;color:var(--muted);max-width:42em;margin-top:10px}
+small.opt{font:500 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:4px}
+.done .next{text-align:left;max-width:30em;margin:10px auto 6px;padding-left:1.2em;line-height:1.55}
+.done .next li{margin:6px 0}
+.done-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.88)}}
 </style>
 </head>
@@ -161,12 +166,14 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
 <main>
   <div id="form-wrap">
     <div class="intro">
-      <h1>Set up your host page.</h1>
-      <p>Kanpai is opening to its first cohort of sponsors. Your answers become a private page that only vetted Kanpai sponsors can see. It takes about 10 minutes.</p>
+      <h1 data-t-event="Tell us about your event." data-t-regular="Set up your host page.">Set up your host page.</h1>
+      <p data-t-event="One upcoming gathering looking for support. Rough details are fine: you can leave the date or headcount blank if they aren't set yet. First events are very welcome." data-t-regular="For gatherings that run again and again. Your answers become a private host page that only vetted Kanpai sponsors can see.">Your answers become a private host page that only vetted Kanpai sponsors can see. First-time organizers are welcome.</p>
+      <p class="what">This is an application, not a booking: we review every page, then introduce you when a sponsor is a good fit. Sponsorship isn't guaranteed. It takes about 5–10 minutes and saves in this browser as you go.</p>
       <div class="promise"><span>Private to vetted sponsors</span><span>You approve every sponsor</span><span>Guests choose what they share</span></div>
     </div>
 
     <form id="host" class="stage" novalidate>
+      <input type="hidden" name="intent" value="">
       <fieldset class="glass hstep" aria-labelledby="sec-1">
         <h2 class="legend" id="sec-1" data-n="1">You</h2>
         <div class="two">
@@ -200,11 +207,11 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
           <label><input type="radio" name="frequency" value="Other"><span>Other</span></label>
         </div></div>
         <div class="two">
-          <label class="f">Typical headcount<input name="headcount" type="number" min="1" inputmode="numeric" required></label>
+          <label class="f"><span data-t-event="Expected headcount (a guess is fine)" data-t-regular="Typical headcount">Typical headcount</span> <small class="opt">optional</small><input name="headcount" type="number" min="1" inputmode="numeric"></label>
           <label class="f">Neighborhood or city<input name="location" value="San Francisco" required></label>
         </div>
-        <label class="f">Who comes? Roles, industries, vibe<textarea name="audience" required></textarea></label>
-        <label class="f">Next event date, if set<input name="next_event" type="date"></label>
+        <label class="f">Who comes, or who you hope will? Roles, industries, vibe <small class="opt">optional</small><textarea name="audience"></textarea></label>
+        <label class="f"><span data-t-event="Event date, if it's set" data-t-regular="Next event date, if set">Next event date, if set</span> <small class="opt">optional</small><input name="next_event" type="date"></label>
       </fieldset>
 
       <fieldset class="glass hstep" aria-labelledby="sec-3">
@@ -240,21 +247,21 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
           <label><input type="checkbox" name="sponsor_gets" value="Opt-in guest contacts (e.g. recruiting)"><span>Opt-in guest contacts, e.g. for recruiting</span></label>
           <label><input type="checkbox" name="sponsor_gets" value="Other"><span>Other</span></label>
         </div><small>Guest contacts are only shared with guests who say yes, for example with a checkbox on your RSVP.</small></div>
-        <label class="f">Anything you won't do or won't accept?<textarea name="wont_accept"></textarea><small>Only Kanpai sees this.</small></label>
+        <label class="f">Anything you won't do or won't accept? <small class="opt">optional</small><textarea name="wont_accept"></textarea><small>Only Kanpai sees this.</small></label>
       </fieldset>
 
       <fieldset class="glass hstep" aria-labelledby="sec-4">
         <h2 class="legend" id="sec-4" data-n="4">Show it</h2>
         <label class="f">Link to 2–3 photos from past events<input name="photos" type="url" placeholder="https://"><small>A Google Drive or Dropbox folder, or an Instagram post.</small></label>
         <label class="f">No photos yet? Tell sponsors what the night will look like<textarea name="no_photos_note" placeholder="First event, a mood board, the venue, a flyer, who's co-hosting…"></textarea><small>New gatherings are welcome. A flyer, the venue's page or a few lines about the plan is plenty.</small></label>
-        <label class="f">Links: Luma, Partiful, IG, X, site<input name="links"></label>
+        <label class="f">Links: Luma, Partiful, IG, X, site <small class="opt">optional</small><input name="links"></label>
       </fieldset>
 
       <fieldset class="glass hstep" aria-labelledby="sec-5">
         <h2 class="legend" id="sec-5" data-n="5">Permission</h2>
         <label class="consent"><input type="checkbox" name="sponsor_ok" value="Yes" required><span>Yes, Kanpai can show my host page to vetted sponsors. I'll approve any sponsor before anything is agreed.</span></label>
         <label class="consent"><input type="checkbox" name="archive_ok" value="Yes"><span>Kanpai can feature my past flyers in the public flyer archive, with credit.</span></label>
-        <label class="f">Flyer link (optional)<input name="flyers" type="url" placeholder="https://"></label>
+        <label class="f">Flyer link <small class="opt">optional</small><input name="flyers" type="url" placeholder="https://"></label>
       </fieldset>
 
       <div class="glass hstep review" data-review>
@@ -263,7 +270,7 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
         <div class="summary"></div>
         <div class="foot">
           <button class="btn back" type="button" data-back>Back</button>
-          <button class="btn" type="submit">Submit my host page</button>
+          <button class="btn" type="submit" data-t-event="Send my application">Submit my host page</button>
         </div>
         <span class="err" role="alert"></span>
         <p class="hint">We'll email you when your page is live and sponsors can see it.</p>
@@ -273,9 +280,11 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
 
   <div class="done glass" id="done" hidden tabindex="-1">
     <img class="mark" src="/assets/flower-pearl-sm.webp" alt="">
-    <h1>Kanpai! You're in.</h1>
-    <p>Thanks for setting up your page. We'll review it and email you as soon as it's live and sponsors can see it.</p>
-    <a class="btn" href="/">Back to kanpai.events</a>
+    <h1>Kanpai! Application received.</h1>
+    <p>Thanks for telling us about your gathering. Here's what happens next:</p>
+    <ol class="next"><li>We review what you sent, and may email you a question or two.</li><li>Once approved, your private host page goes live to vetted sponsors.</li><li>When a sponsor is interested, we introduce you. You approve every match; nothing is agreed without you.</li></ol>
+    <p class="hint">Sponsorship isn't guaranteed, but we'll keep you posted either way.</p>
+    <div class="done-cta"><a class="btn" href="/">Back to kanpai.events</a> <a class="btn back" href="/flyers/studio/">Meanwhile, make your flyer →</a></div>
   </div>
 </main>
 
@@ -415,8 +424,21 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
   } catch (_) { return 0; } };
 
   const start = restore();
+  // intent from the homepage: ?for=event | regular (kept in the draft)
+  const qFor = new URLSearchParams(location.search).get("for");
+  const intentEl = form.querySelector("[name=intent]");
+  if (qFor === "event" || qFor === "regular") intentEl.value = qFor === "event" ? "Upcoming event" : "Regular host";
+  const isEvent = intentEl.value === "Upcoming event";
+  const mode = intentEl.value ? (isEvent ? "event" : "regular") : "";
+  if (mode) document.querySelectorAll("[data-t-" + mode + "]").forEach(el => { el.textContent = el.getAttribute("data-t-" + mode); });
+  if (mode === "event") document.title = "Your event — Kanpai";
+  if (isEvent) { const g = form.querySelector('.group[data-req="frequency"]'); if (g) { g.removeAttribute("data-req"); const l = g.querySelector(".lbl"); l.textContent = "Is it part of a series?"; } }
+  const st = form.querySelector('[name=sponsorship_type]:checked');
+  if (!st && mode) { const v = isEvent ? "One event" : "Recurring (every event)"; const r = form.querySelector('[name=sponsorship_type][value="' + v + '"]'); if (r) r.checked = true; }
   steps[0].classList.add("on"); progress();
   if (start) { cur = start; steps[0].classList.remove("on"); if (start === steps.length - 1) buildSummary(); steps[start].classList.add("on"); progress(); }
+  btn.dataset.label = btn.textContent;
+  if (mode) save();
 
   // light follows the pointer
   if (matchMedia("(pointer:fine)").matches) document.querySelectorAll(".glass").forEach(c => c.addEventListener("pointermove", e => {
@@ -443,7 +465,7 @@ footer{max-width:820px;margin:0 auto;padding:0 var(--pad) 40px;font:14px var(--s
       const done = document.getElementById("done"); done.hidden = false; done.focus(); scrollTo(0, 0);
     } catch (_) {
       err.textContent = "Something went wrong. Please try again in a moment.";
-    } finally { btn.disabled = false; btn.textContent = "Submit my host page"; }
+    } finally { btn.disabled = false; btn.textContent = btn.dataset.label || "Submit my host page"; }
   });
 })();
 </script>
