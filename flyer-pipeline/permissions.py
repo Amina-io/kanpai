@@ -68,10 +68,36 @@ def import_csv(path):
         print(f"  {rid}: {why}")
 
 
+def editorial(path="editorial_review.csv", only_status=None):
+    """Record the FOUNDER's editorial-publication decision for the ids in the review CSV.
+    Does not touch rights / rights_verified / permission_ref: no licence or permission is claimed."""
+    m = load_manifest()
+    at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    n = 0
+    with open(ROOT / path) as f:
+        for row in csv.DictReader(f):
+            if only_status and row.get("status", "").strip() != only_status:
+                continue
+            r = m["records"].get(row["id"])
+            if not r or r.get("curation") != "approved":
+                print("skip", row["id"]); continue
+            r["publication"] = {"basis": "editorial", "decided_by": "founder", "decided_at": at,
+                                "note": "Founder editorial review: shown for commentary and credit; not a licence or creator permission."}
+            r.setdefault("human_edits", []).append({"at": at, "field": "publication", "value": "editorial", "via": "permissions.py editorial"})
+            n += 1
+    save_manifest(m)
+    print(f"recorded founder editorial decision for {n} records")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "template":
         template(*(sys.argv[2:3]))
+    elif cmd == "editorial":  # editorial [csv] [--status publish]
+        args = sys.argv[2:]
+        st = args[args.index("--status") + 1] if "--status" in args else None
+        files = [a for a in args if a.endswith(".csv")]
+        editorial(files[0] if files else "editorial_review.csv", st)
     elif cmd == "import" and len(sys.argv) > 2:
         import_csv(sys.argv[2])
     else:

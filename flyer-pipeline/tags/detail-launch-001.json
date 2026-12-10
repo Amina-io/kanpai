@@ -1,0 +1,792 @@
+{
+ "europeana-79bff3627f": {
+  "event_category": "party",
+  "aesthetics": [
+   "papercut",
+   "folk maximalism"
+  ],
+  "observed": {
+   "typography": [
+    "no type: image-only"
+   ],
+   "composition": "A dense red papercut fills the frame edge to edge: figures, flowers and animals interlock inside a doorway shape.",
+   "texture": [
+    "crisp cut paper",
+    "solid black ground"
+   ],
+   "technique": [
+    "hand-cut paper",
+    "single colour"
+   ],
+   "density": "dense",
+   "motifs": [
+    "dancing figures",
+    "flowers",
+    "cat",
+    "doorway"
+   ],
+   "hierarchy": "No text: the pattern itself is the headline.",
+   "mood": [
+    "exuberant",
+    "folkloric",
+    "nocturnal"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Scandinavian folk papercut",
+    "contemporary illustration"
+   ]
+  },
+  "era_look": "2000s folk revival",
+  "distinctive": "A single-colour papercut so dense it reads as a party in progress.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "Red papercut on black: dancing figures, flowers and animals tangled together inside a doorway shape.",
+  "brief_core": "Make the whole flyer one red-on-black papercut scene of the party itself, and keep the details on a small separate card"
+ },
+ "europeana-c6496cba64": {
+  "event_category": "festival",
+  "aesthetics": [
+   "Soviet modernism",
+   "cut-paper shapes"
+  ],
+  "observed": {
+   "typography": [
+    "condensed sans caps in two languages",
+    "small centred info block"
+   ],
+   "composition": "Four rounded film-strip shapes lean diagonally across a cobalt field; type sits in a band above and a stack below.",
+   "texture": [
+    "flat screenprint colour",
+    "clean paper"
+   ],
+   "technique": [
+    "screenprint",
+    "flat shapes"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "film strips",
+    "sprocket holes"
+   ],
+   "hierarchy": "Festival name across the top, the shapes in the middle, then dates and venue small at the bottom.",
+   "mood": [
+    "optimistic",
+    "rhythmic",
+    "cool"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Estonian poster school",
+    "late modernism"
+   ]
+  },
+  "era_look": "early 1980s Baltic",
+  "distinctive": "Film strips become soft, tilted paper shapes, like a hand of cards.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "Blue poster: black, mustard, white and sage film-strip shapes lean together; Estonian and Russian text for the 1982 Tallinn film festival.",
+  "brief_core": "Turn your event's one object into three or four soft tilted cut-paper shapes on a bold single-colour field"
+ },
+ "loc-3ba813b2e2": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA modernism",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "tall condensed caps",
+    "outline sans",
+    "italic script accent"
+   ],
+   "composition": "A camera lens on a tripod angles in from the top left; the type stacks on the right over red and cream diagonals.",
+   "texture": [
+    "flat silkscreen ink",
+    "slight paper grain"
+   ],
+   "technique": [
+    "silkscreen",
+    "limited palette"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "camera",
+    "tripod",
+    "diagonal bands"
+   ],
+   "hierarchy": "EXHIBITION and CAMERA CLUB lead, then the dates, then the venue.",
+   "mood": [
+    "confident",
+    "modern",
+    "civic"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1940 American New Deal",
+  "distinctive": "The camera itself is the diagonal that organises the whole page.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA poster for the Sioux City Camera Club's third annual exhibition, 1940: a red and cream camera angled across a blue field, with tall condensed type.",
+  "brief_core": "Let one tool of your event (a mic, a glass, a camera) cut diagonally across the poster and hang the type off it"
+ },
+ "loc-b71028d173": {
+  "event_category": "festival",
+  "aesthetics": [
+   "WPA modernism",
+   "playful minimal"
+  ],
+  "observed": {
+   "typography": [
+    "spaced caps",
+    "script dates",
+    "wide condensed footer"
+   ],
+   "composition": "A blue pond blob with three skaters sits in the centre; vertical sponsor text runs up the left; a red pavilion outline at right.",
+   "texture": [
+    "flat silkscreen ink",
+    "cream paper"
+   ],
+   "technique": [
+    "silkscreen"
+   ],
+   "density": "airy",
+   "motifs": [
+    "skaters",
+    "pond",
+    "pavilion"
+   ],
+   "hierarchy": "WINTER SPORTS footer is biggest, then the January dates, then vertical sponsor lines.",
+   "mood": [
+    "joyful",
+    "wintry",
+    "light"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1940 American New Deal",
+  "distinctive": "A free-form blue blob does all the work of a winter landscape.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA poster for a 1940 winter sports festival: three tiny skaters on a blue pond shape, with WINTER SPORTS in big white letters on a blue band.",
+  "brief_core": "Put the whole event inside one free-form colour blob, and run the boring details vertically down the edge"
+ },
+ "loc-d6d22f0d3e": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA modernism",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "geometric outline caps",
+    "stencil sans"
+   ],
+   "composition": "A split-tone figure holds a box camera in the centre; the face is half grey, half cream; type wraps around it.",
+   "texture": [
+    "flat silkscreen",
+    "dry-brush grey background"
+   ],
+   "technique": [
+    "silkscreen"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "camera",
+    "split face",
+    "tripod legs"
+   ],
+   "hierarchy": "PHOTOGRAPHS in outline caps across the middle, EXHIBITION top right, dates at the bottom.",
+   "mood": [
+    "graphic",
+    "modern",
+    "witty"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Constructivism"
+   ]
+  },
+  "era_look": "1939 American New Deal",
+  "distinctive": "The photographer's face splits in two, half seen and half hidden by the camera.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA poster for the Sioux City Camera Club's second photography exhibition, 1939: a split grey and cream figure holding a camera, with PHOTOGRAPHS in outline letters.",
+  "brief_core": "Split your central figure into two tones down the middle, and set the event name in hollow outline caps"
+ },
+ "loc-0eaf37f0f2": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA modernism",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "vertical stacked caps",
+    "slanted bold caps"
+   ],
+   "composition": "A stylised figure in rust and white rides a paintbrush over a framed seascape; EXHIBITION OF runs vertically on the left.",
+   "texture": [
+    "flat silkscreen",
+    "warm grey ground"
+   ],
+   "technique": [
+    "silkscreen"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "figure",
+    "brush",
+    "framed picture",
+    "ship"
+   ],
+   "hierarchy": "CERAMICS AND PRINTS on a slant at the bottom is the headline; the vertical text frames the left side.",
+   "mood": [
+    "playful",
+    "crafty",
+    "bold"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1938 American New Deal",
+  "distinctive": "A figure riding a paintbrush turns an exhibition notice into a small story.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA poster for an exhibition of ceramics and prints: a stylised rust and white figure on a paintbrush above a framed seascape, with slanted red type.",
+  "brief_core": "Give your event a mascot doing something absurd with the main tool of the night, and set the title on a slant beneath it"
+ },
+ "loc-e6b4f5cc93": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA modernism",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "arched stencil serif",
+    "spaced small caps"
+   ],
+   "composition": "A towering silhouetted photographer stands over grey skyscrapers on a pink-to-tan gradient; the title arches over his head.",
+   "texture": [
+    "smooth gradient",
+    "flat silhouette"
+   ],
+   "technique": [
+    "silkscreen with blended ground"
+   ],
+   "density": "airy",
+   "motifs": [
+    "photographer",
+    "skyline"
+   ],
+   "hierarchy": "EAST SIDE WEST SIDE arches at the top, EXHIBITION spaced at the base, then the small details.",
+   "mood": [
+    "cinematic",
+    "urban",
+    "calm"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1938 American New Deal",
+  "distinctive": "A giant photographer straddling the skyline, with the title arcing like a lens.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA poster for an East Side, West Side photography exhibition, 1938: a giant maroon photographer silhouette over grey skyscrapers on a pink gradient sky.",
+  "brief_core": "Make one huge silhouetted figure tower over a soft gradient city and curve the title around their head"
+ },
+ "loc-9af6adef95": {
+  "event_category": "performance",
+  "aesthetics": [
+   "WPA modernism",
+   "Constructivism"
+  ],
+  "observed": {
+   "typography": [
+    "heavy geometric sans",
+    "script accent"
+   ],
+   "composition": "A white robot-like machine with segmented arms sits in the centre between black jagged mountains and the big orange title.",
+   "texture": [
+    "flat silkscreen",
+    "navy frame"
+   ],
+   "technique": [
+    "silkscreen"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "robot",
+    "mountains"
+   ],
+   "hierarchy": "NO MORE PEACE in orange at the top, the machine, then dates in a white band.",
+   "mood": [
+    "satirical",
+    "stark",
+    "punchy"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Machine Age"
+   ]
+  },
+  "era_look": "1937 American New Deal",
+  "distinctive": "A blank white machine says the whole satire without a single person on the page.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA Federal Theatre poster for the satire No More Peace: a white segmented robot between black jagged peaks, with the title in big orange letters.",
+  "brief_core": "Let a single white machine-like shape be your hero image, framed by black jagged edges and a loud two-word headline"
+ },
+ "loc-acef991eb5": {
+  "event_category": "community",
+  "aesthetics": [
+   "WPA modernism",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "outline geometric caps",
+    "bold condensed list in yellow"
+   ],
+   "composition": "A huge stylised outline letterform fills the left; an orange arc reading TRAINING IN ART curves over a list of jobs.",
+   "texture": [
+    "flat silkscreen on black"
+   ],
+   "technique": [
+    "silkscreen"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "pens",
+    "brushes",
+    "arc"
+   ],
+   "hierarchy": "The giant letterform and orange arc lead; the yellow job list is the content.",
+   "mood": [
+    "ambitious",
+    "electric",
+    "night-time"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1937 American New Deal",
+  "distinctive": "On black, a list becomes a glowing menu of futures.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA Ohio poster for training in art: grey geometric shapes and pen nibs on black, an orange curved TRAINING IN ART, and a yellow list of art careers.",
+  "brief_core": "Set your line-up as a glowing yellow list on black, framed by one giant geometric letterform"
+ },
+ "loc-11d546fafe": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA modernism",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "bold condensed sans",
+    "script accent"
+   ],
+   "composition": "A cobalt field with a white headline at the top; a hand, eye and big 1ST overlap in red and navy line in the middle.",
+   "texture": [
+    "flat silkscreen"
+   ],
+   "technique": [
+    "silkscreen",
+    "line drawing"
+   ],
+   "density": "airy",
+   "motifs": [
+    "hand",
+    "eye",
+    "star"
+   ],
+   "hierarchy": "EXHIBIT at the top, the anniversary emblem in the middle, then dates and the call to action at the bottom.",
+   "mood": [
+    "celebratory",
+    "clear",
+    "friendly"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1936 American New Deal",
+  "distinctive": "A hand, eye and a big 1st merge into one anniversary emblem.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA poster for an art center's first anniversary exhibit: a blue poster with a red and navy line drawing of a hand, an eye and 1ST, under EXHIBIT in white.",
+  "brief_core": "For an anniversary party, merge a hand, an eye and the number into one line-drawn emblem on a single bright colour"
+ },
+ "loc-1474912130": {
+  "event_category": "concert",
+  "aesthetics": [
+   "WPA modernism",
+   "Bauhaus"
+  ],
+  "observed": {
+   "typography": [
+    "condensed sans on slanted bars",
+    "curved type on circles"
+   ],
+   "composition": "A blue owl-like tower with angry eyes curves into a black oval; slanted black bars carry the two opera titles.",
+   "texture": [
+    "flat silkscreen on cream"
+   ],
+   "technique": [
+    "silkscreen"
+   ],
+   "density": "dense",
+   "motifs": [
+    "owl eyes",
+    "circles",
+    "slanted bars"
+   ],
+   "hierarchy": "TWO CHAMBER OPERAS curves up the blue shape; the titles on slanted bars; venue in the black oval.",
+   "mood": [
+    "witty",
+    "theatrical",
+    "clever"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Bauhaus typography"
+   ]
+  },
+  "era_look": "1936 American New Deal",
+  "distinctive": "The text itself is bent into a creature with eyes.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA poster for two chamber operas at the Theatre of Music: a blue shape with owl eyes curving into a black oval, with slanted text bars.",
+  "brief_core": "Bend your layout into a character: two circles for eyes on a column of type, info on slanted bars"
+ },
+ "loc-44bb232aa7": {
+  "event_category": "community",
+  "aesthetics": [
+   "WPA modernism",
+   "Constructivism"
+  ],
+  "observed": {
+   "typography": [
+    "thin outline caps",
+    "bold slanted JOIN"
+   ],
+   "composition": "A red star sends three arrows out to FREE EXHIBITS, FREE CLASSES and FREE LECTURES; JOIN slashes diagonally through blue brush strokes.",
+   "texture": [
+    "dry-brush blue",
+    "flat colour blocks"
+   ],
+   "technique": [
+    "silkscreen"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "arrows",
+    "starburst",
+    "brush strokes"
+   ],
+   "hierarchy": "JOIN is the action; the three arrows carry the benefits; the association name sits at the bottom.",
+   "mood": [
+    "energetic",
+    "inviting",
+    "civic"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Constructivism",
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1936 American New Deal",
+  "distinctive": "Arrows from one point lay out the whole membership pitch.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA Iowa poster inviting people to join the Art Center Association: a red burst with arrows to free exhibits, classes and lectures, and a slanted red JOIN.",
+  "brief_core": "Draw arrows from one burst to each thing your event offers, and slash one verb across the middle"
+ },
+ "loc-6f308c8823": {
+  "event_category": "performance",
+  "aesthetics": [
+   "WPA modernism",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "Greek-inspired angular caps"
+   ],
+   "composition": "A huge dark Trojan horse head rises over a castle wall; small orange warriors and a mourning figure stand along the bottom.",
+   "texture": [
+    "flat silkscreen",
+    "deep blue gradient"
+   ],
+   "technique": [
+    "silkscreen"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "horse",
+    "castle wall",
+    "warriors"
+   ],
+   "hierarchy": "TROJAN INCIDENT in cream angular caps, the horse behind, the theatre at the base.",
+   "mood": [
+    "epic",
+    "moody",
+    "dramatic"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Art Deco"
+   ]
+  },
+  "era_look": "1936 American New Deal",
+  "distinctive": "A looming silhouette does the storytelling; the cast is tiny.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA Federal Theatre poster for Trojan Incident: a looming dark horse head over a castle wall on blue, with small orange warriors along the bottom.",
+  "brief_core": "Let one enormous dark silhouette loom over the title, and keep the people tiny along the bottom edge"
+ },
+ "loc-a203566bdd": {
+  "event_category": "performance",
+  "aesthetics": [
+   "WPA modernism",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "italic heavy caps",
+    "geometric sans"
+   ],
+   "composition": "A navy plane dives diagonally from the top right with propeller blur lines; FLIGHT in red italic slices across it.",
+   "texture": [
+    "flat silkscreen"
+   ],
+   "technique": [
+    "silkscreen"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "plane",
+    "propellers",
+    "speed lines"
+   ],
+   "hierarchy": "FLIGHT is the headline; dates in a white box; FEDERAL THEATRE at the bottom.",
+   "mood": [
+    "fast",
+    "adventurous",
+    "bold"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project",
+    "Machine Age"
+   ]
+  },
+  "era_look": "1936 American New Deal",
+  "distinctive": "A single diagonal plane and an italic word give the page real speed.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA Seattle Children's Theatre poster for Flight: a navy plane diving diagonally, with FLIGHT in red italic capitals.",
+  "brief_core": "Use one fast diagonal object and a heavy italic headline to make the flyer feel like it is moving"
+ },
+ "loc-b35f5bc92b": {
+  "event_category": "concert",
+  "aesthetics": [
+   "WPA modernism",
+   "Art Deco"
+  ],
+  "observed": {
+   "typography": [
+    "condensed caps on a curve",
+    "small caps list"
+   ],
+   "composition": "A black grand piano lid cuts diagonally across a red and cream field; the series title curves along its edge.",
+   "texture": [
+    "flat silkscreen"
+   ],
+   "technique": [
+    "silkscreen"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "piano",
+    "keys"
+   ],
+   "hierarchy": "PRE-BACH TO MODERNS in the red field, the curved series title, then the list of dates on the piano.",
+   "mood": [
+    "sophisticated",
+    "musical",
+    "modern"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1936 American New Deal",
+  "distinctive": "The piano itself becomes the information panel.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA poster for concerts of unusual music from pre-Bach to moderns: a black grand piano cuts diagonally across red and cream, with dates listed on its lid.",
+  "brief_core": "Put your schedule on the instrument itself: one big diagonal object doubling as the info panel"
+ },
+ "loc-d650588b79": {
+  "event_category": "concert",
+  "aesthetics": [
+   "WPA modernism",
+   "Bauhaus"
+  ],
+  "observed": {
+   "typography": [
+    "spaced geometric caps on rotated label"
+   ],
+   "composition": "A big grey treble clef, a yellow circle and a French horn overlap on black and cream; the title sits on a tilted grey label.",
+   "texture": [
+    "flat silkscreen"
+   ],
+   "technique": [
+    "silkscreen"
+   ],
+   "density": "balanced",
+   "motifs": [
+    "treble clef",
+    "horn",
+    "circles"
+   ],
+   "hierarchy": "The music symbols lead; the title on the tilted label; venue on the bottom label.",
+   "mood": [
+    "playful",
+    "musical",
+    "bright"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "Bauhaus",
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1936 American New Deal",
+  "distinctive": "Overlapping symbols and tilted labels feel like a collage, not a notice.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA poster for a senior amateur music contest in Central Park: a grey treble clef, yellow circle and French horn overlap, with tilted grey labels.",
+  "brief_core": "Overlap two or three bold symbols of your event and set the text on tilted labels laid over them"
+ },
+ "loc-f5f8a926fa": {
+  "event_category": "exhibition",
+  "aesthetics": [
+   "WPA modernism",
+   "painterly"
+  ],
+  "observed": {
+   "typography": [
+    "bold sans caps"
+   ],
+   "composition": "A loose blue painted wash holds a little line-drawn landscape with cubes and a house; title and venue are set in maroon caps above and below.",
+   "texture": [
+    "loose brush wash",
+    "flat white ground"
+   ],
+   "technique": [
+    "silkscreen",
+    "brush texture"
+   ],
+   "density": "airy",
+   "motifs": [
+    "landscape",
+    "cubes",
+    "house",
+    "star line"
+   ],
+   "hierarchy": "TRENDS at the top is the biggest, then dates, then the gallery address at the bottom.",
+   "mood": [
+    "fresh",
+    "curious",
+    "light"
+   ]
+  },
+  "inferred": {
+   "movements": [
+    "WPA Federal Art Project"
+   ]
+  },
+  "era_look": "1936 American New Deal",
+  "distinctive": "A single loose wash of blue makes the page feel hand-made and current.",
+  "confidence": {
+   "observed": 0.9,
+   "inferred": 0.7
+  },
+  "alt_text": "WPA poster for Trends in Modern Art at the Federal Art Gallery, Philadelphia: maroon type over loose blue painted washes holding a tiny landscape.",
+  "brief_core": "Brush one loose wash of colour across white and tuck tiny drawings inside it; keep the type plain and dark"
+ }
+}

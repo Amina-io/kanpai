@@ -9,6 +9,7 @@ AND rights in PUBLISHABLE_RIGHTS. The preview build exists only so the design ca
 be reviewed before any approvals; it is written outside the deployable tree.
 """
 from __future__ import annotations
+import re
 
 import argparse
 import colorsys
@@ -21,7 +22,7 @@ from pathlib import Path
 from PIL import Image
 
 from taxonomy import AESTHETICS, ERA_LABEL, ERAS, EVENT_ORDER, classify, short_title
-from common import (PUBLISHABLE_RIGHTS, REPO, RIGHTS_LABELS, ROOT, WORK, is_publishable,
+from common import (PUBLISHABLE_RIGHTS, REPO, RIGHTS_LABELS, ROOT, WORK, is_publishable, publication_basis,
                     load_manifest, slugify)
 
 SITE = ROOT / "site"
@@ -111,11 +112,42 @@ def attribution(r) -> str:
         parts.append(str(r["year"]))
     lic = RIGHTS_LABELS.get(r["rights"], r["rights"])
     parts.append(f"via {r['source']}")
-    parts.append("linked reference" if r.get("_ref") else lic)
+    parts.append("linked reference" if r.get("_ref") else "shown for editorial commentary, not licensed" if r.get("_basis") == "editorial" else lic)
     s = " · ".join(parts)
     if r["rights"] in ("cc-by", "cc-by-sa"):
         s += " · Resized and re-encoded for the web."
     return s
+
+
+ORG_HINT = re.compile(r"(?i)project|\(|diputaci|coleccionista|editor|museum|library|society")
+
+
+def tidy_credit(s):
+    """Source name strings ('burroughs, leslie bryan, federal theatre project (u.s.)') -> 'Leslie Bryan Burroughs, Federal Theatre Project (U.S.)'.
+    Reformats only; never adds names."""
+    if not s:
+        return None
+    s = re.sub(r"\s*\((author|autor|autorin|auteur)\)", "", s).strip()
+    if re.fullmatch(r"(?i)unidentified|unknown|anonymous", s):
+        return None
+    if not s.islower() and s.count(",") == 1 and "(" not in s:  # 'Ivask, Anu'
+        last, first = [x.strip() for x in s.split(",")]
+        return f"{first} {last}"
+    if not s.islower():
+        return s
+    parts = [p.strip() for p in s.split(",")]
+    out, i = [], 0
+    while i < len(parts):
+        p = parts[i]
+        if ORG_HINT.search(p) or i + 1 >= len(parts) or ORG_HINT.search(parts[i + 1]):
+            out.append(p); i += 1
+        else:
+            out.append(f"{parts[i+1]} {p}"); i += 2
+    def cap(w):
+        if re.fullmatch(r"\(?(u\.s\.|n\.y\.)\)?", w):
+            return w.upper()
+        return re.sub(r"^(\(?)(\w)", lambda m: m.group(1) + m.group(2).upper(), w)
+    return ", ".join(" ".join(cap(w) for w in x.split()) for x in out)
 
 
 # ------------------------------------------------------------------ selection
@@ -143,7 +175,7 @@ def gallery_ok(r) -> bool:
     return q >= 4
 
 
-def select(m, preview: bool, approved_only: bool = False):
+def select(m, preview: bool, approved_only: bool = False, assume_editorial: bool = False):
     out = []
     tri = _tag_overlay() if preview else {}
     for r in m["records"].values():
@@ -158,15 +190,23 @@ def select(m, preview: bool, approved_only: bool = False):
                 continue
             if not approved_only and not gallery_ok(r):
                 continue
-        elif not is_publishable(r) and not (r.get("curation") == "approved" and r.get("source_url")):
-            continue
-        r["_ref"] = (not preview) and not is_publishable(r)
+        else:
+            if assume_editorial and r.get("curation") == "approved" and not publication_basis(r):
+                # local what-if preview only: simulate the founder decision in memory, never saved
+                r["publication"] = {"basis": "editorial", "decided_by": "founder", "decided_at": "PREVIEW"}
+            if not publication_basis(r) and not (r.get("curation") == "approved" and r.get("source_url")):
+                continue
+        r["_basis"] = "licence" if preview else publication_basis(r)
+        r["_ref"] = (not preview) and r["_basis"] is None
         out.append(r)
     for r in out:
         c = classify(r)
         r["_aesthetics"], r["_cat"], r["_recipe"] = c["aesthetics"], c["event"], c["recipe"]
         r["_era"], r["_era_inferred"] = ERA_LABEL[c["era"]], c["era_inferred"]
         r["title"] = short_title(r)
+        r["designer"] = tidy_credit(r.get("designer"))
+        if r.get("year"):  # source metadata is the authority on dates
+            r["title"] = re.sub(r"^(1[89]\d\d|20\d\d)(?=\s)", str(r["year"]), r["title"])
     era_rank = {ERA_LABEL[x]: i for i, x in enumerate(ERAS)}
     out.sort(key=lambda r: (r["_ref"] and not preview, era_rank[r["_era"]] > 1, -(r.get("triage") or {}).get("quality", 0),
                             not r.get("private_review"), r["id"]))
@@ -241,7 +281,7 @@ def preview_banner(preview):
 def footer(depth=1):
     up = "../" * depth
     return f"""<footer class="fa-foot">
-  <p>The Flyer Archive is a free, ungated collection of human-made graphics for gatherings, kept by <a href="/">Kanpai</a>. Images are hosted only with a public-domain status, an open licence or the creator's permission, and only as web-size copies, never originals. Other entries are <b>linked references</b>: our own notes, colour analysis and prompts, with the artwork left at its original source. All works remain the property of their creators. <a href="{up}flyers/#submit">Submit a flyer, or request a credit correction or removal</a>.</p>
+  <p>The Flyer Archive is a free, ungated collection of human-made graphics for gatherings, kept by <a href="/">Kanpai</a>. Images marked with a licence are public domain, openly licensed or shown with the creator's permission. Images marked <b>editorial</b> are not licensed to us: we show them at web size to comment on and credit their design, and take them down on request. We never host originals. Other entries are <b>linked references</b>: our own notes, colour analysis and prompts, with the artwork left at its original source. All works remain the property of their creators. <a href="{up}flyers/#submit">Submit a flyer, or request a credit correction or removal</a>.</p>
   <p class="fa-foot-l"><a href="/">kanpai.events</a> · <a href="/host/" data-track="host_click" data-track-where="footer">Host with Kanpai</a> · <a href="https://www.instagram.com/kanpaievents/" rel="noopener" target="_blank">Instagram</a></p>
 </footer>"""
 
@@ -322,7 +362,7 @@ def counts(recs, key):
     return sorted(c.items(), key=lambda t: (-t[1], t[0]))
 
 
-def index_page(recs, preview):
+def index_page(recs, preview, n_refs=0):
     sources = sorted({r["source"] for r in recs})
     era_rank = {ERA_LABEL[x]: i for i, x in enumerate(ERAS)}
     eras = sorted(counts(recs, "_era"), key=lambda t: era_rank.get(t[0], 9))
@@ -354,7 +394,7 @@ def index_page(recs, preview):
 <section class="fa-hero">
   <h1><span class="fa-h-big">Flyer Archive</span><span class="fa-h-sub">Human-made graphics for <em>parties, dinners, salons</em> and late nights.</span></h1>
   <p class="fa-lede">Browse the collection, read each flyer's visual DNA, and turn what you love into an original brief for your next gathering.</p>
-  <p class="fa-count">{f'{len(recs)} works · private local preview · from {e(", ".join(sources))}' if recs and preview else f'{len(recs)} works · {sum(1 for r in recs if not r.get("_ref"))} hosted, {sum(1 for r in recs if r.get("_ref"))} linked references · from {e(", ".join(sources))} · updated {date.today():%b %Y}' if recs else f'Opening soon · first works in review · {date.today():%b %Y}'}</p>
+  <p class="fa-count">{f'{len(recs)} works · private local preview · from {e(", ".join(sources))}' if recs and preview else f'{len(recs)} works · from {e(", ".join(sources))} · updated {date.today():%b %Y}' if recs else f'Opening soon · first works in review · {date.today():%b %Y}'}{f' · <a href="references/">{n_refs} linked references →</a>' if n_refs else ''}</p>
 </section>
 
 <section class="fa-tools" aria-label="Search and filter">
@@ -481,6 +521,11 @@ def detail_page(r, recs, preview):
     if r.get("_ref"):
         ld.pop("image", None)
         ld.pop("license", None)
+    if r.get("_basis") == "editorial":  # no licence claim in structured data
+        ld.pop("license", None)
+        if isinstance(ld.get("image"), dict):
+            for k in ("license", "acquireLicensePage"):
+                ld["image"].pop(k, None)
     ld = {k: val for k, val in ld.items() if val}
     i = recs.index(r)
     prev_r, next_r = recs[i - 1] if i > 0 else None, recs[i + 1] if i + 1 < len(recs) else None
@@ -489,11 +534,12 @@ def detail_page(r, recs, preview):
         f'<button type="button" class="fa-swatch" data-copy="{p["hex"]}" style="--sw:{p["hex"]}" aria-label="Copy {p["hex"]}"><i></i><span>{p["hex"]}</span><small>{round(p["share"] * 100)}%</small></button>'
         for p in r.get("palette") or [])
     fact = dl([
-        ("Event", e(r.get("event_name"))), ("Designer", e(r.get("designer") or "Unknown")),
+        ("Event", e(r.get("event_name"))), ("Credited", e(r.get("designer") or "Unknown")),
         ("Year", e(r.get("year") or "Undated")), ("Place", e(", ".join(x for x in [r.get("city"), r.get("country")] if x)) or "Unknown"),
         ("Event type", e(r["_cat"])),
         ("Source", f'<a href="{e(r["source_url"])}" rel="noopener" target="_blank">{e(r["source"])} ↗</a>'),
-        ("Rights", "Not licensed for republication here · linked reference only" if r.get("_ref") else f'<a href="{e(lic_url)}" rel="noopener license" target="_blank">{e(lic)}</a>' if lic_url and lic_url.startswith("http") else e(lic)),
+        ("Rights", "Not licensed for republication here · linked reference only" if r.get("_ref") else
+         f'Not licensed · shown for editorial commentary · © the creator · <a href="../#submit">request credit or removal</a>' if r.get("_basis") == "editorial" else f'<a href="{e(lic_url)}" rel="noopener license" target="_blank">{e(lic)}</a>' if lic_url and lic_url.startswith("http") else e(lic)),
         ("Credit", e(r.get("credit_line"))),
         ("Found via", f'<a href="{e((r.get("rights_evidence") or {}).get("original_source"))}" rel="noopener" target="_blank">original upload ↗</a>' if (r.get("rights_evidence") or {}).get("original_source") else ""),
     ])
@@ -554,6 +600,44 @@ def detail_page(r, recs, preview):
 """
 
 
+def references_page(refs):
+    groups = {}
+    for r in refs:
+        groups.setdefault(r["_cat"], []).append(r)
+    rows = []
+    for cat in EVENT_ORDER:
+        rs = groups.get(cat)
+        if not rs:
+            continue
+        rows.append(f'<h2>{e(cat)} <small>{len(rs)}</small></h2><ul class="fa-reflist">')
+        for r in rs:
+            note = (r.get("triage") or {}).get("note") or ""
+            look = note.split(":", 1)[1].strip() if ":" in note else note
+            orig = (r.get("rights_evidence") or {}).get("original_source")
+            links = f'<a href="{e(r["source_url"])}" rel="noopener nofollow" target="_blank">{e(r["source"])} ↗</a>'
+            if orig:
+                links += f' · <a href="{e(orig)}" rel="noopener nofollow" target="_blank">original ↗</a>'
+            rows.append(f'<li id="{e(r["_slug"])}"><b>{e(r.get("title") or "Untitled")}</b> <span class="fa-refmeta">{e(", ".join(r["_aesthetics"]))}</span>'
+                        f'<p>{e(look)}</p><p class="fa-reflinks">{links}</p></li>')
+        rows.append("</ul>")
+    desc = "Flyers we admire whose artwork lives at its original source. Notes and links only."
+    return f"""<!doctype html>
+<html lang="en">
+{head("Linked references · Flyer Archive · Kanpai", desc, BASE + "/flyers/references/", depth=2)}
+<body class="fa">
+{nav(2)}
+<main id="main" class="fa-refs">
+<p class="fa-meta"><a href="../">← Flyer Archive</a></p>
+<h1>Linked references</h1>
+<p class="fa-refintro">{len(refs)} flyers we admire whose rights we haven't cleared, so the artwork isn't shown here. Each entry has our notes on the look and links to see it where it was posted. Made one of these? <a href="../#submit">Tell us</a>: we'd love to show it properly, or remove it.</p>
+{"".join(rows)}
+</main>
+{footer(2)}
+</body>
+</html>
+"""
+
+
 # ------------------------------------------------------------------ build
 def og_image(src: Path, dst: Path):
     im = Image.open(src).convert("RGB")
@@ -563,10 +647,14 @@ def og_image(src: Path, dst: Path):
     canvas.save(dst, "JPEG", quality=84, optimize=True)
 
 
-def build(preview: bool, approved_only: bool = False):
+def build(preview: bool, approved_only: bool = False, assume_editorial: bool = False):
     m = load_manifest()
-    recs = select(m, preview, approved_only)
-    out = (WORK / "preview" / "flyers") if preview else (REPO / "flyers")
+    allrecs = select(m, preview, approved_only, assume_editorial)
+    refs = [r for r in allrecs if r.get("_ref")]
+    recs = [r for r in allrecs if not r.get("_ref")]
+    for i, r in enumerate(recs, 1):
+        r["_no"] = i
+    out = (WORK / "preview" / "flyers") if preview else (WORK / "preview-editorial" / "flyers") if assume_editorial else (REPO / "flyers")
     if out.exists():
         for p in out.iterdir():
             if p.is_dir():
@@ -580,11 +668,6 @@ def build(preview: bool, approved_only: bool = False):
     shutil.copy(SITE / "templates.json", out / "data" / "templates.json")
     missing = []
     for r in recs:
-        d = out / r["_slug"]
-        if r.get("_ref") and not preview:
-            d.mkdir(exist_ok=True)
-            (d / "index.html").write_text(detail_page(r, recs, preview))
-            continue
         for w in (480, 1200):
             src = WORK / "img" / f"{r['id']}-{w}.webp"
             if src.exists():
@@ -597,7 +680,17 @@ def build(preview: bool, approved_only: bool = False):
         d = out / r["_slug"]
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(detail_page(r, recs, preview))
-    (out / "index.html").write_text(index_page(recs, preview))
+    (out / "index.html").write_text(index_page(recs, preview, len(refs)))
+    if refs:
+        (out / "references").mkdir(exist_ok=True)
+        (out / "references" / "index.html").write_text(references_page(refs))
+        for r in refs:  # keep previously shared /flyers/<slug>/ links working
+            d = out / r["_slug"]
+            d.mkdir(exist_ok=True)
+            to = f"../references/#{r['_slug']}"
+            (d / "index.html").write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
+                                          f'<link rel="canonical" href="{BASE}/flyers/references/"><meta http-equiv="refresh" content="0; url={to}">'
+                                          f'<title>Moved · Flyer Archive</title><a href="{to}">This entry moved to Linked references</a>')
     data = []
     for r in recs:
         v = r.get("visual") or {}
@@ -624,9 +717,11 @@ def build(preview: bool, approved_only: bool = False):
     for r_url, r in zip(urls, [None] + recs):
         img = "" if (r and r.get("_ref")) else (f"<image:image><image:loc>{BASE}/flyers/img/{r['_slug']}-1200.webp</image:loc></image:image>" if r else "")
         sm.append(f"<url><loc>{r_url}</loc><lastmod>{date.today()}</lastmod>{img}</url>")
+    if refs:
+        sm.append(f"<url><loc>{BASE}/flyers/references/</loc><lastmod>{date.today()}</lastmod></url>")
     sm.append("</urlset>")
     (out / "sitemap.xml").write_text("\n".join(sm))
-    print(f"{'PREVIEW' if preview else 'PUBLISH'} build: {len(recs)} flyers -> {out}")
+    print(f"{'PREVIEW' if preview else 'PUBLISH'} build: {len(recs)} flyers with artwork, {len(refs)} linked references -> {out}")
     if missing:
         print(f"WARNING missing derivatives: {len(missing)}", *missing[:5], sep="\n  ")
     return len(recs)
@@ -636,5 +731,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--approved", action="store_true", help="preview only the curated (approved) set")
+    ap.add_argument("--editorial-preview", action="store_true",
+                    help="LOCAL what-if: public build as if every curated record had a founder editorial decision -> work/preview-editorial/")
     a = ap.parse_args()
-    build(a.preview, a.approved and a.preview)
+    build(a.preview, a.approved and a.preview, a.editorial_preview and not a.preview)
