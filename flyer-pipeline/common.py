@@ -68,6 +68,22 @@ def is_publishable(r: dict) -> bool:
             and not r.get("duplicate_of"))
 
 
+def publication_basis(r: dict) -> str | None:
+    """Why a record may be shown publicly. Kept separate from the factual rights metadata.
+    "licence":   curator-approved AND rights verified as PD / open licence / permission / owned.
+    "editorial": curator-approved AND a founder editorial-publication decision is on record.
+                 Rights stay as recorded (usually "unknown"); this is NOT a licence or permission claim.
+    None:        not displayable."""
+    if r.get("curation") != "approved" or r.get("stage") not in ("collected", "tagged") or r.get("duplicate_of"):
+        return None
+    if r.get("rights_verified") is True and r.get("rights") in PUBLISHABLE_RIGHTS:
+        return "licence"
+    p = r.get("publication") or {}
+    if p.get("basis") == "editorial" and p.get("decided_by") == "founder" and p.get("decided_at"):
+        return "editorial"
+    return None
+
+
 def normalise_license(text: str | None, url: str | None = None) -> str:
     s = f"{text or ''} {url or ''}".lower()
     if not s.strip():

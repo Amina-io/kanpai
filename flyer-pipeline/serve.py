@@ -25,7 +25,7 @@ class H(SimpleHTTPRequestHandler):
         p = path.split("?", 1)[0].split("#", 1)[0]
         if self.preview and (p == "/flyers" or p.startswith("/flyers/")):
             rel = p[len("/flyers"):].lstrip("/")
-            return str((WORK / "preview" / "flyers" / rel))
+            return str((WORK / self.preview / "flyers" / rel))
         return super().translate_path(path)
 
     def end_headers(self):
@@ -39,9 +39,10 @@ class H(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview", action="store_true")
+    ap.add_argument("--editorial", action="store_true", help="serve work/preview-editorial (founder editorial what-if)")
     ap.add_argument("--port", type=int, default=PORT)
     a = ap.parse_args()
-    H.preview = a.preview
+    H.preview = "preview-editorial" if a.editorial else ("preview" if a.preview else False)
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), functools.partial(H, directory=str(REPO)))
     print(f"Site: http://127.0.0.1:{a.port}/flyers/  ({'PREVIEW candidates' if a.preview else 'publish build'})", flush=True)
     srv.serve_forever()

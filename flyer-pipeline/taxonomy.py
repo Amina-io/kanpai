@@ -110,6 +110,8 @@ def aesthetics_of(r: dict, era: str) -> list[str]:
 
 
 def event_of(r: dict) -> str:
+    if r.get("event_override") in EVENTS:  # curator's call wins over keyword guessing
+        return r["event_override"]
     t = _text(r)
     for name in ("Markets & Pop-ups", "Food & Drink", "Club & Rave", "Art & Talks", "Live Music",
                  "Parties & Celebrations"):  # specific event words first, generic "party" last
