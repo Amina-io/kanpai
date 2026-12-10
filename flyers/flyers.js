@@ -139,7 +139,7 @@
       picks = picks.filter(bySlug);
       tray.innerHTML = picks.length ? picks.map((s) => {
         const f = bySlug(s);
-        return `<div class="fa-chipf"><img src="${f.img}" alt=""><span>${(f.title || "Untitled").replace(/</g, "&lt;")}</span><button type="button" aria-label="Remove ${(f.title || "").replace(/"/g, "")}" data-unpick="${s}">×</button></div>`;
+        return `<div class="fa-chipf">${f.img ? `<img src="${f.img}" alt="">` : `<i class="fa-chip-sw" style="background:${(f.palette || ["#ddd"])[0]}"></i>`}<span>${(f.title || "Untitled").replace(/</g, "&lt;")}</span><button type="button" aria-label="Remove ${(f.title || "").replace(/"/g, "")}" data-unpick="${s}">×</button></div>`;
       }).join("") : '<p class="fa-tray-empty">No flyers picked yet. Use <b>+ Brief</b> on any flyer above.</p>';
       out.value = compose();
     }
