@@ -577,3 +577,40 @@
     } finally { btn.disabled = false; }
   }));
 })();
+
+/* Flyer motion: cards deal in as they scroll into view; opening a flyer flips it
+   over and the detail page flips the artwork back in. Off for reduced motion. */
+(function () {
+  if (!document.body.classList.contains("fa")) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still && "IntersectionObserver" in window) {
+    const cards = [...document.querySelectorAll(".fa-card")];
+    const io = new IntersectionObserver((ents) => {
+      let n = 0;
+      ents.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const c = en.target;
+        io.unobserve(c);
+        c.style.setProperty("--d", (n++ * 0.07).toFixed(2) + "s");
+        c.classList.add("fa-dealt");
+        requestAnimationFrame(() => c.classList.remove("fa-pre"));
+        setTimeout(() => { c.classList.remove("fa-dealt"); c.style.removeProperty("--d"); }, 1600);
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    cards.forEach((c, i) => {
+      if (c.getBoundingClientRect().top < innerHeight * 0.9 && i > 11) return;
+      c.style.setProperty("--tilt", ((i * 37) % 7 - 3) * 0.6 + "deg");
+      c.classList.add("fa-pre");
+      io.observe(c);
+    });
+  }
+  document.addEventListener("click", (ev) => {
+    if (still || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target.closest("a.fa-img[href], .fa-rel a[href]");
+    if (!a || a.target === "_blank") return;
+    ev.preventDefault();
+    a.classList.add("fa-flip");
+    setTimeout(() => { location.href = a.href; }, 300);
+  });
+  addEventListener("pageshow", () => document.querySelectorAll(".fa-flip").forEach((x) => x.classList.remove("fa-flip")));
+})();
