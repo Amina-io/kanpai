@@ -1,0 +1,23 @@
+name: Flyer Archive smoke test
+# Runs after every successful Vercel Production deployment (and on demand).
+# A red run means flyer detail pages or the Build My Flyer journey are broken live.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Site to test"
+        default: "https://www.kanpai.events"
+jobs:
+  smoke:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium webkit
+      - run: node tests/smoke/smoke.mjs
+        env:
+          BASE_URL: ${{ github.event.inputs.base_url || 'https://www.kanpai.events' }}
