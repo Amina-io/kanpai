@@ -223,6 +223,7 @@ dialog::backdrop{background:rgba(35,35,35,.28);-webkit-backdrop-filter:blur(6px)
 .pick:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .pick:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .pick img{height:150px;width:100%;object-fit:cover}
+a.pick{text-decoration:none;color:inherit}
 .pick .body{display:flex;flex-direction:column;gap:8px;padding:18px}
 .pick .ttl{font:400 26px/1.05 var(--serif)}
 .pick p{font-size:14px;color:var(--muted)}
@@ -375,7 +376,7 @@ html.no-intro .intro{display:none}
           <button class="btn primary" type="button" data-open="intent" data-track="host_cta" data-track-where="hero">Find sponsorship</button>
           <button class="btn outline" type="button" data-open="sponsor">Find communities to sponsor</button>
         </div>
-        <p class="launch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Launching in San Francisco. Coming to more cities soon.</p>
+        <p class="launch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Launching in San Francisco. Hosts anywhere in the US can apply.</p>
       </div>
       <div class="table" data-depth-root>
         <figure class="pr p1" data-depth="6"><img src="assets/e2.jpg" alt="Two people reading paperbacks side by side at a book club" width="900" height="1165" style="object-position:50% 45%"><figcaption>Book clubs</figcaption></figure>
@@ -506,7 +507,7 @@ html.no-intro .intro{display:none}
             <p>Find the rooms your people already go to. Back real communities and be part of the night, not an ad in it.</p></span>
           </button>
         </div>
-        <span class="fine" style="text-align:center">Hosts are reviewed before they’re listed · Free to join</span>
+        <span class="fine" style="text-align:center">Hosts anywhere in the US can apply · Kanpai reviews every host before sponsors see them</span>
       </div>
     </div>
 
@@ -608,7 +609,7 @@ html.no-intro .intro{display:none}
   const show = (name) => {
     steps.forEach(s => s.hidden = s.dataset.step !== name);
     const first = dlg.querySelector(`[data-step="${name}"] input, [data-step="${name}"] .pick, [data-step="${name}"] .btn`);
-    if (first) setTimeout(() => first.focus(), 30);
+    if (first) setTimeout(() => { if (!document.activeElement || !document.activeElement.matches("#join input, #join select")) first.focus(); }, 30); // never steal focus from typing or autofill
   };
   document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => { show(b.dataset.open); if (!dlg.open) dlg.showModal(); }));
   dlg.addEventListener("click", e => {
@@ -646,6 +647,7 @@ html.no-intro .intro{display:none}
     msg.className = "msg";
     if (bad) { msg.classList.add("err"); msg.textContent = bad.type === "email" ? "That email doesn't look right." : "Tell us your city."; bad.focus(); return; }
     const d = Object.fromEntries(new FormData(wl));
+    d.i_am = d.i_am || "Interested";
     const payload = { email: d.email, city: d.city, role: d.i_am === "Sponsor" ? "Startup" : d.i_am, source: "City waitlist", _subject: "Kanpai city waitlist — " + d.city + " (" + d.i_am.toLowerCase() + ")" };
     btn.disabled = true; msg.textContent = "Sending…";
     try { await post(payload); wl.reset(); msg.textContent = "You’re on the list. We’ll let you know when Kanpai comes to your city."; }
