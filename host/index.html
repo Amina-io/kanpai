@@ -546,6 +546,8 @@ small.opt{font:500 11px/1 var(--sans);letter-spacing:.06em;text-transform:upperc
     } finally { clearTimeout(timer); }
 
     if (outcome === "ok") {
+      // best effort copy into Notion for approval; the email above is what counts
+      fetch("/api/intake/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true }).catch(() => {});
       try { localStorage.removeItem(KEY); } catch (_) {}
       bar.style.width = "100%"; count.textContent = "Sent";
       const done = document.getElementById("done");

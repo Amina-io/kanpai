@@ -575,6 +575,8 @@ html.no-intro .intro{display:none}
         <p class="muted">We’ll be in touch when the first San Francisco cohort opens.</p>
         <a class="btn primary" href="/host/?for=regular" data-host-only hidden>Set up your host page now →</a>
         <p class="muted" data-host-only hidden style="font-size:14px">Want sponsors to see you sooner? Your name, email and community are already filled in.</p>
+        <a class="btn primary" href="/sponsors/start/" data-sponsor-only hidden>Tell us what you're looking for →</a>
+        <p class="muted" data-sponsor-only hidden style="font-size:14px">About 3 minutes. It helps us suggest the right gatherings.</p>
         <button class="btn outline" type="button" data-close>Close</button>
       </div>
     </div>
@@ -631,8 +633,9 @@ html.no-intro .intro{display:none}
     if (host && !payload.past_events_profile) payload.past_events_profile = "(none given)";
     if (!host && !payload.associated_org) payload.associated_org = "(individual)";
     btn.disabled = true; btn.textContent = "Sending…"; err.textContent = "";
+    if (!host) { try { const k = "kanpai-sponsor-draft"; if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ d: { name: payload.name, email: payload.email, company: payload.associated_org === "(individual)" ? "" : payload.associated_org, location: payload.city } })); } catch (_) {} }
     if (host) { try { const k = "kanpai-host-draft"; if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ hstep: 0, d: { name: payload.name, email: payload.email, community: payload.community, location: payload.city } })); } catch (_) {} }
-    try { await post(payload); form.reset(); dlg.querySelectorAll("[data-host-only]").forEach(el => el.hidden = !host); show("done"); }
+    try { await post(payload); form.reset(); dlg.querySelectorAll("[data-host-only]").forEach(el => el.hidden = !host); dlg.querySelectorAll("[data-sponsor-only]").forEach(el => el.hidden = host); show("done"); }
     catch (_) { err.textContent = "Something went wrong. Please try again in a moment."; }
     finally { btn.disabled = false; btn.textContent = label; }
   }));
